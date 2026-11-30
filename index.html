@@ -336,6 +336,7 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 <script src="bank7.js"></script>
 <script src="bank8.js"></script>
 <script src="bank9.js"></script>
+<script src="subjects.js"></script><script src="gen.js"></script><script src="hw1.js"></script><script src="hw2.js"></script><script src="hw3.js"></script>
 <script>
 "use strict";
 let PLATFORM_URL="https://claude.ai/artifact/2uFt8uQ1ewUkrQtg8Lrr8d";if(/^https?:/.test(location.href)&&!/claude\.ai|claudeusercontent|claude\.site/.test(location.host))PLATFORM_URL=location.origin+location.pathname;
@@ -420,7 +421,8 @@ const logItems=()=>(S.app.find(x=>x.id==='log')||{}).items||[];
 /* ---------- domain ---------- */
 function parseQ(line){const p=line.split('|'),idx=[0,1,2,3],r=rng(hash(line));for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return{q:p[0],o:idx.map(k=>p[k+1]),c:idx.indexOf(0)}}
 let _bi=null;
-function builtins(){if(_bi)return _bi;_bi=[];const B=window.BANK||{};for(const g in B){B[g].levels.forEach((l,i)=>_bi.push({id:`b${g}-${i+1}`,builtin:true,title:`${B[g].subject}, ${g} класс. Уровень ${i+1}`,subject:B[g].subject,topic:B[g].topic,gradeNum:+g,level:i+1,status:'ready',minutes:15+i*5,questions:l.map(parseQ)}))}return _bi}
+let _bik='';const XSUBJ=['law','tech','pe','nvp'];const toQ=x=>typeof x==='string'?parseQ(x):Array.isArray(x)?parseQ(x.map(String).join('|')):x;
+function builtins(){const ms=meta().subjects||[],key=ms.join(',');if(_bi&&_bik===key)return _bi;_bik=key;_bi=[];const B=window.BANK||{};for(const g in B){B[g].levels.forEach((l,i)=>_bi.push({id:`b${g}-${i+1}`,builtin:true,title:`${B[g].subject}, ${g} класс. Уровень ${i+1}`,subject:B[g].subject,topic:B[g].topic,gradeNum:+g,level:i+1,status:'ready',minutes:15+i*5,questions:l.map(parseQ)}))}if(ms.length&&window.SUBJECTS&&window.subjectQuestions){for(const s of SUBJECTS){if(XSUBJ.includes(s.k)||!ms.includes(s.n))continue;for(let g=s.g[0];g<=s.g[1];g++){if(B[g]&&B[g].subject===s.n)continue;for(let l=1;l<=5;l++){let qs=null;try{qs=subjectQuestions(s.k,g,l)}catch(e){}if(!qs||!qs.length)continue;_bi.push({id:`b${s.k}${g}-${l}`,builtin:true,title:`${s.n}, ${g} класс. Уровень ${l}`,subject:s.n,topic:window.subjectTopic?subjectTopic(s.k,g):'',gradeNum:g,level:l,status:'ready',minutes:15+(l-1)*5,questions:qs.map(toQ)})}}}}return _bi}
 function allTests(){const ov=Object.fromEntries(S.tests.map(t=>[t.id,t]));const out=[];for(const b of builtins()){const o=ov[b.id];if(o){if(!o.deleted)out.push({...o,builtin:true,changed:true})}else out.push(b)}
   for(const t of S.tests)if(!/^b\d+-\d$/.test(t.id))out.push(t);return out}
 const getTest=id=>allTests().find(t=>t.id===id);
@@ -794,7 +796,7 @@ async function saveCurr(raw){if(!raw||typeof raw!=='object')throw new Error('bad
   CURR_RAW=raw;window.CURR=normCurr(raw);ls('kl-curr',raw);if(db)for(const g of ok)await db.doc('curriculum/g'+g).set({g,d:JSON.stringify(raw[g]),ts:Date.now()});render()}
 window.addEventListener('message',e=>{const d=e.data;if(d&&d.type==='kl-curr-import'&&d.raw){saveCurr(d.raw).then(()=>{toast('Темы учебников загружены: '+Object.keys(window.CURR).length+' классов');try{e.source&&e.source.postMessage({type:'kl-curr-ok',n:JSON.stringify(window.CURR).length},'*')}catch(_){}}).catch(()=>toast('Не удалось сохранить темы учебников',true))}});
 A['curr-file']=()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const raw=JSON.parse(await i.files[0].text());await saveCurr(raw);toast('Темы учебников загружены')}catch(e){toast('Это не файл оглавлений учебников (darslik_mundarija.json)',true)}};i.click()};
-const ALL_SUBJ=[...new Set(Object.values(SUBJ_RU))].sort((a,b)=>a.localeCompare(b,'ru'));
+const ALL_SUBJ=[...new Set(Object.values(SUBJ_RU))].filter(n=>!['Основы государства и права','Технология','Физкультура','Начальная военная подготовка'].includes(n)).sort((a,b)=>a.localeCompare(b,'ru'));
 const mySubj=()=>{const m=meta().subjects;return m&&m.length?m:ALL_SUBJ};
 const CUR=()=>window.CURR||{};
 function curSubjects(g){return Object.entries(CUR()[g]||{}).map(([k,v])=>({k,...v}))}
