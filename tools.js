@@ -153,12 +153,12 @@ function presView(r){const sub=r.split('-')[1];
 W.presView=presView;
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='prG'){PR.g=+e.target.value||0;PR.sk='';PR.topic='';render()}if(id==='prS'){PR.sk=e.target.value;PR.topic='';render()}if(id==='prN')PR.n=+e.target.value;if(id==='prT'){PR.topic=e.target.value;PR.q=cleanTopic(e.target.value);render()}});
 document.addEventListener('input',e=>{if(e.target.id==='prQ')PR.q=e.target.value});
-function cleanTopic(t){return String(t||'').replace(/^\s*((тема|урок|глава|параграф|раздел|часть)\s*\d+[\s.:–-]*)+/i,'').replace(/^[\d§.\s\-–:]+/,'').replace(/\s*\(.*?\)\s*/g,' ').replace(/[«»"]/g,'').replace(/[.:;]+$/,'').replace(/\s+/g,' ').trim()}
+function cleanTopic(t){return String(t||'').replace(/^\s*((тема|урок|глава|параграф|раздел|часть|статья|§)\s*\d+[\s.:–-]*)+/i,'').replace(/^[\d§.\s\-–:]+/,'').replace(/\s*\(.*?\)\s*/g,' ').replace(/[«»"]/g,'').replace(/[.:;]+$/,'').replace(/\s+/g,' ').trim()}
 /* темы-задания, а не темы для презентации */
-const JUNK=/^(практическ|контрольн|повторени|итогов|обобщени|проверь|упражнен|ответ|отвеч|выполн|задани|вопрос|тест|самостоят|лаборатор|резерв|диктант|сочинени|изложени|экскурси|проект|работа над|анализ ошиб|развитие речи|внеклассн|чтение и|выучи|решение задач)/i;
+const JUNK=/^(наиболее важн|основные понятия, правила|историческ[а-я]* (информац|справк|сведен)|просто это|интересн[а-я]* факт|практическ|контрольн|повторени|итогов|обобщени|проверь|упражнен|ответ|отвеч|выполн|задани|вопрос|тест|самостоят|лаборатор|резерв|диктант|сочинени|изложени|экскурси|проект|работа над|анализ ошиб|развитие речи|внеклассн|чтение и|выучи|решение задач)/i;
 function goodTopic(t){const c=cleanTopic(t);return c.length>=3&&c.length<=110&&!JUNK.test(c)&&!/^[a-zа-яё]/.test(c)}
 W.goodTopic=goodTopic;
-const STOPW=new Set('и в во на по с со к ко о об от до из за для при под над про как что это его ее их а но или же ли не ни у тема урок глава часть параграф вопросы задания виды основные понятие понятия значение роль свойства общая общие характеристика особенности'.split(' '));
+const STOPW=new Set('и в во на по с со к ко о об от до из за для при под над про как что это его ее их а но или же ли не ни у тема урок глава часть параграф вопросы задания виды основные понятие понятия значение роль свойства общая общие характеристика особенности наиболее важные изучаемые просто состоящее состоящий различные разных'.split(' '));
 function kws(q){return [...new Set((q.toLowerCase().replace(/ё/g,'е').match(/[а-яa-z0-9]+/g)||[]))].filter(w=>w.length>=4&&!STOPW.has(w)).map(w=>w.slice(0,Math.max(4,Math.min(6,w.length-2))))}
 const UNSAFE=/эрекц|сексуал|\bсекс|порн|проститу|наркоман|наркотик|суицид|самоубий|изнасил|эротик|оргазм|половой акт|мастурб|казино|террор|убийств|педофил/i;
 function topicQueries(q){const c=cleanTopic(q);const seg=c.split(/[.;:!?]\s+/).map(x=>cleanTopic(x)).filter(x=>x.length>=3&&!JUNK.test(x));const out=[];if(c.length<=70)out.push(c);for(let i=seg.length-1;i>=0;i--)out.push(seg[i]);if(c.length>70&&!seg.length)out.push(c.split(' ').slice(0,5).join(' '));return [...new Set(out)]}
@@ -170,7 +170,7 @@ async function wikiFind(q,subj){const SUBJW={'Физика':'физика','Хи
     for(const sq of [t,sw?t+' '+sw:null].filter(Boolean)){let h=[];try{const j=await wj('action=query&list=search&srlimit=8&srprop=snippet&srsearch='+encodeURIComponent(sq));h=(j.query&&j.query.search)||[]}catch(e){continue}
       for(const x of h){if(/\(значения\)|^Список|^Категория/.test(x.title))continue;const ti=x.title.toLowerCase().replace(/ё/g,'е'),sn=(x.snippet||'').replace(/<[^>]+>/g,'').toLowerCase().replace(/ё/g,'е');
         if(UNSAFE.test(ti+' '+sn))continue;const th=K.filter(k=>ti.includes(k)).length,ah=K.filter(k=>(ti+' '+sn).includes(k)).length;
-        if(th<1||ah<Math.min(2,K.length))continue;const sc=th*3+ah-(h.indexOf(x)*.3);if(!best||sc>best.sc)best={sc,title:x.title}}
+        if(th<1||ah<Math.max(Math.min(2,K.length),Math.ceil(K.length*.5)))continue;const sc=th*3+ah-(h.indexOf(x)*.3);if(!best||sc>best.sc)best={sc,title:x.title}}
       if(best&&best.sc>=4)return best.title}}
   return best?best.title:null}
 async function wikiPage(title){const j=await wj('action=query&redirects=1&prop=extracts|pageimages&explaintext=1&exsectionformat=wiki&piprop=original&titles='+encodeURIComponent(title));const p=Object.values(j.query.pages)[0];
