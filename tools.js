@@ -136,7 +136,7 @@ A['bd-c']=d=>{T.bc=d.c;render()};A['bd-w']=d=>{T.bw=+d.w;if(T.bc==='eraser')T.bc
 /* ================= ГЕНЕРАТОР ПРЕЗЕНТАЦИЙ ================= */
 const PR={st:'form',g:0,sk:'',topic:'',q:'',n:8,err:'',slides:null,i:0,title:'',src:''};W.PRES_STATE=PR;
 const presList=()=>S.app.filter(x=>x.kind==='pres').sort((a,b)=>b.ts-a.ts);
-function curTopics(g,sk){try{const s=curSubjects(g).find(x=>x.k===sk);if(!s)return[];const out=[];(s.c||[]).forEach(ch=>ch.t.forEach(t=>out.push(t)));return out}catch(e){return[]}}
+function curTopics(g,sk){try{const s=curSubjects(g).find(x=>x.k===sk);if(!s)return[];const out=[];(s.c||[]).forEach(ch=>ch.t.forEach(t=>{if(goodTopic(t))out.push(t)}));return [...new Set(out)]}catch(e){return[]}}
 function presView(r){const sub=r.split('-')[1];
   if(sub==='show'&&PR.slides)return slideShow();
   const grades=[1,2,3,4,5,6,7,8,9,10,11];const subs=PR.g?(curSubjects(PR.g)||[]):[];const tops=PR.g&&PR.sk?curTopics(PR.g,PR.sk):[];
@@ -153,13 +153,29 @@ function presView(r){const sub=r.split('-')[1];
 W.presView=presView;
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='prG'){PR.g=+e.target.value||0;PR.sk='';PR.topic='';render()}if(id==='prS'){PR.sk=e.target.value;PR.topic='';render()}if(id==='prN')PR.n=+e.target.value;if(id==='prT'){PR.topic=e.target.value;PR.q=cleanTopic(e.target.value);render()}});
 document.addEventListener('input',e=>{if(e.target.id==='prQ')PR.q=e.target.value});
-function cleanTopic(t){return String(t||'').replace(/^[\d§.\s\-–]+/,'').replace(/\s*\(.*?\)\s*/g,' ').replace(/[«»"]/g,'').replace(/\s+/g,' ').trim()}
+function cleanTopic(t){return String(t||'').replace(/^\s*((тема|урок|глава|параграф|раздел|часть)\s*\d+[\s.:–-]*)+/i,'').replace(/^[\d§.\s\-–:]+/,'').replace(/\s*\(.*?\)\s*/g,' ').replace(/[«»"]/g,'').replace(/[.:;]+$/,'').replace(/\s+/g,' ').trim()}
+/* темы-задания, а не темы для презентации */
+const JUNK=/^(практическ|контрольн|повторени|итогов|обобщени|проверь|упражнен|ответ|отвеч|выполн|задани|вопрос|тест|самостоят|лаборатор|резерв|диктант|сочинени|изложени|экскурси|проект|работа над|анализ ошиб|развитие речи|внеклассн|чтение и|выучи|решение задач)/i;
+function goodTopic(t){const c=cleanTopic(t);return c.length>=3&&c.length<=110&&!JUNK.test(c)&&!/^[a-zа-яё]/.test(c)}
+W.goodTopic=goodTopic;
+const STOPW=new Set('и в во на по с со к ко о об от до из за для при под над про как что это его ее их а но или же ли не ни у тема урок глава часть параграф вопросы задания виды основные понятие понятия значение роль свойства общая общие характеристика особенности'.split(' '));
+function kws(q){return [...new Set((q.toLowerCase().replace(/ё/g,'е').match(/[а-яa-z0-9]+/g)||[]))].filter(w=>w.length>=4&&!STOPW.has(w)).map(w=>w.slice(0,Math.max(4,Math.min(6,w.length-2))))}
+const UNSAFE=/эрекц|сексуал|\bсекс|порн|проститу|наркоман|наркотик|суицид|самоубий|изнасил|эротик|оргазм|половой акт|мастурб|казино|террор|убийств|педофил/i;
+function topicQueries(q){const c=cleanTopic(q);const seg=c.split(/[.;:!?]\s+/).map(x=>cleanTopic(x)).filter(x=>x.length>=3&&!JUNK.test(x));const out=[];if(c.length<=70)out.push(c);for(let i=seg.length-1;i>=0;i--)out.push(seg[i]);if(c.length>70&&!seg.length)out.push(c.split(' ').slice(0,5).join(' '));return [...new Set(out)]}
 const WK='https://ru.wikipedia.org/w/api.php?format=json&origin=*&';
 async function wj(q){const r=await fetch(WK+q);if(!r.ok)throw new Error('net');return r.json()}
-async function wikiFind(q,subj){const tries=[q,q+' '+(subj||''),q.split(' ').slice(0,4).join(' ')].filter((x,i,a)=>x.trim()&&a.indexOf(x)===i);
-  for(const t of tries){const j=await wj('action=query&list=search&srlimit=5&srsearch='+encodeURIComponent(t));const h=(j.query&&j.query.search)||[];const good=h.find(x=>!/\(значения\)|^Список/.test(x.title));if(good)return good.title}return null}
+async function wikiFind(q,subj){const SUBJW={'Физика':'физика','Химия':'химия','Биология':'биология','География':'география','Алгебра':'алгебра','Геометрия':'геометрия','Математика':'математика','Русский язык':'русский язык','Литература':'литература','История':'история','Всемирная история':'история','Информатика':'информатика','Естествознание':'природа'};
+  const sw=SUBJW[subj]||(/истори/i.test(subj||'')?'история':'');let best=null;
+  for(const t of topicQueries(q)){const K=kws(t);if(!K.length)continue;
+    for(const sq of [t,sw?t+' '+sw:null].filter(Boolean)){let h=[];try{const j=await wj('action=query&list=search&srlimit=8&srprop=snippet&srsearch='+encodeURIComponent(sq));h=(j.query&&j.query.search)||[]}catch(e){continue}
+      for(const x of h){if(/\(значения\)|^Список|^Категория/.test(x.title))continue;const ti=x.title.toLowerCase().replace(/ё/g,'е'),sn=(x.snippet||'').replace(/<[^>]+>/g,'').toLowerCase().replace(/ё/g,'е');
+        if(UNSAFE.test(ti+' '+sn))continue;const th=K.filter(k=>ti.includes(k)).length,ah=K.filter(k=>(ti+' '+sn).includes(k)).length;
+        if(th<1||ah<Math.min(2,K.length))continue;const sc=th*3+ah-(h.indexOf(x)*.3);if(!best||sc>best.sc)best={sc,title:x.title}}
+      if(best&&best.sc>=4)return best.title}}
+  return best?best.title:null}
 async function wikiPage(title){const j=await wj('action=query&redirects=1&prop=extracts|pageimages&explaintext=1&exsectionformat=wiki&piprop=original&titles='+encodeURIComponent(title));const p=Object.values(j.query.pages)[0];
   let imgs=[];try{const k=await wj('action=query&redirects=1&generator=images&gimlimit=50&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=1000&titles='+encodeURIComponent(title));imgs=Object.values((k.query||{}).pages||{}).filter(x=>x.imageinfo&&/jpeg|png/.test(x.imageinfo[0].mime)&&x.imageinfo[0].width>=320&&x.imageinfo[0].height>=200&&!/flag|icon|logo|commons|wiki|symbol|edit|map_of|locator|disambig|question|padlock|stub|ambox|button|arrow|blank/i.test(x.title)).map(x=>x.imageinfo[0].thumburl||x.imageinfo[0].url)}catch(e){}
+  if(UNSAFE.test((p.title||'')+' '+String(p.extract||'').slice(0,600)))throw new Error('none');
   const lead=p.original&&p.original.source;if(lead){imgs=imgs.filter(u=>u.split('/').pop().replace(/^\d+px-/,'')!==lead.split('/').pop());imgs.unshift(lead)}
   return{title:p.title,text:p.extract||'',imgs}}
 const SKIP=/^(См\. также|Примечания|Литература|Ссылки|Источники|Комментарии|Галерея|Библиография|Фильмография|Дискография|Награды|Сноски)$/i;
@@ -252,7 +268,7 @@ const LS={g:0,k:'',tab:'book',topic:'',rd:null,rdErr:'',rdBusy:false,lvl:1,qs:nu
 const lSubjects=g=>{const out=[];const B=W.BANK||{};(W.SUBJECTS||[]).forEach(s=>{if(['law','tech','pe','nvp'].includes(s.k))return;if(g>=s.g[0]&&g<=s.g[1])out.push(s)});if(B[g]&&!out.some(s=>s.n===B[g].subject))out.unshift({k:'bank',n:B[g].subject,g:[g,g]});return out};
 function lQuestions(g,s,l){try{if(s.k==='bank'||((W.BANK||{})[g]&&W.BANK[g].subject===s.n)){const lv=W.BANK[g].levels[l-1];return lv?lv.map(parseQ):[]}const q=W.subjectQuestions?subjectQuestions(s.k,g,l):null;return(q||[]).map(x=>typeof x==='string'?parseQ(x):x).filter(x=>x&&x.o&&x.c!=null)}catch(e){return[]}}
 function lBooks(g,name){const L=(W.TEXTBOOKS||{})[g]||[];const w=name.toLowerCase().split(/[\s(]/)[0].slice(0,6);return L.filter(b=>b[0].toLowerCase().includes(w))}
-function lTopics(g,name){try{const s=curSubjects(g).find(x=>x.n===name)||curSubjects(g).find(x=>x.n.toLowerCase().startsWith(name.toLowerCase().slice(0,5)));if(!s)return[];const out=[];(s.c||[]).forEach(ch=>ch.t.forEach(t=>out.push(t)));return out}catch(e){return[]}}
+function lTopics(g,name){try{const s=curSubjects(g).find(x=>x.n===name)||curSubjects(g).find(x=>x.n.toLowerCase().startsWith(name.toLowerCase().slice(0,5)));if(!s)return[];const out=[];(s.c||[]).forEach(ch=>ch.t.forEach(t=>{if(goodTopic(t))out.push(t)}));return [...new Set(out)]}catch(e){return[]}}
 const LTOOLS={'Химия':['mendeleev','molar'],'Физика':['phys','calc'],'Математика':['math','mult','calc'],'Алгебра':['math','calc'],'Геометрия':['math','calc'],'Английский язык':['irr'],'Естествознание':['mendeleev']};
 function learnView(r){if(!Object.keys(CUR()).length&&!LS.currAsked){LS.currAsked=true;try{loadCurr()}catch(e){}}
   const parts=r.split('-');if(parts[1]==='tool'&&parts[2]){return lWrap(`<div class="lr-tool">${toolsView('tools-'+parts[2]).replace(/data-h="tools"/g,'data-h="learn-tools"').replace('>Инструменты<','>Помощники<')}</div>`,'tools')}
