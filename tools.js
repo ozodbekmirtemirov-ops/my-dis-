@@ -163,7 +163,9 @@ async function wikiPage(title){const j=await wj('action=query&redirects=1&prop=e
   const lead=p.original&&p.original.source;if(lead){imgs=imgs.filter(u=>u.split('/').pop().replace(/^\d+px-/,'')!==lead.split('/').pop());imgs.unshift(lead)}
   return{title:p.title,text:p.extract||'',imgs}}
 const SKIP=/^(См\. также|Примечания|Литература|Ссылки|Источники|Комментарии|Галерея|Библиография|Фильмография|Дискография|Награды|Сноски)$/i;
-function sents(t){return String(t||'').replace(/\s*\([^()]{0,120}\)/g,'').replace(/\[\d+\]/g,'').replace(/\s+/g,' ').split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9«])/).map(s=>s.trim()).filter(s=>s.length>25&&s.length<260&&!/^[=]/.test(s))}
+function sents(t){const raw=String(t||'').replace(/\u0301/g,'').replace(/\s*\([^()]{0,160}\)/g,'').replace(/\[\d+\]/g,'').replace(/\s+/g,' ').split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9«])/);const out=[];
+  for(const p of raw){const prev=out[out.length-1];if(prev&&/(^|[\s(])([А-ЯЁA-Z]|т\.\s?е|т\.\s?д|т\.\s?п|др|г|гг|в|вв|ок|см|им|ст|н\.\s?э|до н\.\s?э|тыс|млн|млрд|км|руб|пр)\.$/.test(prev))out[out.length-1]=prev+' '+p;else out.push(p)}
+  return out.map(s=>s.trim()).filter(s=>s.length>25&&s.length<300&&!/^[=]/.test(s)&&!/[→⇄⟶{}\\]|displaystyle/.test(s))}
 function buildSlides(pg,n,meta){const parts=pg.text.split(/\n(?===+\s)/);const lead=parts.shift()||'';const secs=[];
   for(const p of parts){const m=p.match(/^(=+)\s*(.+?)\s*=+\s*\n?([\s\S]*)$/);if(!m)continue;const lvl=m[1].length,h=m[2].trim(),body=sents(m[3]);if(SKIP.test(h))continue;if(lvl===2)secs.push({h,s:body});else if(secs.length)secs[secs.length-1].s.push(...body);else secs.push({h,s:body})}
   const L=sents(lead);let im=0;const img=()=>pg.imgs.length?pg.imgs[(im++)%pg.imgs.length]:'';
