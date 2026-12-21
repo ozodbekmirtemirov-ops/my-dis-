@@ -131,3 +131,26 @@
 .lr-fb{padding:14px 16px;border-radius:14px;font-weight:700;font-size:17px}.lr-fb.ok{background:#E6F6EB;color:#1C7A3B}.lr-fb.bad{background:#FDECEC;color:#B4232A}
 .lr-end{text-align:center;padding:10px}.lr-end h2{font-size:44px;margin:6px 0}.lr-stars{font-size:64px;color:#F2B422;letter-spacing:6px}.lr-stars i{font-style:normal;color:#E4E6EE}
 .lr-tool .head h1{color:#fff}.lr-tool .crumb{color:#F2B422}.lr-tool .head{margin-bottom:14px}
+.hm-h{margin:6px 0 -4px}
+.hm-acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.hm-act{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:18px;border-radius:20px;border:0;background:var(--card);box-shadow:var(--shadow);cursor:pointer;font:inherit;color:var(--ink);position:relative;overflow:hidden;transition:transform .15s}
+.hm-act::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--c);opacity:.08}
+.hm-act:hover{transform:translateY(-3px)}.hm-act b{font-size:17px}.hm-act small{color:var(--ink2)}
+.hm-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;margin-bottom:6px}.hm-ic svg{width:22px;height:22px}
+.lr-nav{display:flex;gap:2px;margin-left:10px}.lr-nav button{border:0;background:none;color:rgba(255,255,255,.75);font:inherit;font-weight:600;padding:9px 12px;border-radius:10px;cursor:pointer}.lr-nav button:hover{color:#fff;background:rgba(255,255,255,.08)}.lr-nav button.on{color:#0F1531;background:#F2B422}
+@media (max-width:860px){.lr-top{flex-wrap:wrap}.lr-nav{order:5;width:100%;margin:6px 0 0;overflow-x:auto}.lr-top .by{display:none}}
+.lr-foot{text-align:center;color:rgba(255,255,255,.4);font-size:12.5px;padding:24px 16px 40px}
+.lr-p{color:rgba(255,255,255,.72);margin:-6px 0 0;font-size:16px}
+.lr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media (max-width:640px){.lr-stats{grid-template-columns:1fr 1fr}}
+.lr-stats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}.lr-stats b{font-size:24px}.lr-stats span{color:rgba(255,255,255,.6);font-size:13px}
+.lr-badges{display:flex;flex-wrap:wrap;gap:8px}.lr-badges span{background:rgba(242,180,34,.15);color:#FFD66B;border:1px solid rgba(242,180,34,.35);padding:6px 12px;border-radius:99px;font-weight:600;font-size:13px}
+.lr-feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.lr-feat button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:18px;border-radius:20px;border:0;background:linear-gradient(160deg,#fff,#F3F5FB);color:#0F1531;font:inherit;cursor:pointer;transition:transform .15s}
+.lr-feat button:hover{transform:translateY(-4px)}.lr-feat span{font-size:30px}.lr-feat b{font-size:17px}.lr-feat small{color:#5A6280}
+.lr-subs em{font-style:normal;color:#B07D00;font-size:13px;font-weight:700;margin-top:4px}
+.hp-in{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}.hp-in textarea{flex:1;min-width:260px;font-size:18px;resize:vertical;font-family:inherit}
+.hp-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.hp-ex button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer}.hp-ex button:hover{border-color:#F2B422;background:#FFF6DA}
+.hp-res{margin-top:18px;padding:18px 20px;border-radius:18px;background:#FBFAF6;border:1px solid #F1E6C4}.hp-res h3{margin:0 0 10px}
+.hp-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.45}
+.hp-ans{margin-top:14px;display:inline-block;background:#0F1531;color:#F2B422;font-weight:800;font-size:20px;padding:10px 16px;border-radius:12px}
+.hp-wiki{display:flex;gap:18px;flex-wrap:wrap}.hp-wiki img{width:240px;max-width:100%;height:180px;object-fit:cover;border-radius:14px}.hp-wiki>div{flex:1;min-width:260px}.hp-wiki p{margin:0 0 8px;font-size:16px;line-height:1.5}

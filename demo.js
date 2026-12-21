@@ -1,0 +1,63 @@
+/* Diplomat Класс — демо-режим (?demo). Все имена и результаты вымышлены. By Mirtemirov Ozodbek */
+(function(){
+var DEMO=/[?&]demo\b/.test(location.search);window.DEMO=DEMO;if(!DEMO)return;
+var VER='d5';
+var P=function(k){return 'demo-'+k};
+var ADMIN_ID='ue85eb446888aa0d128e3';
+if(localStorage.getItem(P('ver'))!==VER){
+  Object.keys(localStorage).forEach(function(k){if(k.indexOf('demo-')===0)localStorage.removeItem(k)});
+  var seed=20261221;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+  function ri(a,b){return a+Math.floor(rnd()*(b-a+1))}
+  var DAY=864e5,now=Date.now();
+  var TOP={
+    'Алгебра':['Одночлены и многочлены','Формулы сокращённого умножения','Линейные уравнения','Системы уравнений','Квадратные уравнения','Функции и графики'],
+    'Геометрия':['Треугольники','Теорема Пифагора','Параллельные прямые','Площади фигур','Подобие треугольников','Окружность'],
+    'Физика':['Механическое движение','Плотность вещества','Давление','Сила Архимеда','Работа и мощность','Закон Ома'],
+    'География':['Литосфера','Атмосфера и климат','Мировой океан','Материки','Население мира','Природа Узбекистана'],
+    'Химия':['Строение атома','Периодическая система','Кислород','Водород','Вода и растворы','Оксиды и кислоты'],
+    'Английский язык':['Present Simple','Past Simple','My family','Travelling','Future forms','Irregular verbs'],
+    'Русский язык':['Причастие','Деепричастие','Наречие','Правописание НЕ','Сложное предложение','Орфограммы'],
+    'Биология':['Клетка','Фотосинтез','Растения','Животные','Человек и здоровье','Экосистемы']};
+  var TEACH=[
+    {id:'dT1',first:'Малика',last:'Каримова',subj:['Алгебра','Геометрия'],g:[7,8,9],skill:4},
+    {id:'dT2',first:'Нодира',last:'Юсупова',subj:['Физика'],g:[7,8,9],skill:2},
+    {id:'dT3',first:'Дилноза',last:'Ахмедова',subj:['География'],g:[5,6,7,8,9],skill:0},
+    {id:'dT4',first:'Азиз',last:'Рахимов',subj:['Химия'],g:[7,8,9],skill:-3},
+    {id:'dT5',first:'Гульнора',last:'Саидова',subj:['Английский язык'],g:[5,6,7,8,9],skill:3},
+    {id:'dT6',first:'Шахноза',last:'Турсунова',subj:['Русский язык'],g:[5,6,7],skill:1},
+    {id:'dT7',first:'Бахтиёр',last:'Норматов',subj:['Биология'],g:[6,7,8],skill:-1}];
+  var CLS={};[5,6,7,8,9].forEach(function(g){['А','Б','В'].forEach(function(b){CLS[g+b]={base:52+ri(-12,22),cnt:ri(22,30)}})});
+  CLS['6В'].base=84;CLS['7Б'].base=80;CLS['8А'].base=41;CLS['9В'].base=45;
+  var NAMES=['Абдуллаев Тимур','Алиева Мадина','Ахмедов Жасур','Бобоева Севара','Валиев Шерзод','Ганиева Нигина','Давлатов Бехруз','Ергашева Диёра','Иброхимов Азиз','Каримова Лола','Махмудов Сардор','Назарова Камила','Олимов Фаррух','Пулатова Зарина','Рахимов Ислом','Саидова Мохира','Ташпулатов Бобур','Умарова Нилуфар','Файзиев Акмал','Хасанова Малика','Шарипов Даниёр','Юлдашева Сабина','Яхьяев Отабек','Эргашев Аброр'];
+  var accs={};var PRES=window.DEMO_PRES||{};
+  TEACH.forEach(function(t,ti){
+    accs[t.id]={first:t.first,last:t.last,created:now-ri(40,90)*DAY,salt:'demo',hash:'demo'};
+    var grades=t.g.map(function(n){return{id:'g'+n,name:n+' класс',num:n}});
+    var secs=[];t.g.forEach(function(n){['А','Б','В'].forEach(function(b){secs.push({id:'s'+n+b,name:n+b,gradeId:'g'+n,count:CLS[n+b].cnt})})});
+    var runs=[],nr=ti===3?9:ri(22,34);if(ti===6)nr=4;
+    for(var i=0;i<nr;i++){var sc=secs[ri(0,secs.length-1)],n=+sc.name[0],subj=t.subj[ri(0,t.subj.length-1)],lvl=ri(1,5);
+      var days=ti===6?ri(18,40):ri(0,68);var trend=(68-days)/68*8;
+      var p=Math.max(15,Math.min(97,CLS[sc.name].base+t.skill+trend-(lvl-3)*4));
+      var mode=['solo','group','group','live'][ri(0,3)],rows=[],k=mode==='solo'?ri(3,8):ri(18,sc.count);
+      for(var j=0;j<k;j++){var tot=20;var c=Math.max(0,Math.min(tot,Math.round((p+(rnd()-.5)*36)/100*tot)));rows.push({pid:'p'+i+'_'+j,correct:c,total:tot,answers:[]})}
+      var tp=TOP[subj][ri(0,5)];
+      runs.push({id:'r'+ti+'_'+i,sectionId:sc.id,gradeId:'g'+n,testId:'demo',title:(mode==='live'?'Итог месяца: ':'')+subj+', '+n+' класс. Уровень '+lvl,subject:subj,topic:tp,level:lvl,ts:now-days*DAY-ri(8,15)*36e5,mode:mode,rows:rows})}
+    if(ti===0){[['s8Б','Алгебра',3],['s9А','Геометрия',12]].forEach(function(x,e){var sc=secs.find(function(s){return s.id===x[0]});var rows=NAMES.slice(0,sc.count-ri(0,3)).map(function(nm,j){var pp=Math.max(10,Math.min(100,CLS[sc.name].base+t.skill+(rnd()-.5)*50));return{pid:'e'+e+'_'+j,name:nm,leaves:rnd()<.12?ri(1,3):0,correct:Math.round(pp/100*20),total:20,answers:[]}});
+      runs.push({id:'rex'+e,exam:true,sectionId:sc.id,gradeId:sc.gradeId,testId:'demo-ex',title:'Контрольная: '+x[1]+', '+sc.name,subject:x[1],topic:'Контрольная работа',level:3,ts:now-x[2]*DAY-10*36e5,mode:'group',rows:rows})})}
+    var app=[{id:'meta',v:2,init:true,teacher:t.first+' '+t.last,subjects:t.subj},{id:'log',items:[{t:now-2*36e5,x:'Демо-режим: данные вымышлены'}]}];
+    Object.keys(PRES).forEach(function(q,pi){var pr=PRES[q];if((ti===0&&q==='Теорема Пифагора')||(ti===3&&q==='Кислород'))app.push({id:'pres_demo'+pi,kind:'pres',title:q,src:pr.src,ts:now-ri(1,6)*DAY,slides:pr.slides})});
+    localStorage.setItem(P('kl-data-'+t.id),JSON.stringify({grades:grades,sections:secs,runs:runs,tests:[],sessions:[],materials:[],app:app}));
+  });
+  localStorage.setItem(P('kl-accounts'),JSON.stringify(accs));
+  localStorage.setItem(P('kl-me'),JSON.stringify({tid:'dT1',first:'Малика',last:'Каримова',role:'teacher'}));
+  localStorage.setItem(P('ver'),VER);
+}
+var ROLES=[['teacher','Учитель'],['admin','Завуч'],['student','Ученик']];
+window.demoRole=function(r){var me=r==='admin'?{tid:ADMIN_ID,first:'Администратор',last:'Diplomat',role:'admin'}:{tid:'dT1',first:'Малика',last:'Каримова',role:'teacher'};localStorage.setItem(P('kl-me'),JSON.stringify(me));localStorage.setItem(P('role'),r);location.hash=r==='student'?'learn':'home';location.reload()};
+function bar(){if(document.getElementById('demoBar'))return;var cur=localStorage.getItem(P('role'))||'teacher';var d=document.createElement('div');d.id='demoBar';
+  d.innerHTML='<b>ДЕМО</b><span class="db-t">Все имена и результаты вымышлены</span><span class="db-l">Смотреть как:</span>'+ROLES.map(function(r){return '<button class="'+(cur===r[0]?'on':'')+'" onclick="demoRole(\''+r[0]+'\')">'+r[1]+'</button>'}).join('')+'<a href="./">Выйти из демо</a>';
+  document.body.appendChild(d)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bar);else bar();
+var css=document.createElement('style');css.textContent='#demoBar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:8px;background:#0F1531;color:#fff;padding:8px 10px 8px 14px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 13px/1 -apple-system,Segoe UI,Roboto,sans-serif;max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}#demoBar b{background:#F2B422;color:#0F1531;padding:5px 9px;border-radius:99px}#demoBar .db-t{opacity:.7;font-weight:500}#demoBar .db-l{opacity:.7;margin-left:6px}#demoBar button{border:0;background:rgba(255,255,255,.12);color:#fff;padding:8px 13px;border-radius:99px;font:inherit;cursor:pointer}#demoBar button.on{background:#fff;color:#0F1531}#demoBar a{color:#F2B422;text-decoration:none;margin-left:6px}@media(max-width:700px){#demoBar .db-t{display:none}}@media print{#demoBar{display:none}}';
+document.head.appendChild(css);
+})();
