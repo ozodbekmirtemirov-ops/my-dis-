@@ -154,3 +154,15 @@
 .hp-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.45}
 .hp-ans{margin-top:14px;display:inline-block;background:#0F1531;color:#F2B422;font-weight:800;font-size:20px;padding:10px 16px;border-radius:12px}
 .hp-wiki{display:flex;gap:18px;flex-wrap:wrap}.hp-wiki img{width:240px;max-width:100%;height:180px;object-fit:cover;border-radius:14px}.hp-wiki>div{flex:1;min-width:260px}.hp-wiki p{margin:0 0 8px;font-size:16px;line-height:1.5}
+.sl ul,.sl ol{font-size:1.95vw;gap:.85em}
+.sl-a{display:none;margin-top:.35em;padding:.2em .6em;border-radius:.4em;background:#F2B422;color:#0F1531;font-weight:800;width:fit-content}.sl-a.on{display:block}
+.sl-q ol li{display:flex;flex-direction:column}
+.sl-ab{position:relative;z-index:4;align-self:flex-start;margin-top:1.2em;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:700;font-size:1.2vw;padding:.5em 1.2em;cursor:pointer}
+.sh .sl-ab{z-index:5}
+.pr-ed{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.pr-es{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.pr-es img{width:110px;height:70px;object-fit:cover;border-radius:8px}
+.pr-en{display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:#0F1531;color:#F2B422;font-weight:800}
+.pr-es textarea{font-family:inherit;resize:vertical}
+.lr-sl .sl ul,.lr-sl .sl ol{font-size:clamp(14px,1.8vw,20px)}
+@media print{.pp-sl .sl ul,.pp-sl .sl ol{font-size:18px}.sl-ab{display:none}}

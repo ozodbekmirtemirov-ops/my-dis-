@@ -146,7 +146,7 @@ function presView(r){const sub=r.split('-')[1];
    ${tops.length?`<label class="field" style="margin-top:12px">Тема из учебника<select class="in" id="prT"><option value="">Выберите тему (${tops.length})</option>${tops.map(t=>`<option ${PR.topic===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`:''}
    <label class="field" style="margin-top:12px">Тема презентации<input class="in" id="prQ" value="${esc(PR.q)}" placeholder="Например: Кислород, Амурский тигр, Великий шёлковый путь"></label>
    <div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><button class="btn pri big" data-a="pr-gen" ${PR.st==='busy'?'disabled':''}>${PR.st==='busy'?'Собираю презентацию…':'✦ Создать презентацию'}</button><span class="muted small">Текст и картинки берутся из Википедии. Проверьте слайды перед уроком.</span></div>${PR.err?`<div class="pr-err">${esc(PR.err)}</div>`:''}</div>`;
-  const prev=PR.slides&&PR.st==='done'?`<div class="card"><div class="row" style="flex-wrap:wrap;gap:8px"><div><div class="tiny muted">Готово · ${PR.slides.length} слайдов</div><h2>${esc(PR.title)}</h2></div><span class="sp"></span><button class="btn pri" data-a="pr-show" data-i="0">▶ Показать на доске</button><button class="btn" data-a="pr-print">Печать / PDF</button>${PR.saved?'<span class="chip green">Сохранено</span>':`<button class="btn" data-a="pr-save">Сохранить</button>`}</div><div class="pr-thumbs">${PR.slides.map((s,i)=>`<button class="pr-th" data-a="pr-show" data-i="${i}">${slideHTML(s,i,true)}</button>`).join('')}</div></div>`:'';
+  const prev=PR.slides&&PR.st==='done'?`<div class="card"><div class="row" style="flex-wrap:wrap;gap:8px"><div><div class="tiny muted">Готово · ${PR.slides.length} слайдов</div><h2>${esc(PR.title)}</h2></div><span class="sp"></span><button class="btn pri" data-a="pr-show" data-i="0">▶ Показать на доске</button><button class="btn" data-a="pr-edit">${PR.edit?'✓ Готово':'✎ Редактировать'}</button><button class="btn" data-a="pr-print">Печать / PDF</button>${PR.saved?'<span class="chip green">Сохранено</span>':`<button class="btn" data-a="pr-save">Сохранить</button>`}</div>${PR.edit?`<div class="pr-ed">${PR.slides.map((s,i)=>`<div class="pr-es"><div class="pr-en">${i+1}</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><input class="in" data-pe="h" data-i="${i}" value="${esc(s.h)}">${s.t==='title'?`<input class="in" data-pe="sub" data-i="${i}" value="${esc(s.sub||'')}">`:`<textarea class="in" rows="${Math.max(2,(s.b||[]).length+1)}" data-pe="b" data-i="${i}" placeholder="Каждый пункт с новой строки">${esc((s.b||[]).join('\n'))}</textarea>`}</div>${s.img?`<img src="${esc(s.img)}" alt="" referrerpolicy="no-referrer"><button class="btn small" data-a="pr-noimg" data-i="${i}" title="Убрать картинку">Без картинки</button>`:''}<button class="btn small danger" data-a="pr-delsl" data-i="${i}" title="Удалить слайд" ${PR.slides.length<3?'disabled':''}>${ic('trash')}</button></div>`).join('')}</div>`:`<div class="pr-thumbs">${PR.slides.map((s,i)=>`<button class="pr-th" data-a="pr-show" data-i="${i}">${slideHTML(s,i,true)}</button>`).join('')}</div>`}</div>`:'';
   const saved=presList();
   return `<div class="head"><div><h1>Презентации</h1><div class="muted">Выберите тему — платформа сама соберёт презентацию для урока: текст, картинки, вопросы и итоги.</div></div></div>${form}${prev}
    ${saved.length?`<div class="card"><h2 style="margin-bottom:10px">Мои презентации</h2><div class="list">${saved.map(p=>`<div class="row"><b style="flex:1">${esc(p.title)}</b><span class="muted small">${p.slides.length} слайдов · ${fdate(p.ts)}</span><button class="btn small" data-a="pr-open" data-id="${p.id}">Открыть</button><button class="btn small" data-a="pr-del" data-id="${p.id}" aria-label="Удалить">${ic('trash')}</button></div>`).join('')}</div></div>`:''}`}
@@ -155,7 +155,7 @@ document.addEventListener('change',e=>{const id=e.target.id;if(id==='prG'){PR.g=
 document.addEventListener('input',e=>{if(e.target.id==='prQ')PR.q=e.target.value});
 function cleanTopic(t){return String(t||'').replace(/^\s*((тема|урок|глава|параграф|раздел|часть|статья|§)\s*\d+[\s.:–-]*)+/i,'').replace(/^[\d§.\s\-–:]+/,'').replace(/\s*\(.*?\)\s*/g,' ').replace(/[«»"]/g,'').replace(/[.:;]+$/,'').replace(/\s+/g,' ').trim()}
 /* темы-задания, а не темы для презентации */
-const JUNK=/^(наиболее важн|основные понятия, правила|историческ[а-я]* (информац|справк|сведен)|просто это|интересн[а-я]* факт|практическ|контрольн|повторени|итогов|обобщени|проверь|упражнен|ответ|отвеч|выполн|задани|вопрос|тест|самостоят|лаборатор|резерв|диктант|сочинени|изложени|экскурси|проект|работа над|анализ ошиб|развитие речи|внеклассн|чтение и|выучи|решение задач)/i;
+const JUNK=/^(введение$|содержание$|предисловие|использованн|список литерат|литература$|решение проблем|решение задач|ответы$|словарь$|наиболее важн|основные понятия, правила|историческ[а-я]* (информац|справк|сведен)|просто это|интересн[а-я]* факт|практическ|контрольн|повторени|итогов|обобщени|проверь|упражнен|ответ|отвеч|выполн|задани|вопрос|тест|самостоят|лаборатор|резерв|диктант|сочинени|изложени|экскурси|проект|работа над|анализ ошиб|развитие речи|внеклассн|чтение и|выучи|решение задач)/i;
 function goodTopic(t){const c=cleanTopic(t);return c.length>=3&&c.length<=110&&!JUNK.test(c)&&!/^[a-zа-яё]/.test(c)}
 W.goodTopic=goodTopic;
 const STOPW=new Set('и в во на по с со к ко о об от до из за для при под над про как что это его ее их а но или же ли не ни у тема урок глава часть параграф вопросы задания виды основные понятие понятия значение роль свойства общая общие характеристика особенности наиболее важные изучаемые просто состоящее состоящий различные разных'.split(' '));
@@ -182,19 +182,23 @@ const SKIP=/^(См\. также|Примечания|Литература|Ссы
 function sents(t){const raw=String(t||'').replace(/\u0301/g,'').replace(/\s*\([^()]{0,160}\)/g,'').replace(/\[\d+\]/g,'').replace(/\s+/g,' ').split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9«])/);const out=[];
   for(const p of raw){const prev=out[out.length-1];if(prev&&/(^|[\s(])([А-ЯЁA-Z]|т\.\s?е|т\.\s?д|т\.\s?п|др|г|гг|в|вв|ок|см|им|ст|н\.\s?э|до н\.\s?э|тыс|млн|млрд|км|руб|пр)\.$/.test(prev))out[out.length-1]=prev+' '+p;else out.push(p)}
   return out.map(s=>s.trim()).filter(s=>s.length>25&&s.length<300&&!/^[=]/.test(s)&&!/[→⇄⟶{}\\]|displaystyle/.test(s))}
+function shortS(x,max=170){x=x.replace(/\.\.$/,'.').trim();if(x.length<=max)return x;const c=x.slice(0,max);const k=Math.max(c.lastIndexOf(', '),c.lastIndexOf(' — '),c.lastIndexOf('; '));return (k>60?c.slice(0,k):c.slice(0,c.lastIndexOf(' '))).replace(/[,;:—\s]+$/,'')+'…'}
+const okS=x=>!(/=/.test(x)&&x.length>70)&&!/[A-Za-z]\d?[−-]\d[A-Z]/.test(x)&&!/\b[A-Z]{2,}[−-]/.test(x);
+function pick(arr,k){const good=arr.filter(okS);const sh=good.filter(x=>x.length<=170),lg=good.filter(x=>x.length>170);return [...sh,...lg].slice(0,k).sort((x,y)=>arr.indexOf(x)-arr.indexOf(y)).map(x=>shortS(x))}
+function cloze(sn){const m=sn.match(/(\d[\d\s,.]*\d|\d)(\s*(%|°C|км|м|кг|г|мм|лет|года?|век[а-я]*|млн|млрд|тыс\.?))?/);if(!m||sn.length>200)return null;const ans=m[0].trim();if(/^1[0-9]{3}$/.test(ans.replace(/\s/g,''))&&!/год/.test(sn))return null;return {q:shortS(sn.replace(m[0],'_____'),190),a:ans}}
 function buildSlides(pg,n,meta){const parts=pg.text.split(/\n(?===+\s)/);const lead=parts.shift()||'';const secs=[];
   for(const p of parts){const m=p.match(/^(=+)\s*(.+?)\s*=+\s*\n?([\s\S]*)$/);if(!m)continue;const lvl=m[1].length,h=m[2].trim(),body=sents(m[3]);if(SKIP.test(h))continue;if(lvl===2)secs.push({h,s:body});else if(secs.length)secs[secs.length-1].s.push(...body);else secs.push({h,s:body})}
   const L=sents(lead);let im=0;const img=()=>pg.imgs.length?pg.imgs[(im++)%pg.imgs.length]:'';
   const sl=[{t:'title',h:meta.topic,sub:[meta.subject,meta.grade?meta.grade+' класс':''].filter(Boolean).join(' · '),img:img()}];
-  sl.push({t:'text',h:'О чём урок',b:L.slice(0,3),img:img()});
-  const body=n-4;const pool=secs.filter(s=>s.s.length);let used=0;
-  for(const s of pool){if(used>=body)break;sl.push({t:'text',h:s.h,b:s.s.slice(0,4),img:img()});used++}
-  let k=3;while(used<body&&L.length>k){sl.push({t:'text',h:used?'Подробнее':'Главное',b:L.slice(k,k+3),img:img()});k+=3;used++}
-  const facts=[...L,...pool.flatMap(s=>s.s)].filter(s=>/\d/.test(s)).filter(s=>!sl.some(x=>(x.b||[]).includes(s))).slice(0,4);
-  if(facts.length)sl.push({t:'facts',h:'Интересные факты',b:facts,img:''});
-  const qs=[`Что такое «${meta.topic}»? Объясните своими словами.`,...pool.slice(0,3).map(s=>`Расскажите: ${s.h.toLowerCase()}.`)];if(qs.length<3)qs.push('Что нового вы узнали на уроке?','Где это встречается в жизни?');
-  sl.push({t:'q',h:'Проверь себя',b:qs.slice(0,4),img:''});
-  sl.push({t:'end',h:'Итоги урока',b:[L[0]||meta.topic,...sl.filter(x=>x.t==='text').slice(1,4).map(x=>x.h)].slice(0,4),img:''});
+  sl.push({t:'text',h:'Главное',b:pick(L,3),img:img()});
+  const body=Math.max(1,n-4);const pool=secs.filter(s=>s.s.filter(okS).length);let used=0;
+  for(const s of pool){if(used>=body)break;sl.push({t:'text',h:s.h,b:pick(s.s,3),img:img()});used++}
+  let k=3;while(used<body&&L.length>k){sl.push({t:'text',h:'Подробнее',b:pick(L.slice(k,k+3),3),img:img()});k+=3;used++}
+  const all=[...L,...pool.flatMap(s=>s.s)].filter(okS);
+  const qs=[];for(const x of all){if(qs.length>=3)break;const c=cloze(x);if(c&&!qs.some(y=>y.a===c.a))qs.push(c)}
+  qs.unshift({q:`Что такое «${meta.topic}»? Объясните своими словами.`,a:shortS(L[0]||'',200)});
+  sl.push({t:'q',h:'Проверь себя',b:qs.slice(0,4).map(x=>x.q),a:qs.slice(0,4).map(x=>x.a),img:''});
+  sl.push({t:'end',h:'Итоги урока',b:[shortS(L[0]||meta.topic,150),...sl.filter(x=>x.t==='text').slice(1,4).map(x=>x.h)].slice(0,4),img:''});
   return sl}
 async function makeSlides(q,subj,g,n){const title=await wikiFind(q,subj);if(!title)throw new Error('none');const pg=await wikiPage(title);if(pg.text.length<300)throw new Error('short');return{slides:buildSlides(pg,n,{topic:q.charAt(0).toUpperCase()+q.slice(1),subject:subj,grade:g}),src:pg.title}}
 W.makeSlides=makeSlides;W.slideHTML=(s,i,th)=>slideHTML(s,i,th);W.cleanTopic=cleanTopic;
@@ -203,17 +207,22 @@ A['pr-gen']=async()=>{const q=(PR.q||cleanTopic(PR.topic)).trim();if(!q){PR.err=
   try{const mk=await makeSlides(q,subj,PR.g,PR.n);const pg={title:mk.src};
     PR.slides=mk.slides;PR.title=q.charAt(0).toUpperCase()+q.slice(1);PR.src=pg.title;PR.st='done';PR.saved=false;PR.id='pres_'+uid()}
   catch(e){PR.st='form';PR.err=e.message==='none'||e.message==='short'?'По этой теме мало материала. Попробуйте написать тему короче или иначе, например: «Кислород» вместо «§12. Кислород, его получение и свойства».':'Не удалось загрузить материалы. Проверьте интернет и попробуйте ещё раз.'}render()};
-A['pr-save']=()=>{put('app',PR.id,{kind:'pres',title:PR.title,src:PR.src,ts:Date.now(),slides:PR.slides});PR.saved=true;toast('Презентация сохранена');render()};
+A['pr-edit']=()=>{PR.edit=!PR.edit;if(!PR.edit&&PR.saved)A['pr-save'](true);render()};
+A['pr-noimg']=d=>{PR.slides[+d.i].img='';PR.saved=false;render()};
+A['pr-delsl']=d=>{PR.slides.splice(+d.i,1);PR.saved=false;render()};
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.pe;if(!k||!PR.slides)return;const s=PR.slides[+e.target.dataset.i];if(k==='b')s.b=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);else s[k]=e.target.value;PR.saved=false});
+A['pr-save']=(quiet)=>{put('app',PR.id,{kind:'pres',title:PR.title,src:PR.src,ts:Date.now(),slides:PR.slides});PR.saved=true;if(quiet!==true)toast('Презентация сохранена');render()};
 A['pr-open']=d=>{const p=S.app.find(x=>x.id===d.id);if(!p)return;Object.assign(PR,{slides:p.slides,title:p.title,src:p.src,st:'done',saved:true,id:p.id});render();scrollTo({top:0,behavior:'smooth'})};
 A['pr-del']=d=>{const p=S.app.find(x=>x.id===d.id);confirmBox(`Удалить презентацию «${p.title}»?`,()=>{del('app',p.id);if(PR.id===p.id){PR.slides=null;PR.st='form'}toast('Удалено')},'Удалить')};
 A['pr-show']=d=>{PR.i=+d.i||0;go('pres-show');setTimeout(()=>{const s=$('.sh');if(s&&s.requestFullscreen)s.requestFullscreen().catch(()=>{})},50)};
-A['pr-nav']=d=>{PR.i=Math.max(0,Math.min(PR.slides.length-1,PR.i+(+d.d)));render()};
+A['pr-ans']=()=>{PR.ans=!PR.ans;render()};
+A['pr-nav']=d=>{PR.ans=false;PR.i=Math.max(0,Math.min(PR.slides.length-1,PR.i+(+d.d)));render()};
 A['pr-exit']=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});go('pres')};
 document.addEventListener('keydown',e=>{if(!$('.sh'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();A['pr-nav']({d:1})}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();A['pr-nav']({d:-1})}if(e.key==='Escape')A['pr-exit']()});
 function slideHTML(s,i,th){const imgT=s.img?`<div class="sl-img"><img src="${esc(s.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`:'';
   if(s.t==='title')return `<div class="sl sl-title">${s.img?`<img class="sl-bg" src="${esc(s.img)}" alt="" referrerpolicy="no-referrer">`:''}<div class="sl-tw"><span class="sl-tag">Diplomat Класс</span><h1>${esc(s.h)}</h1><p>${esc(s.sub||'')}</p></div></div>`;
   const cls={facts:'sl-facts',q:'sl-q',end:'sl-end'}[s.t]||'';
-  return `<div class="sl ${cls}${s.img?' has-img':''}"><div class="sl-body"><span class="sl-n">${i+1}</span><h2>${esc(s.h)}</h2>${s.t==='q'?`<ol>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:`<ul>${(s.b||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}</div>${imgT}<div class="sl-src">Источник: Википедия · CC BY-SA</div></div>`}
+  return `<div class="sl ${cls}${s.img?' has-img':''}"><div class="sl-body"><span class="sl-n">${i+1}</span><h2>${esc(s.h)}</h2>${s.t==='q'?`<ol>${s.b.map((x,j)=>`<li>${esc(x)}${s.a&&s.a[j]&&!th?`<span class="sl-a${PR.ans?' on':''}">${esc(s.a[j])}</span>`:''}</li>`).join('')}</ol>${s.a&&!th?`<button class="sl-ab" data-a="pr-ans">${PR.ans?'Скрыть ответы':'Показать ответы'}</button>`:''}`:`<ul>${(s.b||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}</div>${imgT}<div class="sl-src">Источник: Википедия · CC BY-SA</div></div>`}
 function slideShow(){const s=PR.slides[PR.i];return `<div class="sh">${slideHTML(s,PR.i)}<div class="sh-bar"><button data-a="pr-nav" data-d="-1" ${PR.i?'':'disabled'} aria-label="Назад">‹</button><span>${PR.i+1} / ${PR.slides.length}</span><button data-a="pr-nav" data-d="1" ${PR.i<PR.slides.length-1?'':'disabled'} aria-label="Вперёд">›</button><button data-a="pr-exit">Выйти</button></div><button class="sh-hit l" data-a="pr-nav" data-d="-1" aria-label="Назад"></button><button class="sh-hit r" data-a="pr-nav" data-d="1" aria-label="Вперёд"></button></div>`}
 A['pr-print']=()=>printHTML(`<div class="pp">${PR.slides.map((s,i)=>`<div class="pp-sl">${slideHTML(s,i)}</div>`).join('')}</div>`);
 function printHTML(h){let p=$('#printArea');if(!p){p=document.createElement('div');p.id='printArea';document.body.appendChild(p)}p.innerHTML=h;document.body.classList.add('printing');const done=()=>{document.body.classList.remove('printing');p.innerHTML='';W.removeEventListener('afterprint',done)};W.addEventListener('afterprint',done);setTimeout(()=>{try{W.print()}catch(e){done()}},400)}
