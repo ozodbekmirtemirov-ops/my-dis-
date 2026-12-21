@@ -185,12 +185,12 @@ function sents(t){const raw=String(t||'').replace(/\u0301/g,'').replace(/\s*\([^
 function shortS(x,max=170){x=x.replace(/\.\.$/,'.').trim();if(x.length<=max)return x;const c=x.slice(0,max);const k=Math.max(c.lastIndexOf(', '),c.lastIndexOf(' — '),c.lastIndexOf('; '));return (k>60?c.slice(0,k):c.slice(0,c.lastIndexOf(' '))).replace(/[,;:—\s]+$/,'')+'…'}
 const okS=x=>!(/=/.test(x)&&x.length>70)&&!/[A-Za-z]\d?[−-]\d[A-Z]/.test(x)&&!/\b[A-Z]{2,}[−-]/.test(x);
 function pick(arr,k){const good=arr.filter(okS);const sh=good.filter(x=>x.length<=170),lg=good.filter(x=>x.length>170);return [...sh,...lg].slice(0,k).sort((x,y)=>arr.indexOf(x)-arr.indexOf(y)).map(x=>shortS(x))}
-function cloze(sn){const m=sn.match(/(\d[\d\s,.]*\d|\d)(\s*(%|°C|км|м|кг|г|мм|лет|года?|век[а-я]*|млн|млрд|тыс\.?))?/);if(!m||sn.length>200)return null;const ans=m[0].trim();if(/^1[0-9]{3}$/.test(ans.replace(/\s/g,''))&&!/год/.test(sn))return null;return {q:shortS(sn.replace(m[0],'_____'),190),a:ans}}
+function cloze(sn){const m=sn.match(/(\d[\d\s,.]*\d|\d)(?:\s*(?:%|°C|мм|км|кг|млн|млрд|тыс\.?|лет|год[а-я]*|век[а-я]*|м|г)(?![а-яё]))?/i);if(!m||sn.length>200)return null;const ans=m[0].trim();if(/^1[0-9]{3}$/.test(ans.replace(/\s/g,''))&&!/год/.test(sn))return null;return {q:shortS(sn.replace(m[0],'_____'),190),a:ans}}
 function buildSlides(pg,n,meta){const parts=pg.text.split(/\n(?===+\s)/);const lead=parts.shift()||'';const secs=[];
   for(const p of parts){const m=p.match(/^(=+)\s*(.+?)\s*=+\s*\n?([\s\S]*)$/);if(!m)continue;const lvl=m[1].length,h=m[2].trim(),body=sents(m[3]);if(SKIP.test(h))continue;if(lvl===2)secs.push({h,s:body});else if(secs.length)secs[secs.length-1].s.push(...body);else secs.push({h,s:body})}
   const L=sents(lead);let im=0;const img=()=>pg.imgs.length?pg.imgs[(im++)%pg.imgs.length]:'';
   const sl=[{t:'title',h:meta.topic,sub:[meta.subject,meta.grade?meta.grade+' класс':''].filter(Boolean).join(' · '),img:img()}];
-  sl.push({t:'text',h:'Главное',b:pick(L,3),img:img()});
+  sl.push({t:'text',h:'Главное',b:[shortS(L[0]||'',200),...pick(L.slice(1),2)].filter(Boolean),img:img()});
   const body=Math.max(1,n-4);const pool=secs.filter(s=>s.s.filter(okS).length);let used=0;
   for(const s of pool){if(used>=body)break;sl.push({t:'text',h:s.h,b:pick(s.s,3),img:img()});used++}
   let k=3;while(used<body&&L.length>k){sl.push({t:'text',h:'Подробнее',b:pick(L.slice(k,k+3),3),img:img()});k+=3;used++}
