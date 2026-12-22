@@ -295,11 +295,11 @@ function learnView(r){if(!Object.keys(CUR()).length&&!LS.currAsked){LS.currAsked
   if(p[1]==='help')return uWrap(helpView(),'help');
   if(p[1]==='tools')return uWrap(`<h1>Инструменты</h1><div class="u-list">${TOOL_LIST.filter(t=>t.k!=='pick'&&t.k!=='board').map(t=>`<button data-a="go" data-h="learn-tool-${t.k}"><b>${t.n}</b><span>${t.d}</span></button>`).join('')}</div>`,'tools');
   const g=LS.g,subs=g?lSubjects(g):[],s=subs.find(x=>x.k===LS.k),pr=lProg();
-  if(!g)return uWrap(`<h1>В каком ты классе?</h1><div class="u-gr">${[1,2,3,4,5,6,7,8,9,10,11].map(n=>`<button data-a="lr-g" data-g="${n}">${n}</button>`).join('')}</div>`,'sub');
+  if(!g)return uWrap(`<h1>В каком ты классе?</h1><div class="u-gr">${[1,2,3,4,5,6,7,8,9,10,11].map(n=>`<button data-a="lr-g" data-g="${n}">${n}<small>класс</small></button>`).join('')}</div>`,'sub');
   if(!s){const last=pr.last&&pr.last.g===g?subs.find(x=>x.k===pr.last.k):null;const srt=[...subs].sort((a,b)=>a.n.localeCompare(b.n,'ru'));
     return uWrap(`<div class="u-h"><h1>${g} класс</h1><button class="u-a" data-a="lr-g" data-g="0">Сменить класс</button></div>${pr.solved?`<p class="u-pr">${lStreak(pr)>1?plu(lStreak(pr),'день','дня','дней')+' подряд, ':''}${plu(pr.solved,'задача решена','задачи решены','задач решено')}, верно ${Math.round((pr.right||0)/pr.solved*100)}%</p>`:''}
     ${last?`<button class="u-next" data-a="lr-s" data-k="${last.k}"><span>Продолжить</span><b>${esc(last.n)}</b></button>`:''}
-    <div class="u-sub">${srt.map(x=>`<button data-a="lr-s" data-k="${x.k}">${esc(x.n)}</button>`).join('')}</div>`,'sub')}
+    <div class="u-sub">${srt.map(x=>`<button data-a="lr-s" data-k="${x.k}">${sbIc(x.n)}<b>${esc(x.n)}</b></button>`).join('')}</div>`,'sub')}
   const back=(t,a)=>`<button class="u-a u-back" data-a="${a||'lr-s'}" data-k="">${ic('back')}${t}</button>`;
   if(LS.rdBusy)return uWrap(`${back(esc(s.n),'lr-rdx')}<h1>${esc(LS.topic)}</h1><p class="u-pr">Собираю материал…</p>`,'sub');
   if(LS.rd)return uWrap(back(esc(s.n),'lr-rdx')+lReader(),'sub');

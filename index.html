@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Diplomat Класс — платформа для учителей"><meta property="og:description" content="Тесты, контрольные, презентации и аналитика для Diplomat International School."><meta property="og:url" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/"><meta property="og:image" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/logo.png"><meta property="og:locale" content="ru_RU">
 <link rel="icon" href="logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Diplomat Класс","url":"https://ozodbekmirtemirov-ops.github.io/my-dis-/","applicationCategory":"EducationalApplication","inLanguage":"ru","operatingSystem":"Any","author":{"@type":"Person","name":"Mirtemirov Ozodbek"},"publisher":{"@type":"EducationalOrganization","name":"Diplomat International School","address":"Tashkent, Uzbekistan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"}}</script>
-<link rel="stylesheet" href="tools.css?v=1797960892">
+<link rel="stylesheet" href="tools.css?v=1797960953">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: Diplomat school identity from its video — charcoal sidebar, navy accent, gold pill highlights, dark caption pills — on a calm canvas of white cards. Single theme by choice. */
@@ -342,7 +342,7 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 .ad-heat td.h-g5{background:rgba(61,214,140,.22);color:#3DD68C}.ad-heat td.h-g4{background:rgba(124,147,255,.2);color:#9DB0FF}.ad-heat td.h-g3{background:rgba(242,180,34,.18);color:#F2B422}.ad-heat td.h-g2{background:rgba(255,107,112,.18);color:#FF8A8F}.ad-heat td.nil{color:#4B5275}
 @media print{.ad-top,.ad-f button,.ad-nav,.ad-me{display:none!important}.adm{background:#fff!important;color:#000}.ad-card,.ad-k{border-color:#ccc!important;background:#fff!important;break-inside:avoid}.adm h1,.ad-k .v,.ad-tl span,.ad-pr,.pod-n,.pod-v{color:#000!important;-webkit-text-fill-color:#000!important}}
 </style>
-<link rel="stylesheet" href="ui.css?v=1797960892">
+<link rel="stylesheet" href="ui.css?v=1797960953">
 </head>
 <body>
 
@@ -353,7 +353,7 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>if(/[?&]demo\b/.test(location.search))document.write('<script src="demo-pres.js"><\/script><script src="demo.js?v=1797958297"><\/script>')</script>
 <script src="books.js?v=1797958297"></script>
-<script src="topics-fix.js?v=1797960892"></script>
+<script src="topics-fix.js?v=1797960953"></script>
 <script src="bank5.js"></script>
 <script src="bank6.js"></script>
 <script src="bank7.js"></script>
@@ -578,6 +578,7 @@ function secChips(num,sel,act){const ss=secsNum(num),have=ss.map(x=>normCls(x.na
 const numRow=(sel,act)=>`<div class="nums">${[1,2,3,4,5,6,7,8,9,10,11].map(n=>{const k=secsNum(n).length;return `<button class="${n===sel?'on':''}${k?' my':''}" data-a="${act}" data-n="${n}"><b>${n}</b><small>класс</small>${k?`<em>${k>1?'моих: '+k:'мой'}</em>`:''}</button>`}).join('')}</div>`;
 const SBI={'Алгебра':'x²','Математика':'1+2','Геометрия':'△','Физика':'F=ma','Химия':'H₂O','Биология':'ДНК','География':'N°','Информатика':'</>','Английский язык':'Aa','Русский язык':'Яя','Узбекский язык':'Oʻ','Родной язык':'Oʻ','Немецкий язык':'Ää','Французский язык':'Éé','Литература':'«…»','Всемирная история':'XX','История':'XX','История Узбекистана':'XIV','Музыка':'♪','Естествознание':'CO₂','Астрономия':'☉'};
 const SBCL=['#2E43A6','#0E7C86','#B4552D','#6B3FA0','#1F7A4D','#A8324A'];
+const sbIc=n=>{const ki=Object.keys(SBI).indexOf(n),h=ki<0?n.length:ki;return `<i style="--c:${SBCL[h%SBCL.length]}">${esc(SBI[n]||n.slice(0,2))}</i>`};
 const sbCard=(n,on,act,cnt)=>{const ki=Object.keys(SBI).indexOf(n),h=ki<0?n.length:ki;return `<button class="sbk${on?' on':''}" data-a="${act}" data-s="${esc(n)}" style="--c:${SBCL[h%SBCL.length]}"><i>${esc(SBI[n]||n.slice(0,2))}</i><span><b>${esc(n)}</b>${cnt?`<small>${cnt}</small>`:''}</span></button>`};
 const stepH=(n,t,d)=>`<div class="sth"><i>${n}</i><div><h2>${t}</h2>${d?`<p>${d}</p>`:''}</div></div>`;
 A.qs=d=>{const n=+d.n;let g=S.grades.find(x=>x.num===n);if(!g){put('grades','g'+n,{name:n+' класс',num:n},true);g=gradeById('g'+n)}const id='c'+uid(),name=`${n} «${d.c}»`;put('sections',id,{gradeId:g.id,name,count:0});log(`Добавлен класс: ${name}`);toast(`Класс ${name} добавлен`);if(d.then&&A[d.then])A[d.then]({id});else render()};
@@ -883,9 +884,9 @@ const TEXTBOOKS=window.TEXTBOOKS||{};
 function bookCards(g){const L=TEXTBOOKS[g];if(!L||!L.length)return '';const card=([n,u,y])=>`<a class="bk${/тетрадь|методика/i.test(n)?' wb':''}" href="${u}" target="_blank" rel="noopener">${ic('book')}<b>${esc(n)}</b><small>${y?y+' · ':''}${/^https?:/.test(u)?'oliygoh.uz':'PDF на сайте'}</small></a>`;const main=L.filter(x=>!/тетрадь|методика/i.test(x[0])),extra=L.filter(x=>/тетрадь|методика/i.test(x[0]));return `<div class="card"><h2 style="margin-bottom:4px">Учебники ${g} класса</h2><div class="muted small" style="margin-bottom:14px">${main.length} учебников для школ с русским языком обучения. Нажмите — учебник откроется в новой вкладке.</div><div class="bk-g">${main.map(card).join('')}</div>${extra.length?`<h3 style="margin:18px 0 10px">Рабочие тетради и методички</h3><div class="bk-g">${extra.map(card).join('')}</div>`:''}</div>`}
 function booksView(r){const parts=r.split('-'),g=+parts[1]||0,k=parts.slice(2).join('-');const grades=[1,2,3,4,5,6,7,8,9,10,11];const hasCur=Object.keys(CUR()).length>0;
   if(false)return `<div class="head"><div><h1>Темы учебников</h1></div></div><div class="card" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><b>Оглавления учебников ещё не загружены на сервер.</b><div class="muted small">Загрузите файл darslik_mundarija.json (оглавления всех учебников 1–11 классов) — темы сразу появятся у всех учителей.</div><button class="btn pri" data-a="curr-file">Загрузить файл оглавлений</button></div>`;
-  const tabs=`<div class="row" style="flex-wrap:wrap;gap:6px">${grades.map(x=>`<button class="btn small${x===g?' pri':''}" data-a="go" data-h="books-${x}">${x} класс</button>`).join('')}</div>`;
+  const tabs=`${stepH(1,'Выберите класс','Откроются все учебники и темы этого класса')}<div class="nums" style="margin-top:14px">${grades.map(x=>`<button class="${x===g?'on':''}${secsNum(x).length?' my':''}" data-a="go" data-h="books-${x}"><b>${x}</b><small>класс</small></button>`).join('')}</div>`;
   const head=`<div class="head"><div><h1>Учебники</h1><div class="muted">Учебники 1–11 классов и темы каждого учебника — у каждого класса свои.</div></div><span class="sp"></span><button class="btn small" data-a="curr-file">Обновить темы учебников</button></div>`;
-  if(!g)return head+`<div class="card">${tabs}<p class="muted small" style="margin:14px 0 0">Выберите класс — откроются его учебники и темы.</p></div>`;
+  if(!g)return head+`<div class="card">${tabs}</div>`;
   const subs=curSubjects(g);const cur=subs.find(x=>x.k===k);
   const list=!hasCur?`<div class="card muted">Темы учебников сейчас не загрузились. Учебники выше открываются как обычно.</div>`:`<div class="card"><h2 style="margin-bottom:10px">Темы учебников, ${g} класс</h2><div class="row" style="flex-wrap:wrap;gap:6px">${subs.map(x=>`<button class="btn small${cur&&x.k===cur.k?' pri':''}" data-a="go" data-h="books-${g}-${x.k}">${esc(x.n)}</button>`).join('')}</div></div>`;
   const body=!hasCur?'':cur?`<div class="card"><h2>${esc(cur.n)}, ${g} класс</h2><div class="tiny muted" style="margin:4px 0 14px">${esc(cur.b||'')} · ${cur.c.reduce((a,c)=>a+c.t.length,0)} тем</div>${cur.c.map(ch=>`${ch.h?`<h3 style="margin:16px 0 6px">${esc(ch.h)}</h3>`:''}<ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px">${ch.t.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`).join('')}</div>`:'<div class="card muted">Выберите предмет, чтобы увидеть все темы учебника.</div>';
@@ -1105,6 +1106,6 @@ async function boot(){const SBOK=window.DEMO?false:await sbInit();if(!SBOK&&!win
 new MutationObserver(()=>{document.querySelectorAll('[data-qr]:not([data-done])').forEach(el=>{el.dataset.done=1;try{new QRCode(el,{text:el.dataset.qr,width:230,height:230,colorDark:'#0F1531',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR-код не загрузился — используйте код ниже'}})}).observe(document.getElementById('app'),{childList:true,subtree:true});
 boot();
 </script>
-<script src="tools.js?v=1797960892"></script>
+<script src="tools.js?v=1797960953"></script>
 </body>
 </html>
