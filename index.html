@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Diplomat Класс — платформа для учителей"><meta property="og:description" content="Тесты, контрольные, презентации и аналитика для Diplomat International School."><meta property="og:url" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/"><meta property="og:image" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/logo.png"><meta property="og:locale" content="ru_RU">
 <link rel="icon" href="logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Diplomat Класс","url":"https://ozodbekmirtemirov-ops.github.io/my-dis-/","applicationCategory":"EducationalApplication","inLanguage":"ru","operatingSystem":"Any","author":{"@type":"Person","name":"Mirtemirov Ozodbek"},"publisher":{"@type":"EducationalOrganization","name":"Diplomat International School","address":"Tashkent, Uzbekistan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"}}</script>
-<link rel="stylesheet" href="tools.css?v=1797959035">
+<link rel="stylesheet" href="tools.css?v=1797959200">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: Diplomat school identity from its video — charcoal sidebar, navy accent, gold pill highlights, dark caption pills — on a calm canvas of white cards. Single theme by choice. */
@@ -342,7 +342,7 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 .ad-heat td.h-g5{background:rgba(61,214,140,.22);color:#3DD68C}.ad-heat td.h-g4{background:rgba(124,147,255,.2);color:#9DB0FF}.ad-heat td.h-g3{background:rgba(242,180,34,.18);color:#F2B422}.ad-heat td.h-g2{background:rgba(255,107,112,.18);color:#FF8A8F}.ad-heat td.nil{color:#4B5275}
 @media print{.ad-top,.ad-f button,.ad-nav,.ad-me{display:none!important}.adm{background:#fff!important;color:#000}.ad-card,.ad-k{border-color:#ccc!important;background:#fff!important;break-inside:avoid}.adm h1,.ad-k .v,.ad-tl span,.ad-pr,.pod-n,.pod-v{color:#000!important;-webkit-text-fill-color:#000!important}}
 </style>
-<link rel="stylesheet" href="ui.css?v=1797959035">
+<link rel="stylesheet" href="ui.css?v=1797959200">
 </head>
 <body>
 
@@ -353,6 +353,7 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>if(/[?&]demo\b/.test(location.search))document.write('<script src="demo-pres.js"><\/script><script src="demo.js?v=1797958297"><\/script>')</script>
 <script src="books.js?v=1797958297"></script>
+<script src="topics-fix.js?v=1797959200"></script>
 <script src="bank5.js"></script>
 <script src="bank6.js"></script>
 <script src="bank7.js"></script>
@@ -844,9 +845,9 @@ function normCurr(raw){const out={};for(const g in raw){const subs={};Object.key
 let CURR_RAW=null;window.CURR={};
 async function loadCurr(){try{let raw=null;if(db){const snap=await db.collection('curriculum').get();if(snap.docs.length){raw={};snap.docs.forEach(d=>{const x=d.data();if(x&&x.g&&x.d)raw[x.g]=JSON.parse(x.d)})}}
   if(!raw&&window.DEMO){try{const r=await fetch(SB_CFG.url+'/rest/v1/kl_docs?path=like.curriculum/*&select=data',{headers:{apikey:SB_CFG.key,Authorization:'Bearer '+SB_CFG.key}});const j=await r.json();if(j.length){raw={};j.forEach(x=>{const d=x.data;if(d&&d.g&&d.d)raw[d.g]=JSON.parse(d.d)})}}catch(e){}}
-  if(!raw)raw=ls('kl-curr');if(raw){CURR_RAW=raw;window.CURR=normCurr(raw);softRender()}}catch(e){}}
+  if(!raw)raw=ls('kl-curr');if(raw){CURR_RAW=raw;window.CURR=fixCurr(normCurr(raw));softRender()}}catch(e){}}
 async function saveCurr(raw){if(!raw||typeof raw!=='object')throw new Error('bad');const ok=Object.keys(raw).filter(g=>/^\d{1,2}$/.test(g)&&raw[g]&&typeof raw[g]==='object');if(!ok.length)throw new Error('bad');
-  CURR_RAW=raw;window.CURR=normCurr(raw);ls('kl-curr',raw);if(db)for(const g of ok)await db.doc('curriculum/g'+g).set({g,d:JSON.stringify(raw[g]),ts:Date.now()});render()}
+  CURR_RAW=raw;window.CURR=fixCurr(normCurr(raw));ls('kl-curr',raw);if(db)for(const g of ok)await db.doc('curriculum/g'+g).set({g,d:JSON.stringify(raw[g]),ts:Date.now()});render()}
 window.addEventListener('message',e=>{const d=e.data;if(d&&d.type==='kl-curr-import'&&d.raw){saveCurr(d.raw).then(()=>{toast('Темы учебников загружены: '+Object.keys(window.CURR).length+' классов');try{e.source&&e.source.postMessage({type:'kl-curr-ok',n:JSON.stringify(window.CURR).length},'*')}catch(_){}}).catch(()=>toast('Не удалось сохранить темы учебников',true))}});
 A['curr-file']=()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const raw=JSON.parse(await i.files[0].text());await saveCurr(raw);toast('Темы учебников загружены')}catch(e){toast('Это не файл оглавлений учебников (darslik_mundarija.json)',true)}};i.click()};
 const ALL_SUBJ=[...new Set(Object.values(SUBJ_RU))].filter(n=>!['Основы государства и права','Технология','Физкультура','Начальная военная подготовка'].includes(n)).sort((a,b)=>a.localeCompare(b,'ru'));
@@ -1084,6 +1085,6 @@ async function boot(){const SBOK=window.DEMO?false:await sbInit();if(!SBOK&&!win
 new MutationObserver(()=>{document.querySelectorAll('[data-qr]:not([data-done])').forEach(el=>{el.dataset.done=1;try{new QRCode(el,{text:el.dataset.qr,width:230,height:230,colorDark:'#0F1531',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR-код не загрузился — используйте код ниже'}})}).observe(document.getElementById('app'),{childList:true,subtree:true});
 boot();
 </script>
-<script src="tools.js?v=1797959035"></script>
+<script src="tools.js?v=1797959200"></script>
 </body>
 </html>
