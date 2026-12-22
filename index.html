@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Diplomat Класс — платформа для учителей"><meta property="og:description" content="Тесты, контрольные, презентации и аналитика для Diplomat International School."><meta property="og:url" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/"><meta property="og:image" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/logo.png"><meta property="og:locale" content="ru_RU">
 <link rel="icon" href="logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Diplomat Класс","url":"https://ozodbekmirtemirov-ops.github.io/my-dis-/","applicationCategory":"EducationalApplication","inLanguage":"ru","operatingSystem":"Any","author":{"@type":"Person","name":"Mirtemirov Ozodbek"},"publisher":{"@type":"EducationalOrganization","name":"Diplomat International School","address":"Tashkent, Uzbekistan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"}}</script>
-<link rel="stylesheet" href="tools.css?v=1797958450">
+<link rel="stylesheet" href="tools.css?v=1797958589">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: Diplomat school identity from its video — charcoal sidebar, navy accent, gold pill highlights, dark caption pills — on a calm canvas of white cards. Single theme by choice. */
@@ -342,7 +342,7 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 .ad-heat td.h-g5{background:rgba(61,214,140,.22);color:#3DD68C}.ad-heat td.h-g4{background:rgba(124,147,255,.2);color:#9DB0FF}.ad-heat td.h-g3{background:rgba(242,180,34,.18);color:#F2B422}.ad-heat td.h-g2{background:rgba(255,107,112,.18);color:#FF8A8F}.ad-heat td.nil{color:#4B5275}
 @media print{.ad-top,.ad-f button,.ad-nav,.ad-me{display:none!important}.adm{background:#fff!important;color:#000}.ad-card,.ad-k{border-color:#ccc!important;background:#fff!important;break-inside:avoid}.adm h1,.ad-k .v,.ad-tl span,.ad-pr,.pod-n,.pod-v{color:#000!important;-webkit-text-fill-color:#000!important}}
 </style>
-<link rel="stylesheet" href="ui.css?v=1797958450">
+<link rel="stylesheet" href="ui.css?v=1797958589">
 </head>
 <body>
 
@@ -636,7 +636,7 @@ A['t-subj']=d=>{UI.tSubj=d.s;render()};
 A['t-peek']=d=>{const t=getTest(d.id);openModal(`<div class="row"><div><h2>${esc(t.title)}</h2><div class="muted small">Верный ответ выделен зелёным</div></div><span class="sp"></span><button class="btn sq" data-a="close" aria-label="Закрыть">${ic('x')}</button></div><ol class="peek">${t.questions.map(q=>`<li><b>${esc(q.q)}</b><div>${q.o.map((o,k)=>`<span class="${k===q.c?'ok':''}">${'АБВГДЕ'[k]}) ${esc(o)}</span>`).join('')}</div></li>`).join('')}</ol><div class="row" style="flex-wrap:wrap"><span class="sp"></span><button class="btn" data-a="t-edit" data-id="${t.id}">Изменить вопросы</button><button class="btn pri" data-a="t-use" data-id="${t.id}">Провести этот тест</button></div>`,true)};
 A['t-edit']=d=>{closeModal();A['edit-test'](d)};A['t-use']=d=>{closeModal();A.launch({t:d.id,m:route()==='month'?'live':''})};
 function testsView(mode){const ns=sortedGrades().map(g=>g.num).filter(Boolean);let n=UI.testsGrade;if(!ns.includes(n)){const z=S.sections.map(x=>(gradeById(x.gradeId)||{}).num).filter(Boolean).sort((a,b)=>a-b)[0];n=UI.testsGrade=z||0}
-  const live=mode==='live',games=live?S.runs.filter(r=>(r.mode==='live'||(r.mode==='group'&&/^Итог/.test(r.title||''))).sort((a,b)=>b.ts-a.ts).slice(0,6):[];
+  const live=mode==='live',games=live?S.runs.filter(r=>(r.mode==='live'||(r.mode==='group'&&/^Итог/.test(r.title||'')))).sort((a,b)=>b.ts-a.ts).slice(0,6):[];
   return `<div class="head"><div><h1>${live?'Итог месяца':'Тесты'}</h1><div class="muted">${live?'Игра для всего класса: вопрос на доске, ученики отвечают с телефонов, на каждый вопрос 30 секунд.':'Выберите класс, предмет и уровень. Вопросы уже готовы.'}</div></div><span class="sp"></span>${live?'':`<button class="btn" data-a="go" data-h="materials">Тест по PDF</button><button class="btn" data-a="new-test">${ic('plus')}Свой тест</button>`}</div>
   <section class="card stp"><h2>Класс</h2>${numRow(n,'tg')}</section>${n?testPicker(n,'',mode):''}
   ${games.length?`<section class="card stp"><h2>Прошедшие игры</h2><div class="list">${games.map(r=>`<div class="row" style="cursor:pointer" data-a="run-open" data-id="${r.id}"><div style="flex:1"><b>${esc((secById(r.sectionId)||{}).name||'')}</b> · ${esc(r.title)}<div class="tiny muted">${fdate(r.ts)}</div></div>${(r.rows||[]).length?pctChip(runAvg(r)):''}</div>`).join('')}</div></section>`:''}`}
@@ -1084,6 +1084,6 @@ async function boot(){const SBOK=window.DEMO?false:await sbInit();if(!SBOK&&!win
 new MutationObserver(()=>{document.querySelectorAll('[data-qr]:not([data-done])').forEach(el=>{el.dataset.done=1;try{new QRCode(el,{text:el.dataset.qr,width:230,height:230,colorDark:'#0F1531',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR-код не загрузился — используйте код ниже'}})}).observe(document.getElementById('app'),{childList:true,subtree:true});
 boot();
 </script>
-<script src="tools.js?v=1797958450"></script>
+<script src="tools.js?v=1797958589"></script>
 </body>
 </html>
