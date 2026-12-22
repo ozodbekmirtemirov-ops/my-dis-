@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Diplomat Класс — платформа для учителей"><meta property="og:description" content="Тесты, контрольные, презентации и аналитика для Diplomat International School."><meta property="og:url" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/"><meta property="og:image" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/logo.png"><meta property="og:locale" content="ru_RU">
 <link rel="icon" href="logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Diplomat Класс","url":"https://ozodbekmirtemirov-ops.github.io/my-dis-/","applicationCategory":"EducationalApplication","inLanguage":"ru","operatingSystem":"Any","author":{"@type":"Person","name":"Mirtemirov Ozodbek"},"publisher":{"@type":"EducationalOrganization","name":"Diplomat International School","address":"Tashkent, Uzbekistan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"}}</script>
-<link rel="stylesheet" href="tools.css?v=1797958589">
+<link rel="stylesheet" href="tools.css?v=1797958744">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: Diplomat school identity from its video — charcoal sidebar, navy accent, gold pill highlights, dark caption pills — on a calm canvas of white cards. Single theme by choice. */
@@ -342,7 +342,7 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 .ad-heat td.h-g5{background:rgba(61,214,140,.22);color:#3DD68C}.ad-heat td.h-g4{background:rgba(124,147,255,.2);color:#9DB0FF}.ad-heat td.h-g3{background:rgba(242,180,34,.18);color:#F2B422}.ad-heat td.h-g2{background:rgba(255,107,112,.18);color:#FF8A8F}.ad-heat td.nil{color:#4B5275}
 @media print{.ad-top,.ad-f button,.ad-nav,.ad-me{display:none!important}.adm{background:#fff!important;color:#000}.ad-card,.ad-k{border-color:#ccc!important;background:#fff!important;break-inside:avoid}.adm h1,.ad-k .v,.ad-tl span,.ad-pr,.pod-n,.pod-v{color:#000!important;-webkit-text-fill-color:#000!important}}
 </style>
-<link rel="stylesheet" href="ui.css?v=1797958589">
+<link rel="stylesheet" href="ui.css?v=1797958744">
 </head>
 <body>
 
@@ -700,7 +700,7 @@ function finishQuiz(){if(!Q)return;if(Q.kind==='solo'){const t=getTest(Q.testId)
     R={name:`${sec.name} · попытка ${rws.length}`,title:t.title,testId:t.id,runId:id,level:t.level,sectionId:sec.id,...g,pct,review:t.questions.map((q,i)=>({...q,a:Q.ans[i]}))};Q=null;ls('kl-run-'+(me?me.tid:'x'),null);go('result')}
   else{const a=qOrig(),n=Q.ans.filter(x=>x>=0).length;J.ans=Q.ans;Q=null;J.st='done';jSave();if(J.rm)J.rm.presence({st:'done',ans:a,n}).catch(()=>{});render()}}
 function runView(){if(!Q||Q.kind!=='solo')return empty('Сейчас нет запущенного теста. <button class="btn ghost" data-a="go" data-h="tests">К списку тестов</button>');return quizHTML()}
-function scoreCard(pct,correct,total,level,name,title){const m=markOf(pct);
+function scoreCard(pct,correct,total,level,name,title){const m=J&&J.exam&&window.exMark?exMark(pct):markOf(pct);
   return `<div class="card row" style="gap:32px;flex-wrap:wrap;padding:32px"><div class="ring"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="80" stroke="var(--fill)"/><circle class="fg" cx="90" cy="90" r="80" stroke-dasharray="503" stroke-dashoffset="${503*(1-pct/100)}"/></svg><div class="t num">${r0(pct)}%</div></div>
   <div style="flex:1;min-width:260px"><div class="muted">${esc(title)}</div><h1 style="margin:4px 0 16px">${esc(name)}</h1><div class="grid g2" style="gap:14px"><div><div class="tiny muted">Правильных ответов</div><b class="num" style="font-size:22px">${correct} из ${total}</b></div><div><div class="tiny muted">Школьная оценка</div><div class="row">${markBadge(m)}<b>${MARK_NAMES[m]}</b></div></div></div></div></div>`}
 function resultView(){if(!R)return empty('Результат не найден. <button class="btn ghost" data-a="go" data-h="tests">К списку тестов</button>');
@@ -772,8 +772,8 @@ function syncGroup(force){const sess=S.sessions.find(s=>s.id===G.code);if(sess&&
 function monitorView(code){const sess=S.sessions.find(s=>s.id===code);if(sess&&sess.mode==='live')return liveBoard(sess);if(!sess)return empty('Групповой тест с таким кодом не найден. <button class="btn ghost" data-a="go" data-h="tests">К списку тестов</button>');ensureRoom(code);
   const ps=partList(sess),cnt=st=>ps.filter(p=>p.st===st).length,run=S.runs.find(r=>r.id===sess.runId),link=PLATFORM_URL?PLATFORM_URL+'#s-'+code:'';
   const stName={joined:['подключился','blue'],started:['проходит тест','orange'],done:['завершил','green']};
-  return `<div class="head"><div><button class="crumb" data-a="go" data-h="class-${sess.sectionId}">${ic('back')}${esc(sess.sectionName)}</button><h1>${esc(sess.title)}</h1><div class="muted">Групповой тест · ${esc(sess.sectionName)} · ${LV(sess.level).name} · ${sess.minutes} мин</div></div><span class="sp"></span>
-   ${sess.status==='lobby'?`<button class="btn pri big" data-a="g-run" data-c="${code}" ${ps.length?'':'disabled'}>${ic('play')}Начать тест</button>`:sess.status==='running'?`<button class="btn pri big" data-a="g-end" data-c="${code}">Завершить тест</button>`:'<span class="chip green">Тест завершён</span>'}<button class="btn danger" data-a="g-del" data-c="${code}">${sess.status==='finished'?'Закрыть сессию':'Отменить'}</button></div>
+  return `<div class="head"><div><button class="crumb" data-a="go" data-h="class-${sess.sectionId}">${ic('back')}${esc(sess.sectionName)}</button><h1>${esc(sess.title)}</h1><div class="muted">${sess.exam?'Контрольная':'Тест с телефонов'} · ${esc(sess.sectionName)} · ${LV(sess.level).name} · ${sess.minutes} мин</div></div><span class="sp"></span>
+   ${sess.status==='lobby'?`<button class="btn pri big" data-a="g-run" data-c="${code}" ${ps.length?'':'disabled'}>${ic('play')}Начать тест</button>`:sess.status==='running'?`<button class="btn pri big" data-a="g-end" data-c="${code}">Завершить тест</button>`:'<span class="chip green">Тест завершён</span>'}<button class="btn danger" data-a="g-del" data-c="${code}">${sess.status==='finished'?'Закрыть':'Отменить'}</button></div>
   ${G&&G.err?`<div class="card" style="color:var(--red)">${esc(G.err)}</div>`:''}
   ${sess.status!=='finished'?`<div class="grid g21"><div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">${link?`<div class="qr" data-qr="${esc(link)}" aria-label="QR-код для подключения"></div><div class="small muted">Наведите камеру телефона</div>`:""}<div class="muted">Код теста</div><div class="code">${code}</div>${link?`<div class="row" style="max-width:100%"><input class="in small" id="gLink" readonly value="${esc(link)}" style="width:420px;max-width:60vw" aria-label="Ссылка для подключения"><button class="btn" data-a="copy" data-v="${esc(link)}">${ic('copy')}Копировать</button></div>`:''}<div class="small muted">${sess.exam?'Ученики сканируют QR-код и вводят фамилию и имя.':'Участники открывают платформу по ссылке и вводят код. Имена не запрашиваются и не сохраняются.'}</div></div>
    <div class="card"><div class="grid" style="gap:14px"><div><div class="tiny muted">Подключились</div><b class="num" style="font-size:30px">${ps.length}</b></div><div><div class="tiny muted">Начали тест</div><b class="num" style="font-size:30px">${cnt('started')+cnt('done')}</b></div><div><div class="tiny muted">Завершили</div><b class="num" style="font-size:30px">${cnt('done')}</b></div></div></div></div>
@@ -781,7 +781,7 @@ function monitorView(code){const sess=S.sessions.find(s=>s.id===code);if(sess&&s
   :sess.exam&&window.examResults?examResults(run,sess):`<div class="card"><h2 style="margin-bottom:8px">Общие результаты</h2>${run?resultsTable(run):empty('Никто не успел ответить — результаты не сохранены.')}</div>`}`}
 A.copy=d=>{navigator.clipboard.writeText(d.v).then(()=>toast('Скопировано'),()=>{const i=$('#gLink')||$('#bkOut');if(i){i.focus();i.select()}toast('Выделите текст и скопируйте вручную')})};
 A['g-run']=d=>{const s=S.sessions.find(x=>x.id===d.c);put('sessions',s.id,{...s,status:'running',startedAt:Date.now()});toast('Тест начался')};
-A['g-end']=d=>confirmBox('Завершить тест для всех? Ответы тех, кто ещё не закончил, будут засчитаны как есть.',async()=>{if(G&&G.rm&&G.rm.pull)await G.rm.pull();syncGroup(true);{const rm=G&&G.rm;if(rm&&rm.clear)setTimeout(()=>rm.clear(),60000)}const s=S.sessions.find(x=>x.id===d.c);put('sessions',s.id,{...s,status:'finished'});log(`${s.sectionName}: групповой тест «${s.title}» завершён`);toast('Тест завершён, рейтинг обновлён')},'Завершить');
+A['g-end']=d=>confirmBox('Завершить тест для всех? Ответы тех, кто ещё не закончил, будут засчитаны как есть.',async()=>{if(G&&G.rm&&G.rm.pull)await G.rm.pull();syncGroup(true);{const rm=G&&G.rm;if(rm&&rm.clear)setTimeout(()=>rm.clear(),60000)}const s=S.sessions.find(x=>x.id===d.c);put('sessions',s.id,{...s,status:'finished'});log(`${s.sectionName}: групповой тест «${s.title}» завершён`);toast('Тест завершён, результаты сохранены')},'Завершить');
 A['g-del']=d=>{const s=S.sessions.find(x=>x.id===d.c),fin=s.status==='finished';const f=()=>{if(G&&G.rm){G.rm.clear&&G.rm.clear();G.rm.leave().catch(()=>{})}G=null;del('sessions',s.id,true);go('class-'+s.sectionId)};fin?f():confirmBox('Отменить групповой тест? Участники будут отключены, уже сохранённые результаты останутся.',f,'Отменить тест')};
 
 /* ---------- group mode: student ---------- */
@@ -1084,6 +1084,6 @@ async function boot(){const SBOK=window.DEMO?false:await sbInit();if(!SBOK&&!win
 new MutationObserver(()=>{document.querySelectorAll('[data-qr]:not([data-done])').forEach(el=>{el.dataset.done=1;try{new QRCode(el,{text:el.dataset.qr,width:230,height:230,colorDark:'#0F1531',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR-код не загрузился — используйте код ниже'}})}).observe(document.getElementById('app'),{childList:true,subtree:true});
 boot();
 </script>
-<script src="tools.js?v=1797958589"></script>
+<script src="tools.js?v=1797958744"></script>
 </body>
 </html>
