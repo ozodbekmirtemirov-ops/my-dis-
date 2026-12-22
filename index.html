@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Diplomat Класс — платформа для учителей"><meta property="og:description" content="Тесты, контрольные, презентации и аналитика для Diplomat International School."><meta property="og:url" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/"><meta property="og:image" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/logo.png"><meta property="og:locale" content="ru_RU">
 <link rel="icon" href="logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Diplomat Класс","url":"https://ozodbekmirtemirov-ops.github.io/my-dis-/","applicationCategory":"EducationalApplication","inLanguage":"ru","operatingSystem":"Any","author":{"@type":"Person","name":"Mirtemirov Ozodbek"},"publisher":{"@type":"EducationalOrganization","name":"Diplomat International School","address":"Tashkent, Uzbekistan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"}}</script>
-<link rel="stylesheet" href="tools.css?v=1797958297">
+<link rel="stylesheet" href="tools.css?v=1797958450">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: Diplomat school identity from its video — charcoal sidebar, navy accent, gold pill highlights, dark caption pills — on a calm canvas of white cards. Single theme by choice. */
@@ -342,7 +342,7 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 .ad-heat td.h-g5{background:rgba(61,214,140,.22);color:#3DD68C}.ad-heat td.h-g4{background:rgba(124,147,255,.2);color:#9DB0FF}.ad-heat td.h-g3{background:rgba(242,180,34,.18);color:#F2B422}.ad-heat td.h-g2{background:rgba(255,107,112,.18);color:#FF8A8F}.ad-heat td.nil{color:#4B5275}
 @media print{.ad-top,.ad-f button,.ad-nav,.ad-me{display:none!important}.adm{background:#fff!important;color:#000}.ad-card,.ad-k{border-color:#ccc!important;background:#fff!important;break-inside:avoid}.adm h1,.ad-k .v,.ad-tl span,.ad-pr,.pod-n,.pod-v{color:#000!important;-webkit-text-fill-color:#000!important}}
 </style>
-<link rel="stylesheet" href="ui.css?v=1797958297">
+<link rel="stylesheet" href="ui.css?v=1797958450">
 </head>
 <body>
 
@@ -538,7 +538,7 @@ function render(){const app=$('#app');if(!ready){app.innerHTML='<div class="cent
   else if(r==='launch'){sec=L&&L.mode==='live'?'month':'tests';body=launchView()}
   else if(r==='run'){sec='tests';body=runView()}
   else if(r==='result'){sec='tests';body=resultView()}
-  else if(r.startsWith('s-')){sec='tests';body=monitorView(r.slice(2).toUpperCase())}
+  else if(r.startsWith('s-')){const z=S.sessions.find(x=>x.id===r.slice(2).toUpperCase());sec=z&&z.exam?'exam':z&&z.mode==='live'?'month':'tests';body=monitorView(r.slice(2).toUpperCase())}
   else if(r==='stats'){sec='stats';body=statsView()}
   else if(r==='materials'){sec='materials';body=materialsView()}
   else if(r==='books'||r.startsWith('books-')){sec='books';body=booksView(r)}
@@ -620,9 +620,9 @@ function overviewTab(s,st){const rs=rows({sectionId:s.id}),runs=runsOf({sectionI
 function testsTab(s,g){const ts=allTests().filter(t=>t.gradeNum===g.num&&t.status==='ready'&&(!(meta().subjects||[]).length||mySubj().includes(t.subject||subjectFor(t.gradeNum)))),own=ts.filter(t=>!t.builtin),runs=runsOf({sectionId:s.id}),live=S.sessions.filter(x=>x.sectionId===s.id&&x.status!=='finished');
   return `${testPicker(g.num,s.id)}
   ${live.length?`<div class="card"><h2 style="margin-bottom:8px">Идут групповые тесты</h2><div class="list">${live.map(x=>`<div class="row"><b class="num">${x.id}</b><span>${esc(x.title)}</span><span class="sp"></span><button class="btn pri" data-a="go" data-h="s-${x.id}">Открыть</button></div>`).join('')}</div></div>`:''}
-  <div class="card"><h2 style="margin-bottom:8px">Проведённые тесты</h2>${runs.length?`<div class="list">${runs.map(r=>`<div class="row"><div><b>${esc(r.title)}</b><div class="tiny muted">${fdt(r.ts)} · ${r.mode==='group'?'групповой':'на экране учителя'} · ${plural((r.rows||[]).length,'попытка','попытки','попыток')}</div></div><span class="sp"></span>${pctChip(runAvg(r))}<button class="btn" data-a="run-open" data-id="${r.id}">Результаты</button><button class="btn sq danger" data-a="run-del" data-id="${r.id}" aria-label="Удалить">${ic('trash')}</button></div>`).join('')}</div>`:empty('В этом классе тесты ещё не проводились.')}</div>`}
+  <div class="card"><h2 style="margin-bottom:8px">Проведённые тесты</h2>${runs.length?`<div class="list">${runs.map(r=>`<div class="row"><div><b>${esc(r.title)}</b><div class="tiny muted">${fdt(r.ts)} · ${r.exam?'контрольная':r.mode==='live'?'игра':r.mode==='group'?'с телефонов':'на доске'} · ${plural((r.rows||[]).length,'попытка','попытки','попыток')}</div></div><span class="sp"></span>${pctChip(runAvg(r))}<button class="btn" data-a="run-open" data-id="${r.id}">Результаты</button><button class="btn sq danger" data-a="run-del" data-id="${r.id}" aria-label="Удалить">${ic('trash')}</button></div>`).join('')}</div>`:empty('В этом классе тесты ещё не проводились.')}</div>`}
 A['run-open']=d=>{const r=S.runs.find(x=>x.id===d.id);openModal(`<div class="row"><div><h2>${esc(r.title)}</h2><div class="muted small">${fdt(r.ts)} · ${LV(r.level).name}</div></div><span class="sp"></span><button class="btn sq" data-a="close" aria-label="Закрыть">${ic('x')}</button></div>${resultsTable(r)}`,true)};
-function resultsTable(r){const rs=(r.rows||[]).map((w,i)=>{const p=w.total?w.correct/w.total*100:0;return{...w,label:(r.mode==='group'?'Участник ':'Попытка ')+(i+1),p}});
+function resultsTable(r){const rs=(r.rows||[]).map((w,i)=>{const p=w.total?w.correct/w.total*100:0;return{...w,label:(r.mode==='group'||r.mode==='live'?'Участник ':'Попытка ')+(i+1),p}});
   return rs.length?`<div class="scroll"><table class="tbl"><thead><tr><th>Попытка</th><th>Верно</th><th>%</th><th>Оценка</th></tr></thead><tbody>${rs.map(w=>`<tr><td><b>${w.label}</b></td><td class="num">${w.correct}/${w.total}</td><td>${pctChip(w.p)}</td><td>${markBadge(markOf(w.p))}</td></tr>`).join('')}</tbody></table></div>`:empty('Результатов пока нет.')}
 A['run-del']=d=>{const r=S.runs.find(x=>x.id===d.id);confirmBox(`Удалить результаты теста «${r.title}» от ${fdate(r.ts)}?`,()=>{del('runs',r.id);log(`Удалены результаты теста: ${r.title}`);toast('Результаты удалены')},'Удалить')};
 
@@ -636,7 +636,7 @@ A['t-subj']=d=>{UI.tSubj=d.s;render()};
 A['t-peek']=d=>{const t=getTest(d.id);openModal(`<div class="row"><div><h2>${esc(t.title)}</h2><div class="muted small">Верный ответ выделен зелёным</div></div><span class="sp"></span><button class="btn sq" data-a="close" aria-label="Закрыть">${ic('x')}</button></div><ol class="peek">${t.questions.map(q=>`<li><b>${esc(q.q)}</b><div>${q.o.map((o,k)=>`<span class="${k===q.c?'ok':''}">${'АБВГДЕ'[k]}) ${esc(o)}</span>`).join('')}</div></li>`).join('')}</ol><div class="row" style="flex-wrap:wrap"><span class="sp"></span><button class="btn" data-a="t-edit" data-id="${t.id}">Изменить вопросы</button><button class="btn pri" data-a="t-use" data-id="${t.id}">Провести этот тест</button></div>`,true)};
 A['t-edit']=d=>{closeModal();A['edit-test'](d)};A['t-use']=d=>{closeModal();A.launch({t:d.id,m:route()==='month'?'live':''})};
 function testsView(mode){const ns=sortedGrades().map(g=>g.num).filter(Boolean);let n=UI.testsGrade;if(!ns.includes(n)){const z=S.sections.map(x=>(gradeById(x.gradeId)||{}).num).filter(Boolean).sort((a,b)=>a-b)[0];n=UI.testsGrade=z||0}
-  const live=mode==='live',games=live?S.runs.filter(r=>r.mode==='live').sort((a,b)=>b.ts-a.ts).slice(0,6):[];
+  const live=mode==='live',games=live?S.runs.filter(r=>(r.mode==='live'||(r.mode==='group'&&/^Итог/.test(r.title||''))).sort((a,b)=>b.ts-a.ts).slice(0,6):[];
   return `<div class="head"><div><h1>${live?'Итог месяца':'Тесты'}</h1><div class="muted">${live?'Игра для всего класса: вопрос на доске, ученики отвечают с телефонов, на каждый вопрос 30 секунд.':'Выберите класс, предмет и уровень. Вопросы уже готовы.'}</div></div><span class="sp"></span>${live?'':`<button class="btn" data-a="go" data-h="materials">Тест по PDF</button><button class="btn" data-a="new-test">${ic('plus')}Свой тест</button>`}</div>
   <section class="card stp"><h2>Класс</h2>${numRow(n,'tg')}</section>${n?testPicker(n,'',mode):''}
   ${games.length?`<section class="card stp"><h2>Прошедшие игры</h2><div class="list">${games.map(r=>`<div class="row" style="cursor:pointer" data-a="run-open" data-id="${r.id}"><div style="flex:1"><b>${esc((secById(r.sectionId)||{}).name||'')}</b> · ${esc(r.title)}<div class="tiny muted">${fdate(r.ts)}</div></div>${(r.rows||[]).length?pctChip(runAvg(r)):''}</div>`).join('')}</div></section>`:''}`}
@@ -692,12 +692,13 @@ A['q-pick']=d=>{Q.ans[Q.i]=+d.k;quizChanged();render()};
 A['q-go']=d=>{Q.i=Math.max(0,Math.min(Q.questions.length-1,+d.i));quizChanged(true);render()};
 A['q-finish']=()=>{const left=Q.ans.filter(a=>a<0).length;confirmBox(left?`Без ответа осталось вопросов: ${left}. Завершить тест?`:'Завершить тест и показать результат?',finishQuiz,'Завершить')};
 function qOrig(){if(!Q||!Q.perm)return Q.ans;const out=Q.ans.map(()=>-1);Q.ans.forEach((a,i)=>{if(a>=0)out[Q.perm.order[i]]=Q.perm.opts[i][a]});return out}
-function quizChanged(navOnly){if(Q.kind==='solo')ls('kl-run-'+(me?me.tid:'x'),Q);else if(J){try{sessionStorage.setItem('kl-j',JSON.stringify({code:J.code,pid:J.pid,name:J.name,nm:J.nm,exam:J.exam,leaves:J.leaves||0,ans:Q.ans}))}catch(e){}if(!navOnly&&J.rm)J.rm.presence({ans:qOrig(),n:Q.ans.filter(a=>a>=0).length}).catch(()=>{})}}
+function jSave(){try{sessionStorage.setItem('kl-j',JSON.stringify({code:J.code,pid:J.pid,name:J.name,nm:J.nm,nick:J.nick,a:J.a,exam:J.exam,leaves:J.leaves||0,st:J.st==='done'?'done':'joined',ans:Q?Q.ans:J.ans}))}catch(e){}}
+function quizChanged(navOnly){if(Q.kind==='solo')ls('kl-run-'+(me?me.tid:'x'),Q);else if(J){jSave();if(!navOnly&&J.rm)J.rm.presence({ans:qOrig(),n:Q.ans.filter(a=>a>=0).length}).catch(()=>{})}}
 function finishQuiz(){if(!Q)return;if(Q.kind==='solo'){const t=getTest(Q.testId),sec=secById(Q.sectionId);if(!t||!sec){Q=null;ls('kl-run-'+(me?me.tid:'x'),null);toast('Тест или класс были удалены — результат не сохранён',true);return go('tests')}
     const g=gradeRows(t,Q.ans),pct=g.correct/g.total*100,id=Q.runId||'r'+uid(),old=S.runs.find(r=>r.id===id),rws=[...((old&&old.rows)||[]),{answers:Q.ans,...g}];
     put('runs',id,{sectionId:sec.id,gradeId:sec.gradeId,testId:t.id,title:t.title,subject:t.subject,topic:t.topic,level:t.level,ts:old?old.ts:Date.now(),mode:'solo',rows:rws},true);log(`${sec.name}: тест «${t.title}» — ${r0(pct)}%`);
     R={name:`${sec.name} · попытка ${rws.length}`,title:t.title,testId:t.id,runId:id,level:t.level,sectionId:sec.id,...g,pct,review:t.questions.map((q,i)=>({...q,a:Q.ans[i]}))};Q=null;ls('kl-run-'+(me?me.tid:'x'),null);go('result')}
-  else{const a=qOrig(),n=Q.ans.filter(x=>x>=0).length;J.ans=Q.ans;Q=null;J.st='done';if(J.rm)J.rm.presence({st:'done',ans:a,n}).catch(()=>{});render()}}
+  else{const a=qOrig(),n=Q.ans.filter(x=>x>=0).length;J.ans=Q.ans;Q=null;J.st='done';jSave();if(J.rm)J.rm.presence({st:'done',ans:a,n}).catch(()=>{});render()}}
 function runView(){if(!Q||Q.kind!=='solo')return empty('Сейчас нет запущенного теста. <button class="btn ghost" data-a="go" data-h="tests">К списку тестов</button>');return quizHTML()}
 function scoreCard(pct,correct,total,level,name,title){const m=markOf(pct);
   return `<div class="card row" style="gap:32px;flex-wrap:wrap;padding:32px"><div class="ring"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="80" stroke="var(--fill)"/><circle class="fg" cx="90" cy="90" r="80" stroke-dasharray="503" stroke-dashoffset="${503*(1-pct/100)}"/></svg><div class="t num">${r0(pct)}%</div></div>
@@ -722,9 +723,9 @@ A['lv-next']=d=>{const s=S.sessions.find(x=>x.id===d.c);if(!s)return;const t=get
   if(s.phase==='reveal'){if(s.qi+1>=s.questions.length)return lvFinish(s);lvPush(s,{phase:'board'})}};
 function lvFinish(s){const t=getTest(s.testId),sec=secById(s.sectionId);const peers=lvPeers();
   const rows=peers.map(p=>{const answers=t.questions.map((q,i)=>{const a=(p.a||{})[i];return a?a.c:-1});return{pid:p.pid,answers,correct:answers.filter((a,i)=>a===t.questions[i].c).length,total:t.questions.length}});
-  if(rows.length&&sec)put('runs',s.runId,{sectionId:sec.id,gradeId:sec.gradeId,testId:t.id,title:t.title,subject:t.subject,topic:t.topic,level:t.level,ts:Date.now(),mode:'group',code:s.id,rows},true);
+  if(rows.length&&sec)put('runs',s.runId,{sectionId:sec.id,gradeId:sec.gradeId,testId:t.id,title:t.title,subject:t.subject,topic:t.topic,level:t.level,ts:Date.now(),mode:'live',code:s.id,rows},true);
   log(`${s.sectionName}: игра «${t.title}» завершена`);lvPush(s,{phase:'final',status:'finished'})}
-A['lv-close']=d=>{const s=S.sessions.find(x=>x.id===d.c);if(G&&G.rm)G.rm.leave().catch(()=>{});G=null;if(s)del('sessions',s.id,true);go('class-'+(s?s.sectionId:''))};
+A['lv-close']=d=>{const s=S.sessions.find(x=>x.id===d.c);if(G&&G.rm&&G.rm.clear)G.rm.clear();if(G&&G.rm)G.rm.leave().catch(()=>{});G=null;if(s)del('sessions',s.id,true);go('class-'+(s?s.sectionId:''))};
 function lvTimer(sess){clearInterval(LVT);if(sess.phase!=='question')return;LVT=setInterval(()=>{const s=S.sessions.find(x=>x.id===sess.id);if(!s||s.phase!=='question'){clearInterval(LVT);return}
   const left=LV_T-(Date.now()-s.qStart)/1000,peers=lvPeers(),ans=peers.filter(p=>(p.a||{})[s.qi]).length;const el=document.getElementById('lvLeft');if(el)el.textContent=Math.max(0,Math.ceil(left));const br=document.getElementById('lvBar');if(br)br.style.width=Math.max(0,left/LV_T*100)+'%';
   if(left<=0||(peers.length&&ans>=peers.length)){clearInterval(LVT);A['lv-next']({c:s.id})}},250)}
@@ -749,8 +750,8 @@ function lvPhone(s){const me2=(s.sc||{})[J.pid]||{s:0,r:'—',c:0},n=s.questions
   else if(s.phase==='board')h=`<div class="ph-c"><div class="ph-big">${me2.r} место</div><p>${me2.s} очков</p></div>`;
   else h=`<div class="ph-c"><div class="ph-big">Игра окончена</div><div class="ph-nick">${me2.r} место</div><p>${me2.s} очков · верно ${me2.c} из ${n}</p></div>`;
   return `<div class="ph">${h}</div>`}
-A['lv-ans']=d=>{const s=J&&J.sess;if(!s||s.phase!=='question'||(J.a||{})[s.qi])return;J.a=J.a||{};J.a[s.qi]={c:+d.i,t:Date.now()-(J.lqt||Date.now())};J.rm&&J.rm.presence({a:J.a}).catch(()=>{});try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}render()};
-A['lv-nick']=async()=>{const v=($('#jNick').value||'').trim().slice(0,15);if(!v){J.err='Введи своё имя';return render()}J.nick=v;J.a={};J.st='joined';J.err='';J.busy=false;render();await jConnect();if(J.rm)J.rm.presence({nick:J.nick,a:{}}).catch(()=>{});render()};
+A['lv-ans']=d=>{const s=J&&J.sess;if(!s||s.phase!=='question'||(J.a||{})[s.qi])return;J.a=J.a||{};J.a[s.qi]={c:+d.i,t:Date.now()-(J.lqt||Date.now())};jSave();J.rm&&J.rm.presence({a:J.a}).catch(()=>{});try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}render()};
+A['lv-nick']=async()=>{const v=($('#jNick').value||'').trim().slice(0,15);if(!v){J.err='Введи своё имя';return render()}J.nick=v;J.a={};J.st='joined';J.err='';J.busy=false;render();jSave();await jConnect();if(J.rm)J.rm.presence({nick:J.nick,a:J.a||{}}).catch(()=>{});render()};
 
 /* ---------- group mode: teacher ---------- */
 const genCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c;do{c=Array.from({length:6},()=>a[Math.floor(Math.random()*a.length)]).join('')}while(S.sessions.some(s=>s.id===c));return c};
@@ -780,8 +781,8 @@ function monitorView(code){const sess=S.sessions.find(s=>s.id===code);if(sess&&s
   :sess.exam&&window.examResults?examResults(run,sess):`<div class="card"><h2 style="margin-bottom:8px">Общие результаты</h2>${run?resultsTable(run):empty('Никто не успел ответить — результаты не сохранены.')}</div>`}`}
 A.copy=d=>{navigator.clipboard.writeText(d.v).then(()=>toast('Скопировано'),()=>{const i=$('#gLink')||$('#bkOut');if(i){i.focus();i.select()}toast('Выделите текст и скопируйте вручную')})};
 A['g-run']=d=>{const s=S.sessions.find(x=>x.id===d.c);put('sessions',s.id,{...s,status:'running',startedAt:Date.now()});toast('Тест начался')};
-A['g-end']=d=>confirmBox('Завершить тест для всех? Ответы тех, кто ещё не закончил, будут засчитаны как есть.',()=>{syncGroup(true);const s=S.sessions.find(x=>x.id===d.c);put('sessions',s.id,{...s,status:'finished'});log(`${s.sectionName}: групповой тест «${s.title}» завершён`);toast('Тест завершён, рейтинг обновлён')},'Завершить');
-A['g-del']=d=>{const s=S.sessions.find(x=>x.id===d.c),fin=s.status==='finished';const f=()=>{if(G&&G.rm)G.rm.leave().catch(()=>{});G=null;del('sessions',s.id,true);go('class-'+s.sectionId)};fin?f():confirmBox('Отменить групповой тест? Участники будут отключены, уже сохранённые результаты останутся.',f,'Отменить тест')};
+A['g-end']=d=>confirmBox('Завершить тест для всех? Ответы тех, кто ещё не закончил, будут засчитаны как есть.',async()=>{if(G&&G.rm&&G.rm.pull)await G.rm.pull();syncGroup(true);{const rm=G&&G.rm;if(rm&&rm.clear)setTimeout(()=>rm.clear(),60000)}const s=S.sessions.find(x=>x.id===d.c);put('sessions',s.id,{...s,status:'finished'});log(`${s.sectionName}: групповой тест «${s.title}» завершён`);toast('Тест завершён, рейтинг обновлён')},'Завершить');
+A['g-del']=d=>{const s=S.sessions.find(x=>x.id===d.c),fin=s.status==='finished';const f=()=>{if(G&&G.rm){G.rm.clear&&G.rm.clear();G.rm.leave().catch(()=>{})}G=null;del('sessions',s.id,true);go('class-'+s.sectionId)};fin?f():confirmBox('Отменить групповой тест? Участники будут отключены, уже сохранённые результаты останутся.',f,'Отменить тест')};
 
 /* ---------- group mode: student ---------- */
 function joinView(){const wrap=h=>`<div class="center"><div style="width:min(860px,100%);display:flex;flex-direction:column;gap:18px">${h}${isTeacher?`<button class="btn ghost" data-a="leave-join">${ic('back')}Вернуться в режим учителя</button>`:''}</div></div>`;
@@ -803,9 +804,9 @@ function jReset(){if(J){J.unsub&&J.unsub();J.rm&&J.rm.leave().catch(()=>{})}J=nu
 A['j-reset']=()=>{jReset();render()};
 A['j-find']=async()=>{const code=$('#jCode').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code)){J={st:'form',code,err:'Код состоит из 6 букв и цифр.'};return render()}
   J={st:'form',code,pid:'p'+uid(),err:'',busy:true};render();try{const snap=await db.doc('sessions/'+code).get();if(!snap.exists){J.err='Тест с таким кодом не найден. Проверьте код.';return render()}const d=snap.data();if(d.status==='finished'){J.err='Этот тест уже завершён.';return render()}J.sess=d;J.name=pLabel(J.pid);J.ans=[];if(d.mode==='live'){J.st='nick';return render()}if(d.exam){J.exam=true;J.st='exname';return render()}J.st='joined';await jConnect();render()}catch(e){J.st='form';J.err='Не удалось связаться с базой. Попробуйте ещё раз.';render()}};
-async function jConnect(){const code=J.code;J.unsub=db.doc('sessions/'+code).onSnapshot(snap=>{if(!J||J.code!==code)return;J.sess=snap.exists?snap.data():{gone:true};jTick();render()},()=>{});
-  if(room){try{J.rm=await room.join('s-'+code.toLowerCase());await J.rm.presence({pid:J.pid,st:J.st,nm:J.nm||'',leaves:J.leaves||0,ans:J.ans||[],n:(J.ans||[]).filter(a=>a>=0).length})}catch(e){J.err='Нет связи с учителем. Обновите страницу.'}}jTick()}
-function jTick(){const s=J.sess;if(!s||s.gone)return;if(s.status==='running'&&J.st==='joined'){J.st='started';const pm=s.exam&&window.examPerm?examPerm(J.pid,s.questions):null;Q={kind:'group',perm:pm,title:s.title,sub:`${s.sectionName} · ${J.name}`,questions:pm?pm.order.map((oi,i)=>({q:s.questions[oi].q,o:pm.opts[i].map(k=>s.questions[oi].o[k])})):s.questions,ans:s.questions.map((_,i)=>Number.isInteger((J.ans||[])[i])?J.ans[i]:-1),i:0,endsAt:s.startedAt+s.minutes*6e4};J.rm&&J.rm.presence({st:'started'}).catch(()=>{})}
+async function jConnect(){const code=J.code;J.unsub=db.doc('sessions/'+code).onSnapshot(snap=>{if(!J||J.code!==code)return;J.sess=snap.exists?snap.data():{gone:true};if(J.sess.status==='lobby')J.sawLobby=true;jTick();render()},()=>{});
+  if(room){try{J.rm=await room.join('s-'+code.toLowerCase());await J.rm.presence({pid:J.pid,st:J.st,...(J.nick?{nick:J.nick,a:J.a||{}}:{}),nm:J.nm||'',leaves:J.leaves||0,ans:J.ans||[],n:(J.ans||[]).filter(a=>a>=0).length})}catch(e){J.err='Нет связи с учителем. Обновите страницу.'}}jTick()}
+function jTick(){const s=J.sess;if(!s||s.gone)return;if(s.status==='running'&&J.st==='joined'){J.st='started';const pm=s.exam&&window.examPerm?examPerm(J.pid,s.questions):null;Q={kind:'group',perm:pm,title:s.title,sub:`${s.sectionName} · ${J.name}`,questions:pm?pm.order.map((oi,i)=>({q:s.questions[oi].q,o:pm.opts[i].map(k=>s.questions[oi].o[k])})):s.questions,ans:s.questions.map((_,i)=>Number.isInteger((J.ans||[])[i])?J.ans[i]:-1),i:0,endsAt:(J.sawLobby?Date.now():s.startedAt)+s.minutes*6e4};jSave();J.rm&&J.rm.presence({st:'started'}).catch(()=>{})}
   if(s.status==='finished'&&J.st==='started'){Q=null;J.st='done'}}
 
 /* ---------- statistics ---------- */
@@ -1052,13 +1053,15 @@ function sbAdapter(){const c=SBC,parent=p=>p.split('/').slice(0,-1).join('/'),la
     onSnapshot:(cb,err)=>{let alive=true,t=null;const pull=()=>colRef(col,flt).get().then(s=>alive&&cb(s)).catch(e=>err&&err(e));pull();
       const ch=c.channel('c:'+col+':'+uid()).on('postgres_changes',{event:'*',schema:'public',table:'kl_docs',filter:'col=eq.'+col},()=>{clearTimeout(t);t=setTimeout(pull,150)}).subscribe();return()=>{alive=false;c.removeChannel(ch)}}});
   return{collection:c2=>colRef(c2),doc:p=>docRef(p)}}
-function sbRoom(){return{join:async name=>{let mine={},peersCb=null,ch=null,tracked=false;
-  const emit=()=>{if(!peersCb||!ch)return;const st=ch.presenceState();peersCb({peers:Object.values(st).map(a=>({presence:a[a.length-1]}))})};
-  const open=()=>new Promise((res,rej)=>{if(ch)SBC.removeChannel(ch);ch=SBC.channel('room:'+name,{config:{presence:{key:uid(),enabled:true}}});ch.on('presence',{event:'sync'},emit);let done=false;
-    const to=setTimeout(()=>{if(!done){done=true;rej(new Error('timeout'))}},7000);
-    ch.subscribe(st=>{if(st==='SUBSCRIBED'){if(tracked)ch.track(mine).catch(()=>{});if(!done){done=true;clearTimeout(to);res()}}else if((st==='CHANNEL_ERROR'||st==='TIMED_OUT')&&!done){done=true;clearTimeout(to);rej(new Error(st))}})});
-  let err;for(let k=0;k<4;k++){try{await open();err=null;break}catch(e){err=e;await new Promise(r=>setTimeout(r,600))}}if(err)throw err;
-  return{presence:async o=>{mine={...mine,...o};tracked=true;for(let k=0;k<3;k++){try{const r=await ch.track(mine);if(r==='ok')return;}catch(e){}await new Promise(r=>setTimeout(r,500))}},onPeers:(cb,err)=>{peersCb=cb;emit()},leave:async()=>{try{await ch.untrack()}catch(e){}SBC.removeChannel(ch)}}}}}
+/* Ответы учеников хранятся в базе (parts/<код>/<ученик>), поэтому не теряются при обрыве связи */
+function sbRoom(){return{join:async name=>{const c=SBC,col='parts/'+name;let mine={},cb=null,ch=null,iv=null,last='',dirty=false,busy=null,tm=null,dead=false;
+  const push=async()=>{if(busy)return busy;busy=(async()=>{let w=500;while(dirty&&!dead){dirty=false;try{const {error}=await c.from('kl_docs').upsert({path:col+'/'+mine.pid,col,data:mine,updated_at:new Date().toISOString()});if(error)throw error;w=500}catch(e){dirty=true;await new Promise(r=>setTimeout(r,w));w=Math.min(8000,w*2)}}})();try{await busy}finally{busy=null}};
+  const pull=async()=>{const {data,error}=await c.from('kl_docs').select('data').eq('col',col);if(error)throw error;const k=JSON.stringify(data);if(k===last||!cb)return;last=k;cb({peers:(data||[]).map(r=>({presence:r.data}))})};
+  const now=()=>{if(dirty){clearTimeout(tm);push()}};document.addEventListener('visibilitychange',now);window.addEventListener('online',now);
+  return{presence:o=>{mine={...mine,...o};if(!mine.pid)return Promise.resolve();dirty=true;clearTimeout(tm);if(o.st||o.nick||o.a)return push();return new Promise(r=>{tm=setTimeout(()=>push().then(r),350)})},
+    onPeers:f=>{cb=f;let t=null;pull().catch(()=>{});iv=setInterval(()=>pull().catch(()=>{}),2500);ch=c.channel('p:'+name+':'+uid()).on('postgres_changes',{event:'*',schema:'public',table:'kl_docs',filter:'col=eq.'+col},()=>{clearTimeout(t);t=setTimeout(()=>pull().catch(()=>{}),120)}).subscribe()},
+    pull:()=>pull().catch(()=>{}),clear:()=>c.from('kl_docs').delete().eq('col',col).then(()=>{},()=>{}),
+    leave:async()=>{dead=true;clearInterval(iv);document.removeEventListener('visibilitychange',now);window.removeEventListener('online',now);if(ch)c.removeChannel(ch);if(mine.pid&&mine.st==='joined'&&!(mine.a&&Object.keys(mine.a).length))await c.from('kl_docs').delete().eq('path',col+'/'+mine.pid)}}}}}
 async function sbInit(){if(!SB_CFG.url||!SB_CFG.key)return false;try{if(!window.supabase){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
   SBC=window.supabase.createClient(SB_CFG.url,SB_CFG.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'kl-'+uid(),lock:async(n,t,fn)=>await fn()},realtime:{params:{eventsPerSecond:20}}});db=sbAdapter();room=sbRoom();user=null;sample=null;isTeacher=true;return true}catch(e){return false}}
 
@@ -1076,10 +1079,11 @@ async function boot(){const SBOK=window.DEMO?false:await sbInit();if(!SBOK&&!win
   if(me)loadCurr();
   if(db&&!isTeacher){ready=true;try{const sv=JSON.parse(sessionStorage.getItem('kl-j'));if(sv&&sv.code){J={st:'joined',...sv};await jConnect()}}catch(e){}}
   else if(me&&me.role==='admin'){ready=true}else if(me)await loadData();else ready=true;
+  if(db&&isTeacher){try{const r=route(),sv=JSON.parse(sessionStorage.getItem('kl-j'));if(sv&&sv.code&&((!me&&(r==='join'||r==='home'))||r==='join'||(!me&&r==='s-'+sv.code))){const d=await db.doc('sessions/'+sv.code).get();if(d.exists&&(d.data().status!=='finished'||sv.st==='done')){J={...sv,sess:d.data()};if(r==='home')location.hash='join';await jConnect()}else sessionStorage.removeItem('kl-j')}}catch(e){}}
   render()}
 new MutationObserver(()=>{document.querySelectorAll('[data-qr]:not([data-done])').forEach(el=>{el.dataset.done=1;try{new QRCode(el,{text:el.dataset.qr,width:230,height:230,colorDark:'#0F1531',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR-код не загрузился — используйте код ниже'}})}).observe(document.getElementById('app'),{childList:true,subtree:true});
 boot();
 </script>
-<script src="tools.js?v=1797958297"></script>
+<script src="tools.js?v=1797958450"></script>
 </body>
 </html>
