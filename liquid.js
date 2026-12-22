@@ -2,7 +2,7 @@
 (function(){
 const NAVS=[['navs','.side .navs'],['tab','.tabbar'],['u','.u-top nav']],ST={};
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-let raf=0,last=0,drag=null;
+let raf=0,last=0,drag=null,handled=0;
 const btns=n=>[...n.querySelectorAll('.lq-b>button')];
 const box=b=>({x:b.offsetLeft,w:b.offsetWidth});
 function mount(key,sel){const n=document.querySelector(sel);if(!n||n._lq||!n.querySelector(':scope>button'))return;n._lq=1;
@@ -10,8 +10,8 @@ function mount(key,sel){const n=document.querySelector(sel);if(!n||n._lq||!n.que
   const l=document.createElement('div');l.className='lq-l';l.setAttribute('aria-hidden','true');l.inert=true;
   const c=document.createElement('div');c.className='lq-c';c.innerHTML=b.innerHTML;c.querySelectorAll('button').forEach(x=>{x.removeAttribute('data-a');x.removeAttribute('data-h');x.tabIndex=-1;x.disabled=false;x.setAttribute('aria-current','false')});
   l.append(c);n.append(b,l);n.classList.add('lq');
-  n.addEventListener('pointerdown',e=>{if(e.button)return;const s=ST[key];if(!s)return;drag={key,sel,x0:e.clientX,moved:false};s.px=e.clientX;kick()});
-  n.addEventListener('click',e=>{if(e.isTrusted&&e.detail>0){e.stopPropagation();e.preventDefault()}},true);
+  n.addEventListener('pointerdown',e=>{if(e.button)return;let s=ST[key];if(!s){const q=box(near(n,local(n,e.clientX)));s=ST[key]={x:q.x,w:q.w,vx:0,vw:0,l:0,vl:0}}handled=0;drag={key,sel,x0:e.clientX,moved:false};s.px=e.clientX;kick()});
+  n.addEventListener('click',e=>{if(e.isTrusted&&e.detail>0&&handled&&performance.now()-handled<700){e.stopPropagation();e.preventDefault()}},true);
   n.addEventListener('dragstart',e=>e.preventDefault());
   const on=n.querySelector('.lq-b>button.on');
   if(on&&n.offsetWidth){const t=box(on);if(!ST[key])ST[key]={x:t.x,w:t.w,vx:0,vw:0,l:0,vl:0};draw(key,n)}
@@ -41,11 +41,11 @@ function tick(now){const dt=Math.min(.032,(now-last)/1000||.016);last=now;let li
     draw(key,n)}
   if(live)raf=requestAnimationFrame(tick);else raf=0}
 function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
-window.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x0)>5)drag.moved=true;ST[drag.key].px=e.clientX;kick()});
-window.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;const n=document.querySelector(d.sel),s=ST[d.key];kick();if(!n||!n.offsetWidth)return;
+window.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x0)>5)drag.moved=true;if(ST[drag.key])ST[drag.key].px=e.clientX;kick()});
+window.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;const n=document.querySelector(d.sel),s=ST[d.key];kick();if(!n||!n.offsetWidth||!s)return;
   const r=n.getBoundingClientRect();if(!d.moved&&(e.clientY<r.top-30||e.clientY>r.bottom+30))return;
   const b=near(n,local(n,e.clientX)),i=btns(n).indexOf(b);s.go={i,t:performance.now()+350};
-  const old=btns(n).findIndex(x=>x.classList.contains('on'));document.documentElement.style.setProperty('--dx',(i>=old?1:-1)*26+'px');b.click()});
+  const old=btns(n).findIndex(x=>x.classList.contains('on'));document.documentElement.style.setProperty('--dx',(i>=old?1:-1)*26+'px');handled=performance.now();b.click()});
 window.addEventListener('pointercancel',()=>{drag=null;kick()});
 const all=()=>NAVS.forEach(x=>mount(...x));
 new MutationObserver(all).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
