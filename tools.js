@@ -167,11 +167,14 @@ const WK='https://ru.wikipedia.org/w/api.php?format=json&origin=*&';
 async function wj(q){const r=await fetch(WK+q);if(!r.ok)throw new Error('net');return r.json()}
 async function wikiFind(q,subj){const SUBJW={'Физика':'физика','Химия':'химия','Биология':'биология','География':'география','Алгебра':'алгебра','Геометрия':'геометрия','Математика':'математика','Русский язык':'русский язык','Литература':'литература','История':'история','Всемирная история':'история','Информатика':'информатика','Естествознание':'природа'};
   const sw=SUBJW[subj]||(/истори/i.test(subj||'')?'история':'');let best=null;
+  /* сначала статья с точно таким названием */
+  for(const t of topicQueries(q)){try{const j=await wj('action=query&redirects=1&prop=extracts|pageprops&ppprop=disambiguation&exintro=1&explaintext=1&titles='+encodeURIComponent(t.charAt(0).toUpperCase()+t.slice(1)));const p=Object.values(j.query.pages)[0];if(p&&p.missing===undefined&&!p.pageprops&&(p.extract||'').length>120&&!UNSAFE.test(p.title+' '+p.extract.slice(0,600))&&fitsField(subj,p.title+' '+p.extract.slice(0,700)))return p.title}catch(e){}}
+  const OTHER=/^(орден|медаль|музей|площадь|улица|станция|университет|мечеть|памятник|район|парк|стадион|премия|список)|\((фильм|группа|альбом|песня|роман|игра|журнал|газета|станция|город|село|посёлок|значения|телесериал|фамилия)[^)]*\)/i;
   for(const t of topicQueries(q)){const K=kws(t);if(!K.length)continue;
     for(const sq of (sw?[t+' '+sw,t]:[t])){let h=[];try{const j=await wj('action=query&list=search&srlimit=8&srprop=snippet&srsearch='+encodeURIComponent(sq));h=(j.query&&j.query.search)||[]}catch(e){continue}
       for(const x of h){if(/\(значения\)|^Список|^Категория/.test(x.title))continue;const ti=x.title.toLowerCase().replace(/ё/g,'е'),sn=(x.snippet||'').replace(/<[^>]+>/g,'').toLowerCase().replace(/ё/g,'е');
         if(UNSAFE.test(ti+' '+sn))continue;const th=K.filter(k=>ti.includes(k)).length,ah=K.filter(k=>(ti+' '+sn).includes(k)).length;
-        if(!fitsField(subj,ti+' '+sn))continue;if(th<1||ah<Math.max(Math.min(2,K.length),Math.ceil(K.length*.5)))continue;const sc=th*3+ah-(h.indexOf(x)*.3);if(!best||sc>best.sc)best={sc,title:x.title}}
+        if(!fitsField(subj,ti+' '+sn)||(OTHER.test(x.title)&&!OTHER.test(q)))continue;if(th<1||ah<Math.max(Math.min(2,K.length),Math.ceil(K.length*.5)))continue;const sc=th*3+ah-(h.indexOf(x)*.3);if(!best||sc>best.sc)best={sc,title:x.title}}
       if(best&&best.sc>=4)return best.title}}
   return best?best.title:null}
 async function wikiPage(title){const j=await wj('action=query&redirects=1&prop=extracts|pageimages&explaintext=1&exsectionformat=wiki&piprop=original&titles='+encodeURIComponent(title));const p=Object.values(j.query.pages)[0];
@@ -194,7 +197,7 @@ const FIELD=[[/русск|узбекс|английск/i,/язык|грамма
 const fitsField=(subj,text)=>{const f=FIELD.find(x=>x[0].test(subj||''));return !f||f[1].test(text)};
 const okS=x=>!ETYM.test(x)&&!(/=/.test(x)&&x.length>70)&&!/[A-Za-z]\d?[−-]\d[A-Z]/.test(x)&&!/\b[A-Z]{2,}[−-]/.test(x);
 function pick(arr,k){const good=arr.filter(okS);const sh=good.filter(x=>x.length<=170),lg=good.filter(x=>x.length>170);return [...sh,...lg].slice(0,k).sort((x,y)=>arr.indexOf(x)-arr.indexOf(y)).map(x=>shortS(x))}
-function cloze(sn){const m=sn.match(/(\d[\d\s,.]*\d|\d)(?:\s*(?:%|°C|мм|км|кг|млн|млрд|тыс\.?|лет|год[а-я]*|век[а-я]*|м|г)(?![а-яё]))?/i);if(!m||sn.length>200)return null;const ans=m[0].trim();if(/^1[0-9]{3}$/.test(ans.replace(/\s/g,''))&&!/год/.test(sn))return null;return {q:shortS(sn.replace(m[0],'_____'),190),a:ans}}
+function cloze(sn){const m=sn.match(/(\d[\d\s,.]*\d|\d)(?:\s*(?:%|°C|мм|км|кг|млн|млрд|тыс\.?|лет|год[а-я]*|век[а-я]*|м|г)(?![а-яё]))/i);if(!m||sn.length>200||/[ℵ∈∪∩⊂ℝℕ]/.test(sn))return null;const ans=m[0].trim();if(/^1[0-9]{3}$/.test(ans.replace(/\s/g,''))&&!/год/.test(sn))return null;return {q:shortS(sn.replace(m[0],'_____'),190),a:ans}}
 function listLines(t){const l=String(t||'').split('\n').map(x=>x.replace(/\u0301/g,'').replace(/\[\d+\]/g,'').trim()).filter(x=>x&&x[0]!=='=');const s=l.filter(x=>x.length>=4&&x.length<=130&&!/[:.]$/.test(x.replace(/[;.]$/,''))&&!/displaystyle|[{}\\]|ISBN|https?:/.test(x));return s.length>=3&&s.length>=l.length*.6?s.map(x=>x.replace(/[;.]$/,'')).slice(0,6):null}
 /* вопросы из базы тестов, в которых встречаются слова темы */
 function bankFor(q,subj,g){try{const s=lSubjects(+g||0).find(x=>x.n===subj)||lSubjects(+g||0).find(x=>subj&&x.n.toLowerCase().slice(0,5)===subj.toLowerCase().slice(0,5));if(!s)return[];const w=cleanTopic(q).toLowerCase().replace(/ё/g,'е').split(/[^a-zа-я]+/).filter(x=>x.length>4&&!STOPW.has(x)).map(x=>x.slice(0,Math.min(7,Math.max(5,x.length-2))));if(!w.length)return[];const seen=new Set();
@@ -211,7 +214,7 @@ async function lessonSlides(L,q,subj,g,n){let body=L.b.map(b=>({...b,b:[...b.b],
 function buildSlides(pg,n,meta){const parts=pg.text.split(/\n(?===+\s)/);const lead=parts.shift()||'';const secs=[];const hum=HUM.test(meta.subject||'')||/\(\s*\d{1,2}\s+[а-я]+\s+\d{3,4}|\d{3,4}\s*год\S*\s*[—-]/.test(lead.slice(0,300));let bad=false;
   for(const p of parts){const m=p.match(/^(=+)\s*(.+?)\s*=+\s*\n?([\s\S]*)$/);if(!m)continue;const lvl=m[1].length,h=m[2].trim(),body=sents(m[3]),li=listLines(m[3]);if(lvl===2)bad=SKIP.test(h)||(!hum&&SECBAD.test(h));if(bad||SKIP.test(h)||(!hum&&SECBAD.test(h)))continue;if(lvl===2||li||!secs.length)secs.push({h,s:body,li});else secs[secs.length-1].s.push(...body)}
   if(!hum)secs.sort((a,b)=>(SECGOOD.test(b.h)||!!b.li)-(SECGOOD.test(a.h)||!!a.li));
-  let L=sents(lead);{const z=L.filter(x=>!ETYM.test(x));if(z.length)L=z}let im=0;const img=()=>pg.imgs.length?pg.imgs[(im++)%pg.imgs.length]:'';
+  let L=sents(lead);{const z=L.filter(x=>!ETYM.test(x));if(z.length)L=z;if(!L.length&&lead)L=[shortS(lead.replace(/\u0301/g,'').replace(/\s*\([^()]{0,160}\)/g,'').replace(/\s+/g,' ').trim(),240)]}let im=0;const img=()=>pg.imgs.length?pg.imgs[(im++)%pg.imgs.length]:'';
   const sl=[{t:'title',h:meta.topic,sub:[meta.subject,meta.grade?meta.grade+' класс':''].filter(Boolean).join(' · '),img:img()}];
   sl.push({t:'text',h:'Главное',b:[shortS(L[0]||'',200),...pick(L.slice(1),2)].filter(Boolean),img:img()});
   const body=Math.max(1,n-4);const pool=secs.filter(s=>s.li||s.s.filter(okS).length);let used=0;
