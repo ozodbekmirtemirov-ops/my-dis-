@@ -288,7 +288,7 @@ function lBooks(g,name){const L=(W.TEXTBOOKS||{})[g]||[];const w=name.toLowerCas
 function lTopics(g,name){try{const s=curSubjects(g).find(x=>x.n===name)||curSubjects(g).find(x=>x.n.toLowerCase().startsWith(name.toLowerCase().slice(0,5)));if(!s)return[];const out=[];(s.c||[]).forEach(ch=>ch.t.forEach(t=>{if(goodTopic(t))out.push(t)}));return [...new Set(out)]}catch(e){return[]}}
 const LTOOLS={'Химия':['mendeleev','molar'],'Физика':['phys','calc'],'Математика':['math','mult','calc'],'Алгебра':['math','calc'],'Геометрия':['math','calc'],'Английский язык':['irr'],'Естествознание':['mendeleev']};
 const plu=(n,a,b,c)=>{const m=n%100,k=n%10;return n+' '+(m>10&&m<20?c:k===1?a:k>1&&k<5?b:c)};
-function uWrap(h,sec){const L=[['sub','Предметы','learn'],['help','Домашка','learn-help'],['tools','Инструменты','learn-tools']];return `<div class="u"><header class="u-top"><button class="u-logo" data-a="lr-home" aria-label="На главную"><img src="logo.png" alt=""><b>Diplomat</b></button><nav>${L.map(x=>`<button class="${sec===x[0]?'on':''}" data-a="${x[0]==='sub'?'lr-home':'go'}" data-h="${x[2]}">${x[1]}</button>`).join('')}</nav><button class="u-code" data-a="go" data-h="join">Код теста</button></header><main class="u-main">${h}</main><footer class="u-foot"><span>Diplomat International School</span><span class="by">By Mirtemirov Ozodbek</span></footer></div>`}
+function uWrap(h,sec){if(typeof me!=='undefined'&&me&&me.role==='student'&&W.stuWrap)return W.stuWrap(h,sec);const L=[['sub','Предметы','learn'],['help','Домашка','learn-help'],['tools','Инструменты','learn-tools']];return `<div class="u"><header class="u-top"><button class="u-logo" data-a="lr-home" aria-label="На главную"><img src="logo.png" alt=""><b>Diplomat</b></button><nav>${L.map(x=>`<button class="${sec===x[0]?'on':''}" data-a="${x[0]==='sub'?'lr-home':'go'}" data-h="${x[2]}">${x[1]}</button>`).join('')}</nav><button class="u-code" data-a="go" data-h="join">Код теста</button></header><main class="u-main">${h}</main><footer class="u-foot"><span>Diplomat International School</span><span class="by">By Mirtemirov Ozodbek</span></footer></div>`}
 function learnView(r){if(!Object.keys(CUR()).length&&!LS.currAsked){LS.currAsked=true;try{loadCurr()}catch(e){}}
   const p=r.split('-');
   if(p[1]==='tool'&&p[2])return uWrap(toolsView('tools-'+p[2]).replace(/data-h="tools"/g,'data-h="learn-tools"'),'tools');
@@ -315,15 +315,22 @@ function topList(all,f){const L=all.map((t,i)=>[cleanTopic(t),i]).filter(x=>!f||
 document.addEventListener('input',e=>{if(e.target.id==='lrQ'){LS.f=e.target.value;const s=lSubjects(LS.g).find(x=>x.k===LS.k),b=$('#lrTops');if(s&&b)b.innerHTML=topList(lTopics(LS.g,s.n),LS.f.trim().toLowerCase())}});
 A['lr-all']=()=>{LS.all=true;render()};
 const lReset=()=>{LS.rd=null;LS.qs=null;LS.rdErr='';LS.f='';LS.all=false};
-A['lr-home']=()=>{LS.k='';lReset();go('learn')};
+A['lr-home']=()=>{LS.k='';LS.lesson=null;lReset();go('learn')};
 A['lr-g']=d=>{LS.g=+d.g;LS.k='';lReset();const p=lProg();p.g=LS.g;lSave(p);go('learn')};
-A['lr-s']=d=>{LS.k=d.k;lReset();if(d.k){const p=lProg();p.last={g:LS.g,k:d.k};lSave(p)}go('learn')};
+A['lr-s']=d=>{LS.k=d.k;LS.lesson=null;lReset();if(d.k){const p=lProg();p.last={g:LS.g,k:d.k};lSave(p)}go('learn')};
 A['lr-read']=async d=>{const g=LS.g,s=lSubjects(g).find(x=>x.k===LS.k);let q=d.i!=null?cleanTopic(lTopics(g,s.n)[+d.i]):(($('#lrQ')||{}).value||'').trim();if(!q){LS.rdErr='Выбери тему из списка или напиши свою.';return render()}
   LS.topic=q;LS.rdBusy=true;LS.rdErr='';render();scrollTo(0,0);try{const mk=await makeSlides(q,s.n,g,8);LS.rd={t:q,slides:mk.slides,src:mk.src}}catch(e){LS.rdErr=`По теме «${q}» материала не нашлось. Попробуй одним-двумя словами или открой учебник ниже.`}LS.rdBusy=false;render()};
 function lReader(){const R=LS.rd,q=R.slides.find(x=>x.t==='q');return `<article class="u-art"><h1>${esc(R.t)}</h1>${R.slides.filter(x=>x.t==='text').map((x,i)=>`<section>${i?`<h2>${esc(x.h)}</h2>`:''}${(x.b||[]).map(b=>`<p>${esc(b)}</p>`).join('')}${x.img&&i<3&&R.slides.findIndex(z=>z.img===x.img)===R.slides.indexOf(x)?`<img src="${esc(x.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</section>`).join('')}
   ${q?`<section><h2>Проверь себя</h2>${q.b.map((x,i)=>`<details><summary>${esc(x)}</summary><p>${esc((q.a||[])[i]||'')}</p></details>`).join('')}</section>`:''}
-  <div class="u-act"><button class="u-b" data-a="lr-lv" data-l="1">Решить 10 задач</button></div><p class="u-src">По материалам Википедии: <a href="https://ru.wikipedia.org/wiki/${encodeURIComponent(R.src||R.t)}" target="_blank" rel="noopener">${esc(R.src||R.t)}</a></p></article>`}
-A['lr-rdx']=()=>{LS.rd=null;LS.rdBusy=false;render()};
+  ${R.slides.length?'':'<p>Статьи по этой теме в Википедии не нашлось. Открой учебник или спроси учителя.</p>'}${LS.lesson&&LS.lesson.homework?`<section class="u-hw"><h2>Домашнее задание</h2><p>${esc(LS.lesson.homework)}</p></section>`:''}
+  <div class="u-act"><button class="u-b" data-a="${LS.lesson?'lr-topic':'lr-lv'}" data-l="1">Решить 10 задач</button>${LS.lesson&&LS.lesson.teacherId?`<button class="u-b sec" data-a="sc-ask" data-id="${LS.lesson.teacherId}" data-t="${esc(R.t)}">Спросить учителя</button>`:''}</div>${R.slides.length?'':'<!--'}<p class="u-src">По материалам Википедии: <a href="https://ru.wikipedia.org/wiki/${encodeURIComponent(R.src||R.t)}" target="_blank" rel="noopener">${esc(R.src||R.t)}</a></p>${R.slides.length?'':'-->'}</article>`}
+A['lr-rdx']=()=>{LS.rd=null;LS.rdBusy=false;if(LS.lesson){LS.lesson=null;LS.k='';return go('home')}render()};
+/* тема урока из кабинета ученика */
+W.openTopic=async(g,name,topic,lesson)=>{const s=lSubjects(g).find(x=>x.n===name)||lSubjects(g).find(x=>x.n.toLowerCase().startsWith(name.toLowerCase().slice(0,5)));if(!s)return toast('По этому предмету материалов на сайте пока нет',true);
+  LS.g=g;LS.k=s.k;lReset();LS.lesson=lesson;LS.topic=topic;LS.rdBusy=true;go('learn');try{const mk=await makeSlides(topic,s.n,g,8);LS.rd={t:topic,slides:mk.slides,src:mk.src}}catch(e){LS.rd={t:topic,slides:[],src:''}}LS.rdBusy=false;render()};
+/* сначала задачи, в которых встречаются слова темы */
+function byTopic(g,s){const w=cleanTopic(LS.topic).toLowerCase().split(/[^a-zа-яё]+/).filter(x=>x.length>4).map(x=>x.slice(0,5));const all=[2,1,3].flatMap(l=>lQuestions(g,s,l)),hit=q=>{const t=(q.q+' '+q.o.join(' ')).toLowerCase();return w.some(x=>t.includes(x))};const a=shuf(all.filter(hit)),b=shuf(all.filter(q=>!hit(q)));LS.hits=Math.min(10,a.length);return [...a,...b].slice(0,10)}
+A['lr-topic']=()=>{const g=LS.g,s=lSubjects(g).find(x=>x.k===LS.k),q=byTopic(g,s);if(!q.length)return toast('Задач по этому предмету пока нет',true);LS.lvl=2;LS.rd=null;LS.qs=q.map(x=>({...x,r:undefined}));LS.rep=false;LS.i=0;LS.pick=-1;LS.ok=0;LS.err=[];render();scrollTo(0,0)};
 const LVN=['Очень лёгкий','Лёгкий','Средний','Сложный','Очень сложный'];
 function lPractice(g,s){const qs=LS.qs,x=`<button class="u-a u-back" data-a="lr-stop">${ic('back')}${esc(s.n)}</button>`;
   if(LS.i>=qs.length){const p=LS.ok/qs.length*100;return `${x}<div class="u-res"><div class="u-big">${LS.ok}<i>из ${qs.length}</i></div><h1>${p===100?'Без единой ошибки':p>=80?'Очень хорошо':p>=50?'Неплохо, но есть что повторить':'Стоит повторить тему'}</h1>
@@ -385,7 +392,7 @@ A['lr-pick']=d=>{if(LS.pick>=0)return;LS.pick=+d.k;const q=LS.qs[LS.i],ok=LS.pic
 const dayK=n=>{const d=new Date(Date.now()-n*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function lProg(){return ls('kl-learn')||{}}function lSave(p){ls('kl-learn',p)}
 function lStreak(pr){const d=new Set(pr.days||[]);let n=0,k=d.has(dayK(0))?0:1;while(d.has(dayK(k))){n++;k++}return n}
-A['lr-next']=()=>{LS.i++;LS.pick=-1;render()};
+A['lr-next']=()=>{LS.i++;LS.pick=-1;if(LS.i===LS.qs.length&&!LS.rep&&W.onPractice)W.onPractice(LS.lesson,LS.ok,LS.qs.length);render()};
 
 render();
 })();
