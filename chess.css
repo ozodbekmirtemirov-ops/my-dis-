@@ -36,3 +36,4 @@
 @media (max-width:640px){.u-top nav button,.u-top nav .on{font-size:13px;padding:10px 2px;min-width:0;letter-spacing:-.02em}}
 @media (max-width:640px){.u-top nav button,.u-top nav .on{font-size:12px}}
 body:has(#chx) #demoBar,body:has(#chx) #toasts{display:none!important}
+.sq.pre::before{content:"";position:absolute;inset:0;background:rgba(216,67,75,.72)!important}.sq.pm.can::after{background:rgba(216,67,75,.55)}.sq.pm.eat::after{border-color:rgba(216,67,75,.7)}
