@@ -189,7 +189,7 @@ function sents(t){const raw=String(t||'').replace(/\u0301/g,'').replace(/\s*\([^
 function shortS(x,max=170){x=x.replace(/\.\.$/,'.').trim();if(x.length<=max)return x;const c=x.slice(0,max);const k=Math.max(c.lastIndexOf(', '),c.lastIndexOf(' — '),c.lastIndexOf('; '));return (k>60?c.slice(0,k):c.slice(0,c.lastIndexOf(' '))).replace(/[,;:—\s]+$/,'')+'…'}
 /* происхождение слова и история термина — не объяснение темы */
 const ETYM=/этимолог|(^|[\s(])(от|из|с) (др\.|древне|лат|греч|англ|фр\.|франц|нем|араб|перс|тюрк|итал|исп\.|санскр|праслав|старослав)|происходит от|происхождени\S+ (слова|термина|названия)|(слово|термин|название) «?[^.]{0,60}(происх|впервые|ввёл|введ[её]н|заимств|означа|восход|появил)|заимствован|буквально\b|переводится как|устаревш/i;
-const SECBAD=/этимолог|терминолог|происхождение (слова|названия|термина)|^названи|^термин|в культур|в искусств|в литератур|в кино|кинематограф|геральд|символ|мифолог|фольклор|в религи|праздник|филател|нумизмат|интересн|факты|критик|упоминани|хронолог|^история$|история (изучен|исслед|термин|понят|вопроса|развития|открыт|обозначен)|исследовател|обозначени|организаци|персоналии|в других язык|в разных стран/i;
+const SECBAD=/этимолог|антрополог|горяч\S+ точк|конфликт|вывод (закона|формул)|^имя|генеалог|терминолог|происхождение (слова|названия|термина)|^названи|^термин|в культур|в искусств|в литератур|в кино|кинематограф|геральд|символ|мифолог|фольклор|в религи|праздник|филател|нумизмат|интересн|факты|критик|упоминани|хронолог|^история$|история (изучен|исслед|термин|понят|вопроса|развития|открыт|обозначен)|исследовател|обозначени|организаци|персоналии|в других язык|в разных стран/i;
 const SECGOOD=/вид|класс|типы|строени|устройств|свойств|формул|правил|способ|метод|вычислен|решени|пример|применен|использован|значени|роль|функци|размнож|питани|развити|жизнен|особенност|признак|причин|ход|итог|последств|характерист|состав|распростран|образовани|определени|закон/i;
 const HUM=/истори|литератур|музык|искусств|воспитан|узбек/i;
 /* статья должна быть из выбранного предмета */
@@ -217,7 +217,7 @@ function buildSlides(pg,n,meta){const parts=pg.text.split(/\n(?===+\s)/);const l
   let L=sents(lead);{const z=L.filter(x=>!ETYM.test(x));if(z.length)L=z;if(!L.length&&lead)L=[shortS(lead.replace(/\u0301/g,'').replace(/\s*\([^()]{0,160}\)/g,'').replace(/\s+/g,' ').trim(),240)]}let im=0;const img=()=>pg.imgs.length?pg.imgs[(im++)%pg.imgs.length]:'';
   const sl=[{t:'title',h:meta.topic,sub:[meta.subject,meta.grade?meta.grade+' класс':''].filter(Boolean).join(' · '),img:img()}];
   sl.push({t:'text',h:'Главное',b:[shortS(L[0]||'',200),...pick(L.slice(1),2)].filter(Boolean),img:img()});
-  const body=Math.max(1,n-4);const pool=secs.filter(s=>s.li||s.s.filter(okS).length);let used=0;
+  const body=Math.max(1,n-4);const pool=secs.filter(s=>!/антрополог|горяч\S+ точк|^имя|генеалог/i.test(s.h)).filter(s=>s.li||s.s.filter(okS).length);let used=0;
   for(const s of pool){if(used>=body)break;sl.push({t:'text',h:s.h,b:s.li||pick(s.s,3),img:img()});used++}
   let k=3;while(used<body&&L.length>k){sl.push({t:'text',h:'Подробнее',b:pick(L.slice(k,k+3),3),img:img()});k+=3;used++}
   const BK=bankFor(meta.topic,meta.subject,meta.grade);if(BK.length>=3)sl.push(qSlide('Проверь себя',BK.slice(0,4)));else{const all=[...L,...pool.flatMap(s=>s.s)].filter(okS);
