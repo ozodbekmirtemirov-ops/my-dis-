@@ -101,3 +101,25 @@
 .pr-en{display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:#0F1531;color:#F2B422;font-weight:800}
 .pr-es textarea{font-family:inherit;resize:vertical}
 @media print{.pp-sl .sl ul,.pp-sl .sl ol{font-size:18px}.sl-ab{display:none}}
+
+/* уроки: шаги, примеры, виды, рисунки */
+.sl-steps{background:#EAF1FF}.sl-warn{background:#FFF1EC}.sl-warn h2{color:#B4331B}.sl-ex{background:#fff}
+.sl .sl-st{list-style:none;padding:0;gap:1em}.sl .sl-st li{display:flex;align-items:center;gap:1em}.sl .sl-st b{flex:none;width:2.1em;height:2.1em;border-radius:50%;background:#0F1531;color:#F2B422;display:grid;place-items:center}
+.sl-task{margin:0 0 1em;padding:.8em 1em;border-radius:.7em;background:#0F1531;color:#fff;font-size:2.1vw;line-height:1.3;font-weight:700}
+.sl-sol{display:flex;flex-direction:column;gap:.7em;font-size:2.1vw;line-height:1.3}.sl-sol p{margin:0;padding-left:1em;border-left:.2em solid #C9D3F2}.sl-sol .an{align-self:flex-start;border:0;background:#F2B422;border-radius:.6em;padding:.5em .9em;font-weight:800}.sl-sol .an i{font-style:normal;font-weight:600;margin-right:.7em;opacity:.7}
+.sl-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw}.sl-cards.n2,.sl-cards.n4{grid-template-columns:repeat(2,1fr)}.sl-cards.n5{grid-template-columns:repeat(5,1fr)}.sl-cards.n4{grid-template-columns:repeat(4,1fr)}
+.sl-cards figure{margin:0;background:#fff;border-radius:1vw;overflow:hidden;box-shadow:0 .4vw 1.6vw rgba(15,21,49,.12)}.sl-cards img{display:block;width:100%;height:16vw;object-fit:cover}.sl-cards.n6 img{height:10.5vw}
+.sl-cards figcaption{padding:1vw 1.1vw 1.2vw;display:flex;flex-direction:column;gap:.35vw;font-size:1.35vw;line-height:1.3}.sl-cards b{font-size:1.65vw;line-height:1.15}.sl-cards span{color:#4A5274}
+.sl-vis{display:flex;align-items:center;gap:4vw}.sl-vis svg{width:42vw;max-height:56vh;flex:none}.sl-vis p{margin:0;font-size:2.3vw;line-height:1.35;font-weight:600}
+@keyframes slup{from{opacity:0;transform:translateY(1.4vw)}}
+@media (prefers-reduced-motion:no-preference){.sh .sl h2,.sh .sl-task{animation:slup .5s both}.sh .sl [style*="--i"]:not(.vz){animation:slup .5s calc(.15s + var(--i)*.13s) both}.sh .vz{animation:slup .3s calc(var(--i)*8ms) both}}
+.u-art .sl-st{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;font-size:18px;line-height:1.45}.u-art .sl-st li{display:flex;gap:12px;align-items:flex-start}.u-art .sl-st b{flex:none;width:30px;height:30px;border-radius:50%;background:#0F1531;color:#F2B422;display:grid;place-items:center;font-size:15px}
+.u-art .sl-task{font-size:18px}.u-art .sl-sol{font-size:18px}.u-art .sl-sol p{font-size:18px;margin:0}.u-warn{background:#FFF1EC;border-radius:16px;padding:16px 18px}.u-warn h2{color:#B4331B}.u-warn p:last-child{margin:0}
+.u-art .sl-cards,.u-art .sl-cards.n5{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.u-art .sl-cards figure{border-radius:14px}.u-art .sl-cards img{height:120px;margin:0;border-radius:0}.u-art .sl-cards figcaption{padding:10px 12px 12px;font-size:14.5px;gap:4px}.u-art .sl-cards b{font-size:16px}
+.u-art .sl-vis{flex-direction:column;gap:12px;align-items:flex-start}.u-art .sl-vis svg{width:min(320px,100%)}.u-art .sl-vis p{font-size:17px}
+@media print{.pp-sl .sl-task,.pp-sl .sl-sol,.pp-sl .sl-vis p{font-size:18px}.pp-sl .sl-cards img{height:120px}.pp-sl .sl-cards.n6 img{height:80px}.pp-sl .sl-cards b{font-size:15px}.pp-sl .sl-cards figcaption{font-size:12px;padding:8px}.pp-sl .sl-cards{gap:10px}.pp-sl .sl-vis svg{width:300px}}
+.sl h2{font-size:4vw}.sl ul{font-size:2.35vw;gap:1em}.sl .sl-st{font-size:2.35vw}.sl-task{font-size:2.5vw}.sl-sol{font-size:2.5vw}.sl-cards figcaption{font-size:1.6vw}.sl-cards b{font-size:1.95vw}
+.sl ul.lead1 li:first-child{list-style:none;margin-left:-.96em;font-weight:800;font-size:1.25em;line-height:1.25}
+.sl-title:not(:has(.sl-bg)){background:radial-gradient(circle at 82% 18%,#3E57C9 0,rgba(62,87,201,0) 46%),radial-gradient(circle at 100% 90%,rgba(242,180,34,.55) 0,rgba(242,180,34,0) 34%),#0F1531}.sl-title:not(:has(.sl-bg)) .sl-tw{background:none}
+@media print{.pp-sl .sl ul,.pp-sl .sl .sl-st,.pp-sl .sl-task,.pp-sl .sl-sol{font-size:18px}.pp-sl .sl h2{font-size:30px}.pp-sl .sl-cards b{font-size:15px}.pp-sl .sl-cards figcaption{font-size:12px}}
+.s-del{color:#FF8F8F!important}

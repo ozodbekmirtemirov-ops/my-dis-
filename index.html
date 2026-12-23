@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Diplomat Класс — платформа для учителей"><meta property="og:description" content="Тесты, контрольные, презентации и аналитика для Diplomat International School."><meta property="og:url" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/"><meta property="og:image" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/logo.png"><meta property="og:locale" content="ru_RU">
 <link rel="icon" href="logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Diplomat Класс","url":"https://ozodbekmirtemirov-ops.github.io/my-dis-/","applicationCategory":"EducationalApplication","inLanguage":"ru","operatingSystem":"Any","author":{"@type":"Person","name":"Mirtemirov Ozodbek"},"publisher":{"@type":"EducationalOrganization","name":"Diplomat International School","address":"Tashkent, Uzbekistan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"}}</script>
-<link rel="stylesheet" href="tools.css?v=1798004890">
+<link rel="stylesheet" href="tools.css?v=1798021107">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: Diplomat school identity from its video — charcoal sidebar, navy accent, gold pill highlights, dark caption pills — on a calm canvas of white cards. Single theme by choice. */
@@ -342,8 +342,8 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 .ad-heat td.h-g5{background:rgba(61,214,140,.22);color:#3DD68C}.ad-heat td.h-g4{background:rgba(124,147,255,.2);color:#9DB0FF}.ad-heat td.h-g3{background:rgba(242,180,34,.18);color:#F2B422}.ad-heat td.h-g2{background:rgba(255,107,112,.18);color:#FF8A8F}.ad-heat td.nil{color:#4B5275}
 @media print{.ad-top,.ad-f button,.ad-nav,.ad-me{display:none!important}.adm{background:#fff!important;color:#000}.ad-card,.ad-k{border-color:#ccc!important;background:#fff!important;break-inside:avoid}.adm h1,.ad-k .v,.ad-tl span,.ad-pr,.pod-n,.pod-v{color:#000!important;-webkit-text-fill-color:#000!important}}
 </style>
-<link rel="stylesheet" href="ui.css?v=1798004890">
-<link rel="stylesheet" href="school.css?v=1798004890">
+<link rel="stylesheet" href="ui.css?v=1798021107">
+<link rel="stylesheet" href="school.css?v=1798021107">
 </head>
 <body>
 
@@ -354,7 +354,7 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>if(/[?&]demo\b/.test(location.search))document.write('<script src="demo-pres.js"><\/script><script src="demo.js?v=1797958297"><\/script>')</script>
 <script src="books.js?v=1797958297"></script>
-<script src="topics-fix.js?v=1798004890"></script>
+<script src="topics-fix.js?v=1798021107"></script>
 <script src="bank5.js"></script>
 <script src="bank6.js"></script>
 <script src="bank7.js"></script>
@@ -1034,7 +1034,7 @@ function admClassView(key){const runs=admFacts().filter(r=>r.key===key).sort((a,
   return `<div class="ad-hd"><div><button class="ad-back" data-a="adm-back">← Дашборд</button><h1>${esc(runs[0].cls)} <span class="ad-sub">${runs[0].grade} класс</span></h1></div></div>
   <section class="ad-kpis"><div class="ad-k"><div class="l">Средний результат</div><div class="v">${r0(a)}%</div><div class="s">по всем тестам класса</div></div><div class="ad-k"><div class="l">Тестов</div><div class="v">${runs.length}</div><div class="s">${new Set(runs.map(r=>r.teacher)).size} учит.</div></div><div class="ad-k"><div class="l">Предметов</div><div class="v">${subj.length}</div><div class="s">${esc(subj.map(s=>s.k).join(', '))}</div></div><div class="ad-k"><div class="l">Последний тест</div><div class="v sm">${fdt(runs[0].ts)}</div><div class="s">${esc(runs[0].subject||'')}</div></div></section>
   <section class="ad-card"><div class="ad-ct">Все проведённые тесты</div><div class="scroll"><table class="ad-tbl"><thead><tr><th>Дата и время</th><th>Предмет</th><th>Тема</th><th>Учитель</th><th>Уровень</th><th>Формат</th><th>Ответов</th><th>Результат</th></tr></thead><tbody>${runs.map(r=>`<tr><td>${new Date(r.ts).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(r.subject||'—')}</td><td>${esc(r.topic||r.title||'—')}</td><td>${esc(r.teacher)}</td><td>${r.level||'—'}</td><td>${r.mode==='group'?'Групповой':'На доске'}</td><td>${r.students}</td><td><em class="${tone(r.p)}">${r0(r.p)}%</em></td></tr>`).join('')}</tbody></table></div></section>`}
-function admTeachersView(){const runs=admFacts();return `<div class="ad-hd"><h1>Учителя</h1></div><section class="ad-card"><div class="scroll"><table class="ad-tbl"><thead><tr><th>Учитель</th><th>Предметы</th><th>Классов</th><th>Тестов</th><th>Средний результат</th><th>Последний тест</th></tr></thead><tbody>${AD.T.map(t=>{const rs=runs.filter(r=>r.tid===t.id),a=aAvg(rs.map(r=>r.p)),last=rs.sort((x,y)=>y.ts-x.ts)[0];return `<tr class="ad-click" data-a="adm-t" data-k="${t.id}"><td><b>${esc(t.name)}</b> <span class="ad-open">Открыть →</span></td><td>${esc((t.subjects.length?t.subjects:[...new Set(rs.map(r=>r.subject))]).join(', ')||'—')}</td><td>${t.sections.length}</td><td>${rs.length}</td><td>${a==null?'—':`<em class="${tone(a)}">${r0(a)}%</em>`}</td><td>${last?fdt(last.ts):'—'}</td></tr>`}).join('')||'<tr><td colspan="6">Учителей пока нет</td></tr>'}</tbody></table></div></section>`}
+function admTeachersView(){const runs=admFacts();return `<div class="ad-hd"><h1>Учителя</h1></div>${window.admPending?admPending():''}<section class="ad-card"><div class="scroll"><table class="ad-tbl"><thead><tr><th>Учитель</th><th>Предметы</th><th>Классов</th><th>Тестов</th><th>Средний результат</th><th>Последний тест</th></tr></thead><tbody>${AD.T.map(t=>{const rs=runs.filter(r=>r.tid===t.id),a=aAvg(rs.map(r=>r.p)),last=rs.sort((x,y)=>y.ts-x.ts)[0];return `<tr class="ad-click" data-a="adm-t" data-k="${t.id}"><td><b>${esc(t.name)}</b> <span class="ad-open">Открыть →</span></td><td>${esc((t.subjects.length?t.subjects:[...new Set(rs.map(r=>r.subject))]).join(', ')||'—')}</td><td>${t.sections.length}</td><td>${rs.length}</td><td>${a==null?'—':`<em class="${tone(a)}">${r0(a)}%</em>`}</td><td>${last?fdt(last.ts):'—'}</td></tr>`}).join('')||'<tr><td colspan="6">Учителей пока нет</td></tr>'}</tbody></table></div></section>`}
 function admTeacherOne(id){const t=AD.T.find(x=>x.id===id);if(!t){AD.tch=null;return admTeachersView()}
   const runs=admFacts().filter(r=>r.tid===id).sort((a,b)=>b.ts-a.ts),a=aAvg(runs.map(r=>r.p));const acc=(AD.accs||[]).find(x=>x.id===id)||{};
   const gN=Object.fromEntries(t.grades.map(g=>[g.id,g.num]));const secs=[...t.sections].sort((x,y)=>(gN[x.gradeId]||0)-(gN[y.gradeId]||0)||String(x.name).localeCompare(String(y.name),'ru'));
@@ -1119,9 +1119,10 @@ async function boot(){const SBOK=window.DEMO?false:await sbInit();if(!SBOK&&!win
 new MutationObserver(()=>{document.querySelectorAll('[data-qr]:not([data-done])').forEach(el=>{el.dataset.done=1;try{new QRCode(el,{text:el.dataset.qr,width:230,height:230,colorDark:'#0F1531',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR-код не загрузился — используйте код ниже'}})}).observe(document.getElementById('app'),{childList:true,subtree:true});
 boot();
 </script>
-<script src="tools.js?v=1798004890"></script>
-<script src="school.js?v=1798004890"></script>
-<script src="call.js?v=1798004890"></script>
-<script src="liquid.js?v=1798004890"></script>
+<script src="lessons.js?v=1798021107"></script>
+<script src="tools.js?v=1798021107"></script>
+<script src="school.js?v=1798021107"></script>
+<script src="call.js?v=1798021107"></script>
+<script src="liquid.js?v=1798021107"></script>
 </body>
 </html>
