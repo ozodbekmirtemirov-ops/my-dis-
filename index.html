@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Diplomat Класс — платформа для учителей"><meta property="og:description" content="Тесты, контрольные, презентации и аналитика для Diplomat International School."><meta property="og:url" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/"><meta property="og:image" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/logo.png"><meta property="og:locale" content="ru_RU">
 <link rel="icon" href="logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Diplomat Класс","url":"https://ozodbekmirtemirov-ops.github.io/my-dis-/","applicationCategory":"EducationalApplication","inLanguage":"ru","operatingSystem":"Any","author":{"@type":"Person","name":"Mirtemirov Ozodbek"},"publisher":{"@type":"EducationalOrganization","name":"Diplomat International School","address":"Tashkent, Uzbekistan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"}}</script>
-<link rel="stylesheet" href="tools.css?v=1798021318">
+<link rel="stylesheet" href="tools.css?v=1798022708">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: Diplomat school identity from its video — charcoal sidebar, navy accent, gold pill highlights, dark caption pills — on a calm canvas of white cards. Single theme by choice. */
@@ -342,8 +342,8 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 .ad-heat td.h-g5{background:rgba(61,214,140,.22);color:#3DD68C}.ad-heat td.h-g4{background:rgba(124,147,255,.2);color:#9DB0FF}.ad-heat td.h-g3{background:rgba(242,180,34,.18);color:#F2B422}.ad-heat td.h-g2{background:rgba(255,107,112,.18);color:#FF8A8F}.ad-heat td.nil{color:#4B5275}
 @media print{.ad-top,.ad-f button,.ad-nav,.ad-me{display:none!important}.adm{background:#fff!important;color:#000}.ad-card,.ad-k{border-color:#ccc!important;background:#fff!important;break-inside:avoid}.adm h1,.ad-k .v,.ad-tl span,.ad-pr,.pod-n,.pod-v{color:#000!important;-webkit-text-fill-color:#000!important}}
 </style>
-<link rel="stylesheet" href="ui.css?v=1798021318">
-<link rel="stylesheet" href="school.css?v=1798021318">
+<link rel="stylesheet" href="ui.css?v=1798022708">
+<link rel="stylesheet" href="school.css?v=1798022708"><link rel="stylesheet" href="chess.css?v=1798022708">
 </head>
 <body>
 
@@ -354,7 +354,7 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>if(/[?&]demo\b/.test(location.search))document.write('<script src="demo-pres.js"><\/script><script src="demo.js?v=1797958297"><\/script>')</script>
 <script src="books.js?v=1797958297"></script>
-<script src="topics-fix.js?v=1798021318"></script>
+<script src="topics-fix.js?v=1798022708"></script>
 <script src="bank5.js"></script>
 <script src="bank6.js"></script>
 <script src="bank7.js"></script>
@@ -535,6 +535,7 @@ const navB=(k,sec)=>{const n=NAV.find(x=>x[0]===k);return `<button class="nav${s
 function render(){const app=$('#app');if(!ready){app.innerHTML='<div class="center muted">Загрузка данных…</div>';return}
   const r=route();
   if((r==='learn'||r.startsWith('learn-'))&&!(me&&me.role==='student'&&!window.learnView)){app.innerHTML=window.learnView?learnView(r):'';return}
+  if(r==='chess'&&!(me&&me.role==='student')&&window.chessView&&window.uWrap){app.innerHTML=uWrap(chessView(),'chess');return}
   if(!me&&r==='student'&&window.stuLogin){app.innerHTML=stuLogin();return}
   if(me&&me.role==='student'&&r!=='join'&&!r.startsWith('s-')){app.innerHTML=window.studentView?studentView(r):'';return}
   if(isTeacher&&!me&&r!=='join'&&!r.startsWith('s-')){app.innerHTML=loginView();return}
@@ -598,11 +599,11 @@ function homeView(){
   if(!S.grades.length&&!S.sections.length)return `<div class="hero" style="max-width:760px;margin:40px auto"><img src="logo.png" alt=""><div style="flex:1;min-width:260px"><div class="sub">INTERNATIONAL SCHOOL</div><h1>Добро пожаловать</h1><div style="color:rgba(255,255,255,.7);margin:10px 0 16px">Платформа для уроков: классы, тесты пяти уровней и статистика. Хранятся только данные классов — без имён и списков учеников.</div>
    <form class="row" style="flex-wrap:wrap"><input class="in" id="wName" placeholder="Как к вам обращаться" style="width:280px" aria-label="Имя учителя"><button class="btn big" style="background:var(--gold);color:var(--dark)" data-a="welcome" data-submit>Начать работу</button></form></div></div>`;
   const runs=[...S.runs].sort((a,b)=>b.ts-a.ts),hr=new Date().getHours(),hi=hr<12?'Доброе утро':hr<18?'Добрый день':'Добрый вечер';
-  const acts=[['lessons','users','Уроки','Тема урока, расписание, сообщения и видеоуроки с учениками','#0E7C86'],['tests','play','Провести тест','Готовые вопросы пяти уровней: на доске или с телефонов учеников','#2E43A6'],['month','trophy','Итог месяца','Игра для всего класса: вопрос на доске, ответы с телефонов','#B77900'],['exam','pen','Контрольная работа','У каждого свой порядок вопросов, оценки 2–5 ставятся сами','#A8324A'],['pres','slides','Презентация','Слайды по теме учебника с картинками и вопросами за минуту','#1F7A4D'],['tools','tool','Инструменты','Таблица Менделеева, формулы, калькулятор, таймер, доска','#6B3FA0']];
+  const acts=[['lessons','users','Уроки','Записать тему, отметить, кого не было, написать ученику','#0E7C86'],['tests','play','Провести тест','Готовые вопросы пяти уровней: на доске или с телефонов учеников','#2E43A6'],['month','trophy','Итог месяца','Игра для всего класса: вопрос на доске, ответы с телефонов','#B77900'],['exam','pen','Контрольная работа','У каждого свой порядок вопросов, оценки 2–5 ставятся сами','#A8324A'],['pres','slides','Презентация','Слайды по теме учебника с картинками и вопросами за минуту','#1F7A4D'],['tools','tool','Инструменты','Таблица Менделеева, формулы, калькулятор, таймер, доска','#6B3FA0']];
   const tot=S.runs.reduce((a,r)=>a+(r.rows||[]).length,0);
   const steps=[[(meta().subjects||[]).length>0,'Отметьте свои предметы','Тогда в тестах не будет лишнего','prefs','Выбрать предметы'],[S.sections.length>0,'Добавьте свои классы','Одно нажатие на класс: 7 «R», 7 «P»…','classes','Добавить классы'],[S.runs.length>0,'Проведите первый тест','Вопросы уже готовы, нужно только выбрать уровень','tests','Выбрать тест']],left=steps.filter(x=>!x[0]).length,cur=steps.findIndex(x=>!x[0]);
   const secs=[...S.sections].sort((a,b)=>((gradeById(a.gradeId)||{}).num||0)-((gradeById(b.gradeId)||{}).num||0)||a.name.localeCompare(b.name,'ru'));
-  return `<section class="hh"><img class="hh-bg" src="school2.jpg" alt=""><div class="hh-t"><span>${new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</span><h1>${hi},<br>${esc((me&&me.first)||meta().teacher||'')}!</h1><p>Study hard. <em>Shine.</em></p><div class="hh-b"><button class="btn gold big" data-a="go" data-h="tests">${ic('play')}Провести тест</button><button class="btn glass big" data-a="go" data-h="classes">Мои классы</button></div></div>
+  return `<section class="hh"><img class="hh-bg" src="school2.jpg" alt=""><div class="hh-t"><span>${new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</span><h1>${hi},<br>${esc((me&&me.first)||meta().teacher||'')}!</h1><p>Study hard. <em>Shine.</em></p><div class="hh-b"><button class="btn gold big" data-a="go" data-h="tests">${ic('play')}Провести тест</button><button class="btn glass big" data-a="go" data-h="lessons">${ic('edit')}Записать тему урока</button></div></div>
    ${S.sections.length?`<div class="hh-s"><div><b>${S.sections.length}</b><small>${plural(S.sections.length,'класс','класса','классов').replace(/^\d+\s*/,'')}</small></div><div><b>${S.runs.length}</b><small>${plural(S.runs.length,'урок','урока','уроков').replace(/^\d+\s*/,'')} с тестами</small></div><div><b>${tot}</b><small>${plural(tot,'работа','работы','работ').replace(/^\d+\s*/,'')} учеников</small></div></div>`:''}</section>
   ${left?`<section class="card start"><h2>Начало работы: осталось ${plural(left,'шаг','шага','шагов')}</h2><ol>${steps.map((x,k)=>`<li class="${x[0]?'ok':k===cur?'cur':''}"><i>${x[0]?'✓':k+1}</i><div><b>${x[1]}</b><small>${x[2]}</small></div>${x[0]?'':`<button class="btn${k===cur?' pri':''}" data-a="go" data-h="${x[3]}">${x[4]}</button>`}</li>`).join('')}</ol></section>`:''}
   <section><h2 class="hm-h">Что делаем на уроке?</h2><div class="hm-acts">${acts.map(x=>`<button class="hm-act" data-a="go" data-h="${x[0]}" style="--c:${x[4]}"><span class="hm-ic">${ic(x[1])}</span><b>${x[2]}</b><small>${x[3]}</small><span class="go">Открыть</span></button>`).join('')}</div></section>
@@ -637,6 +638,7 @@ A['sec-del']=(d,el,e)=>{e.stopPropagation();const s=secById(d.id);confirmBox(`У
 function classView(id){const s=secById(id);if(!s)return empty('Класс не найден. <button class="btn ghost" data-a="go" data-h="classes">К списку классов</button>');const g=gradeById(s.gradeId)||{},st=secStats(s),tab=UI.tab==='tests'?'tests':'overview';
   const tabs=[['overview','Результаты'],['tests','Провести тест']];
   return `<div class="head"><div><button class="crumb" data-a="go" data-h="grade-${s.gradeId}">${ic('back')}${esc(g.name||'Классы')}</button><div class="row"><h1>${esc(s.name)}</h1><button class="btn sq" data-a="sec-form" data-id="${s.id}" data-g="${s.gradeId}" aria-label="Изменить класс">${ic('edit')}</button></div></div><span class="sp"></span><div class="seg" role="tablist">${tabs.map(t=>`<button role="tab" class="${tab===t[0]?'on':''}" data-a="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div></div>
+  <div class="card s-cta"><div><h2>Провели урок в ${esc(s.name)}?</h2><p class="muted">Запишите тему и отметьте, кого не было. Ученики сразу увидят её в своём кабинете.</p></div><button class="btn pri big" data-a="les-for" data-n="${esc(s.name)}">${ic('edit')}Записать тему урока</button></div>
   <div class="grid g4">${kpi('Учеников',st.n||'—',st.n?'':'можно указать в данных класса')}${kpi('Средняя успеваемость',st.has?r1(st.mark):'—',st.has?'средняя оценка по 5-балльной шкале':'нет результатов')}${kpi('Проведено тестов',st.tests)}${kpi('Правильных ответов',st.has?r0(st.pct)+'%':'—','в среднем по классу')}</div>
   ${tab==='tests'?testsTab(s,g):overviewTab(s,st)}`}
 function overviewTab(s,st){const rs=rows({sectionId:s.id}),runs=runsOf({sectionId:s.id});
@@ -983,9 +985,10 @@ const tone=p=>p>=85?'g5':p>=70?'g4':p>=50?'g3':'g2';
 function admPodium(list,label){const L=list.slice(0,3);if(!L.length)return '<div class="ad-empty">Пока нет проведённых тестов</div>';const ord=[1,0,2].filter(i=>L[i]);
   return `<div class="pod">${ord.map(i=>{const x=L[i];return `<button class="pod-i p${i+1}" data-a="adm-cls" data-k="${esc(x.key)}"><div class="pod-n">${esc(x.cls)}</div><div class="pod-v">${r0(x.avg)}<small>%</small></div><div class="pod-s">${label(x)}</div><div class="pod-b"><b>${i+1}</b></div></button>`}).join('')}</div>`}
 function adminView(r){const nm=esc(me.first+' '+me.last);
-  const head=`<header class="ad-top"><div class="ad-brand"><img src="logo.png" alt=""><div><b>Diplomat</b><small>Аналитика школы</small></div><span class="by">By Mirtemirov Ozodbek</span></div><nav class="ad-nav">${[['home','Дашборд'],['adm-teachers','Учителя'],['adm-classes','Классы'],['adm-acc','Аккаунты'],['adm-safe','Переписка']].map(([h,t])=>`<button data-x="1" class="${(r===h||(h==='home'&&!['adm-teachers','adm-acc','adm-classes','adm-safe'].includes(r)))?'on':''}" data-a="go" data-h="${h}">${t}</button>`).join('')}</nav><div class="ad-me"><span>${nm}<small>Администратор</small></span><button class="ad-ib" data-a="adm-reload" title="Обновить данные">↻</button><button class="ad-ib" data-a="lg-out" title="Выйти">${ic('exit')}</button></div></header>`;
+  const head=`<header class="ad-top"><div class="ad-brand"><img src="logo.png" alt=""><div><b>Diplomat</b><small>Аналитика школы</small></div><span class="by">By Mirtemirov Ozodbek</span></div><nav class="ad-nav">${[['home','Дашборд'],['adm-teachers','Учителя'],['adm-classes','Классы'],['adm-acc','Аккаунты'],['adm-safe','Переписка'],['adm-chess','Шахматы']].map(([h,t])=>`<button data-x="1" class="${(r===h||(h==='home'&&!['adm-teachers','adm-acc','adm-classes','adm-safe','adm-chess'].includes(r)))?'on':''}" data-a="go" data-h="${h}">${t}</button>`).join('')}</nav><div class="ad-me"><span>${nm}<small>Администратор</small></span><button class="ad-ib" data-a="adm-reload" title="Обновить данные">↻</button><button class="ad-ib" data-a="lg-out" title="Выйти">${ic('exit')}</button></div></header>`;
   let body='';
-  if(r==='adm-classes'||r==='adm-safe')body=window.schoolAdmin?schoolAdmin(r):'';
+  if(r==='adm-chess')body=window.DEMO?chessView():window.chessAdmin?chessAdmin():'';
+  else if(r==='adm-classes'||r==='adm-safe')body=window.schoolAdmin?schoolAdmin(r):'';
   else if(AD.st==='idle'){AD.st='loading';setTimeout(admLoad,0);body='<div class="ad-load">Собираю данные всех учителей…</div>'}
   else if(AD.st==='loading')body='<div class="ad-load">Собираю данные всех учителей…</div>';
   else if(AD.st==='err')body=`<div class="ad-load">${esc(AD.err)} <button class="ad-btn" data-a="adm-reload">Повторить</button></div>`;
@@ -1119,10 +1122,11 @@ async function boot(){const SBOK=window.DEMO?false:await sbInit();if(!SBOK&&!win
 new MutationObserver(()=>{document.querySelectorAll('[data-qr]:not([data-done])').forEach(el=>{el.dataset.done=1;try{new QRCode(el,{text:el.dataset.qr,width:230,height:230,colorDark:'#0F1531',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR-код не загрузился — используйте код ниже'}})}).observe(document.getElementById('app'),{childList:true,subtree:true});
 boot();
 </script>
-<script src="lessons.js?v=1798021318"></script>
-<script src="tools.js?v=1798021318"></script>
-<script src="school.js?v=1798021318"></script>
-<script src="call.js?v=1798021318"></script>
-<script src="liquid.js?v=1798021318"></script>
+<script src="lessons.js?v=1798022708"></script>
+<script src="tools.js?v=1798022708"></script>
+<script src="school.js?v=1798022708"></script>
+<script src="call.js?v=1798022708"></script>
+<script src="chess.js?v=1798022708"></script>
+<script src="liquid.js?v=1798022708"></script>
 </body>
 </html>
