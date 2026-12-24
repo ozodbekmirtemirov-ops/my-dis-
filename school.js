@@ -50,7 +50,7 @@ A['st-join']=act(async()=>{const r=await rpc('sc_join',{p_code:X.f.code||''});if
 A['sc-pass']=act(async()=>rpc('sc_pass',{p_old:$('#spO').value,p_new:$('#spN').value}),'Пароль изменён');
 const range=c=>use('les:'+c,()=>rpc('sc_lessons',{p_c:c,p_from:shift(today(),-30),p_to:shift(today(),14)})),tt=c=>use('tt:'+c,()=>rpc('sc_tt',{p_c:c}));
 function dayView(){const c=me.cls.id,d=X.day||today(),L=range(c),T=tt(c);const nav=`<div class="s-day"><button data-a="sc-day" data-n="-1" aria-label="Предыдущий день">${ic('back')}</button><b>${dname(d)}</b><button class="r" data-a="sc-day" data-n="1" aria-label="Следующий день">${ic('back')}</button></div>`;
- const top=`<div class="s-hi"><div><h1>Привет, ${esc(me.first)}!</h1><p class="u-pr">Класс ${esc(me.cls.name)}</p></div>${nav}</div>${soonBar()}${W.stuMarkCard?stuMarkCard():''}`;if(!L.v||!T.v)return top+wait(L.v?T:L);
+ const top=`<div class="s-hi"><div><h1>Привет, ${esc(me.first)}!</h1><p class="u-pr">Класс ${esc(me.cls.name)}</p></div>${nav}</div>${soonBar()}${W.stuMarkCard?stuMarkCard():''}<button class="qr-b" data-a="qr-scan">${W.qrIcon||''}Сканировать QR-код</button>${W.instBtn?instBtn('ap-b'):''}`;if(!L.v||!T.v)return top+wait(L.v?T:L);
  const les=L.v.filter(x=>x.day===d),rest=T.v.filter(x=>x.dow===dowOf(d)&&!les.some(l=>l.subject===x.subject));
  const missed=L.v.filter(x=>x.missed&&!x.done&&x.day!==d).slice(0,4);
  return top+`${les.length?`<section class="s-les">${les.map(lesCard).join('')}</section>`:''}${rest.length?`<section><h2>${les.length?'Темы ещё не записаны':'По расписанию'}</h2><div class="s-rows">${rest.map(x=>`<div>${sbIc(x.subject)}<b>${esc(x.subject)}</b><span>${esc([x.t,x.teacher].filter(Boolean).join(', '))}</span></div>`).join('')}</div></section>`:''}
