@@ -1569,7 +1569,7 @@ W.findKid=(topic,subj,g)=>{g=+g||0;if(!g||g>7)return null;const t=nrm(topic).rep
  return(k&&(L.find(x=>x.s[0]===k&&x.re.test(t))||L.find(x=>x.s.includes(k)&&x.re.test(t))))||(k==='e'||k==='m'||g>4?null:L.find(x=>!['e','m'].includes(x.s[0])&&x.re.test(t)))||null};
 W.KID_LIST=load;
 W.kidSlides=async(L,q,subj,g,n)=>{const M=await photos();let B=L.b.map(b=>({...b,b:[...b.b],src:'kid',k:1}));const room=Math.max(3,n-3);while(B.length>room){let i=B.length-1;while(i>0&&B[i].t==='kex')i--;B.splice(i||B.length-1,1)}
- B.forEach(b=>{if(b.t==='pic')b.img=url(M,b.w[0],960);if(b.w&&b.t==='cards'){b.imgs=b.w.map(x=>url(M,x,500));if(!b.imgs.some(Boolean))b.txt=1}delete b.w});
+ B.forEach(b=>{if(b.t==='pic')b.img=url(M,b.w[0],960);if(b.w&&b.t==='cards'){b.imgs=b.w.map(x=>url(M,x,500));if(!b.imgs.some(Boolean))b.txt=1;else if(b.imgs.filter(Boolean).length>1){const K=b.b.map((x,i)=>!!b.imgs[i]||x.includes(' — '));b.b=b.b.filter((x,i)=>K[i]);b.imgs=b.imgs.filter((x,i)=>K[i])}}delete b.w});
  const first=B.map(b=>b.img||(b.imgs||[]).find(Boolean)).find(Boolean)||'';const T=q.length>46||!/[а-я]/i.test(q)?L.h:q.charAt(0).toUpperCase()+q.slice(1);
  const sum=B.filter(b=>['pic','vis'].includes(b.t)).map(b=>b.b[0]).filter(x=>x.length<95).slice(0,3);
  return[{t:'title',h:T,sub:[subj,g?g+' класс':''].filter(Boolean).join(' · '),img:first.replace('width=500','width=960'),src:'kid',k:1},...B,{t:'q',h:'Ответь сам',b:L.q.map(x=>x[0]),a:L.q.map(x=>x[1]),img:'',src:'kid',k:1},{t:'end',h:'Теперь ты знаешь',b:sum.length?sum:L.q.map(x=>x[0].replace(/\?$/,'')+': '+x[1]).slice(0,3),img:'',src:'kid',k:1}]};
