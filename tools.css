@@ -123,3 +123,16 @@
 .sl-title:not(:has(.sl-bg)){background:radial-gradient(circle at 82% 18%,#3E57C9 0,rgba(62,87,201,0) 46%),radial-gradient(circle at 100% 90%,rgba(242,180,34,.55) 0,rgba(242,180,34,0) 34%),#0F1531}.sl-title:not(:has(.sl-bg)) .sl-tw{background:none}
 @media print{.pp-sl .sl ul,.pp-sl .sl .sl-st,.pp-sl .sl-task,.pp-sl .sl-sol{font-size:18px}.pp-sl .sl h2{font-size:30px}.pp-sl .sl-cards b{font-size:15px}.pp-sl .sl-cards figcaption{font-size:12px}}
 .s-del{color:#FF8F8F!important}
+
+/* уроки для младших классов: крупно, ярко, мало слов */
+.sl.kid{background:#FFF7DE}.sl.kc1{background:#E6F0FF}.sl.kc2{background:#E3F7EA}.sl.kc3{background:#FFEDE6}.sl.kc4{background:#F1E8FB}
+.sl.kid h2{font-size:4.6vw}.sl-pic .sl-body{flex:0 0 38%;padding:4% 3% 4% 5%}.sl-pic .sl-img{width:62%}.kd-p{margin:0;font-size:3.3vw;line-height:1.25;font-weight:700;letter-spacing:-.01em}.sl-pic:not(.has-img) .sl-body{flex:1}.sl-pic:not(.has-img) .kd-p{font-size:5vw}
+.sl.kid .sl-img img{object-fit:cover}.sl.kid .sl-img.fit img{object-fit:contain;background:#fff}
+.kid .sl-vis{flex-direction:column;gap:1.6vw;align-items:center;text-align:center}.kid .sl-vis svg{width:auto;height:27vw;max-width:80vw;max-height:none}.kid .sl-vis p{font-size:3.1vw;line-height:1.2;font-weight:700}.kid.sl-v .sl-body{padding:3% 5%}.kid.sl-v h2{display:none}
+.kid.sl-crd .sl-body{padding:3% 4%}.kid.sl-crd h2{margin:.1em 0 .5em}.kid .sl-cards b{font-size:2.3vw}.kid .sl-cards span{font-size:1.85vw}.kid .sl-cards img{height:21vw}.kid .sl-cards.n6{gap:1vw}.kid .sl-cards.n6 img{height:12.5vw}.kid .sl-cards.n5 img{height:17vw}.kid .sl-cards.n4 img{height:20vw}
+.sl-cards.txt{gap:1.4vw}.sl-cards.txt.n4{grid-template-columns:repeat(2,1fr)}.sl-cards.txt.n3{grid-template-columns:1fr}.sl-cards.txt.n2{grid-template-columns:1fr}.sl-cards.txt figcaption{padding:1.6vw 2vw}.kid .sl-cards.txt b{font-size:2.9vw}.kid .sl-cards.txt span{font-size:2.4vw}.sl-cards.txt.n8{grid-template-columns:repeat(4,1fr)}.kid .sl-cards.txt.n8 b{font-size:2.6vw}
+.sl-kex .sl-body{padding:3% 5%}.kid .sl-task{font-size:3vw;margin:0}.kd-v{display:grid;place-items:center;margin:1.2vw 0}.kd-v svg{height:22vw;width:auto;max-width:80vw}.kd-a{margin:0 auto;padding:.35em .9em;border-radius:.6em;background:#F2B422;font-size:3.1vw;font-weight:800}.kd-a i{font-style:normal;font-weight:600;opacity:.7;margin-right:.6em}
+.kid.sl-q{background:#0F1531}.kid.sl-q ol{font-size:2.7vw}.kid.sl-end ul{font-size:2.7vw}
+@media (prefers-reduced-motion:no-preference){.sh .kd-p,.sh .kd-a{animation:slup .5s .2s both}}
+.u-art .kd-p{font-size:21px;font-weight:700;line-height:1.35}.u-art .u-pic img{border-radius:22px}.u-art .kd-v svg,.u-art .u-vis svg{height:auto;width:min(420px,100%)}.u-art .kd-v{place-items:start}.u-art .kd-a{font-size:20px;margin:10px 0 0;width:fit-content}.u-art .sl-cards.txt,.u-art .sl-cards.txt.n8{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+@media print{.pp-sl .kd-p{font-size:26px}.pp-sl .kid h2{font-size:30px}.pp-sl .kid .sl-vis svg,.pp-sl .kd-v svg{height:200px}.pp-sl .kid .sl-vis p,.pp-sl .kd-a,.pp-sl .kid .sl-task{font-size:22px}.pp-sl .kid .sl-cards img{height:150px}.pp-sl .kid .sl-cards.n6 img{height:95px}.pp-sl .kid .sl-cards b,.pp-sl .kid .sl-cards.txt b{font-size:18px}.pp-sl .kid .sl-cards span,.pp-sl .kid .sl-cards.txt span{font-size:14px}.pp-sl .kid ol,.pp-sl .kid ul{font-size:20px}}
