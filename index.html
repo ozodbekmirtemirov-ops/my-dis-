@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Diplomat Класс — платформа для учителей"><meta property="og:description" content="Тесты, контрольные, презентации и аналитика для Diplomat International School."><meta property="og:url" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/"><meta property="og:image" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/logo.png"><meta property="og:locale" content="ru_RU">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0F1531"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Diplomat"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Diplomat Класс","url":"https://ozodbekmirtemirov-ops.github.io/my-dis-/","applicationCategory":"EducationalApplication","inLanguage":"ru","operatingSystem":"Any","author":{"@type":"Person","name":"Mirtemirov Ozodbek"},"publisher":{"@type":"EducationalOrganization","name":"Diplomat International School","address":"Tashkent, Uzbekistan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"}}</script>
-<link rel="stylesheet" href="tools.css?v=1798107987">
+<link rel="stylesheet" href="tools.css?v=1798108388">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: Diplomat school identity from its video — charcoal sidebar, navy accent, gold pill highlights, dark caption pills — on a calm canvas of white cards. Single theme by choice. */
@@ -343,8 +343,8 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 .ad-heat td.h-g5{background:rgba(61,214,140,.22);color:#3DD68C}.ad-heat td.h-g4{background:rgba(124,147,255,.2);color:#9DB0FF}.ad-heat td.h-g3{background:rgba(242,180,34,.18);color:#F2B422}.ad-heat td.h-g2{background:rgba(255,107,112,.18);color:#FF8A8F}.ad-heat td.nil{color:#4B5275}
 @media print{.ad-top,.ad-f button,.ad-nav,.ad-me{display:none!important}.adm{background:#fff!important;color:#000}.ad-card,.ad-k{border-color:#ccc!important;background:#fff!important;break-inside:avoid}.adm h1,.ad-k .v,.ad-tl span,.ad-pr,.pod-n,.pod-v{color:#000!important;-webkit-text-fill-color:#000!important}}
 </style>
-<link rel="stylesheet" href="ui.css?v=1798107987">
-<link rel="stylesheet" href="school.css?v=1798107987"><link rel="stylesheet" href="stat.css?v=1798107987"><link rel="stylesheet" href="chess.css?v=1798107987">
+<link rel="stylesheet" href="ui.css?v=1798108388">
+<link rel="stylesheet" href="school.css?v=1798108388"><link rel="stylesheet" href="stat.css?v=1798108388"><link rel="stylesheet" href="chess.css?v=1798108388">
 </head>
 <body>
 
@@ -353,9 +353,9 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 <div id="toasts"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>if(/[?&]demo\b/.test(location.search))document.write('<script src="demo-pres.js"><\/script><script src="demo.js?v=1798107987"><\/script>')</script>
+<script>if(/[?&]demo\b/.test(location.search))document.write('<script src="demo-pres.js"><\/script><script src="demo.js?v=1798108388"><\/script>')</script>
 <script src="books.js?v=1797958297"></script>
-<script src="topics-fix.js?v=1798107987"></script>
+<script src="topics-fix.js?v=1798108388"></script>
 <script src="bank5.js"></script>
 <script src="bank6.js"></script>
 <script src="bank7.js"></script>
@@ -399,7 +399,7 @@ async function sha(x){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 const BOOT_ADMIN={id:'ue85eb446888aa0d128e3',first:'Администратор',last:'Diplomat',salt:'c3d67321b3c87d13',hash:'8b686ccdb7228e468306db40d4a49123180c9f0f0c2a55d181ea15f36919b481',role:'admin'};
 /* защищённые запросы: пароли и данные проверяет сервер */
 async function rpc(fn,a,free){const {data,error}=await SBC.rpc(fn,free?a:{p_t:ls('kl-tok')||'',...a});
-  if(error){const m=String(error.message||'');if(m==='sc:login'){dropMe();throw new Error('Войдите ещё раз')}throw new Error(m.startsWith('sc:')?m.slice(3):'Нет связи с сервером. Повторите попытку.')}return data}
+  if(error){const m=String(error.message||'');if(m==='sc:login'){dropMe();throw new Error('Войдите ещё раз')}throw new Error(m.startsWith('sc:')?m.slice(3):'Нет связи с сервером. Повторите попытку.')}if(window.pushKick&&(fn==='sc_send'||fn==='sc_call_new'))pushKick();return data}
 function dropMe(){if(!me)return;UNSUB.forEach(f=>{try{f()}catch(e){}});UNSUB=[];me=null;ls('kl-me',null);ls('kl-tok',null);COLS.forEach(c=>S[c]=[]);if(window.SCHOOL)SCHOOL.reset();location.hash='';render()}
 const asMe=(m,o)=>({tid:m.tid||m.id,uid:m.id,first:m.first,last:m.last,role:m.role,approved:m.approved,cls:m.cls,...o});
 async function getAcc(id){const r=await getAcc0(id);return r||(id===BOOT_ADMIN.id?BOOT_ADMIN:null)}
@@ -1005,9 +1005,10 @@ const tone=p=>p>=85?'g5':p>=70?'g4':p>=50?'g3':'g2';
 function admPodium(list,label){const L=list.slice(0,3);if(!L.length)return '<div class="ad-empty">Пока нет проведённых тестов</div>';const ord=[1,0,2].filter(i=>L[i]);
   return `<div class="pod">${ord.map(i=>{const x=L[i];return `<button class="pod-i p${i+1}" data-a="adm-cls" data-k="${esc(x.key)}"><div class="pod-n">${esc(x.cls)}</div><div class="pod-v">${r0(x.avg)}<small>%</small></div><div class="pod-s">${label(x)}</div><div class="pod-b"><b>${i+1}</b></div></button>`}).join('')}</div>`}
 function adminView(r){const nm=esc(me.first+' '+me.last);
-  const head=`<header class="ad-top"><div class="ad-brand"><img src="logo.png" alt=""><div><b>Diplomat</b><small>Аналитика школы</small></div><span class="by">By Mirtemirov Ozodbek</span></div><nav class="ad-nav">${[['home','Дашборд'],['adm-teachers','Учителя'],['adm-classes','Классы'],['adm-acc','Аккаунты'],['adm-stat','Аналитика'],['adm-live','Видеоуроки'+(window.SCHOOL&&SCHOOL.X.lv?` <i class="ad-lv">${SCHOOL.X.lv}</i>`:'')],['adm-safe','Переписка'],['adm-chess','Шахматы']].map(([h,t])=>`<button data-x="1" class="${(r===h||(h==='home'&&!['adm-teachers','adm-acc','adm-classes','adm-safe','adm-live','adm-stat','adm-chess'].includes(r)))?'on':''}" data-a="go" data-h="${h}">${t}</button>`).join('')}</nav><div class="ad-me"><span>${nm}<small>Администратор</small></span><button class="ad-ib" data-a="adm-reload" title="Обновить данные">↻</button><button class="ad-ib" data-a="lg-out" title="Выйти">${ic('exit')}</button></div></header>`;
+  const head=`<header class="ad-top"><div class="ad-brand"><img src="logo.png" alt=""><div><b>Diplomat</b><small>Аналитика школы</small></div><span class="by">By Mirtemirov Ozodbek</span></div><nav class="ad-nav">${[['home','Дашборд'],['adm-teachers','Учителя'],['adm-classes','Классы'],['adm-acc','Аккаунты'],['adm-stat','Аналитика'],['adm-live','Видеоуроки'+(window.SCHOOL&&SCHOOL.X.lv?` <i class="ad-lv">${SCHOOL.X.lv}</i>`:'')],['adm-news','Объявления'],['adm-safe','Переписка'],['adm-chess','Шахматы']].map(([h,t])=>`<button data-x="1" class="${(r===h||(h==='home'&&!['adm-teachers','adm-acc','adm-classes','adm-safe','adm-live','adm-stat','adm-chess','adm-news'].includes(r)))?'on':''}" data-a="go" data-h="${h}">${t}</button>`).join('')}</nav><div class="ad-me"><span>${nm}<small>Администратор</small></span><button class="ad-ib" data-a="adm-reload" title="Обновить данные">↻</button><button class="ad-ib" data-a="lg-out" title="Выйти">${ic('exit')}</button></div></header>`;
   let body='';
   if(r==='adm-chess')body=window.DEMO?chessView():window.chessAdmin?chessAdmin():'';
+  else if(r==='adm-news')body=window.newsAdmin?newsAdmin():'';
   else if(r==='adm-stat')body=window.statAdmin?statAdmin():'';
   else if(r==='adm-classes'||r==='adm-safe'||r==='adm-live')body=window.schoolAdmin?schoolAdmin(r):'';
   else if(AD.st==='idle'){AD.st='loading';setTimeout(admLoad,0);body='<div class="ad-load">Собираю данные всех учителей…</div>'}
@@ -1143,15 +1144,16 @@ async function boot(){const SBOK=window.DEMO?false:await sbInit();if(!SBOK&&!win
 new MutationObserver(()=>{document.querySelectorAll('[data-qr]:not([data-done])').forEach(el=>{el.dataset.done=1;try{new QRCode(el,{text:el.dataset.qr,width:230,height:230,colorDark:'#0F1531',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR-код не загрузился — используйте код ниже'}})}).observe(document.getElementById('app'),{childList:true,subtree:true});
 boot();
 </script>
-<script src="lessons.js?v=1798107987"></script>
-<script src="kids.js?v=1798107987"></script>
-<script src="tools.js?v=1798107987"></script>
-<script src="quarter.js?v=1798107987"></script>
-<script src="school.js?v=1798107987"></script>
-<script src="call.js?v=1798107987"></script>
-<script src="stat.js?v=1798107987"></script>
-<script src="scan.js?v=1798107987"></script>
-<script src="chess.js?v=1798107987"></script>
-<script src="liquid.js?v=1798107987"></script>
+<script src="lessons.js?v=1798108388"></script>
+<script src="kids.js?v=1798108388"></script>
+<script src="tools.js?v=1798108388"></script>
+<script src="quarter.js?v=1798108388"></script>
+<script src="school.js?v=1798108388"></script>
+<script src="call.js?v=1798108388"></script>
+<script src="stat.js?v=1798108388"></script>
+<script src="push.js?v=1798108388"></script>
+<script src="scan.js?v=1798108388"></script>
+<script src="chess.js?v=1798108388"></script>
+<script src="liquid.js?v=1798108388"></script>
 </body>
 </html>
