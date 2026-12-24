@@ -12,7 +12,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Diplomat Класс — платформа для учителей"><meta property="og:description" content="Тесты, контрольные, презентации и аналитика для Diplomat International School."><meta property="og:url" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/"><meta property="og:image" content="https://ozodbekmirtemirov-ops.github.io/my-dis-/logo.png"><meta property="og:locale" content="ru_RU">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0F1531"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Diplomat"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Diplomat Класс","url":"https://ozodbekmirtemirov-ops.github.io/my-dis-/","applicationCategory":"EducationalApplication","inLanguage":"ru","operatingSystem":"Any","author":{"@type":"Person","name":"Mirtemirov Ozodbek"},"publisher":{"@type":"EducationalOrganization","name":"Diplomat International School","address":"Tashkent, Uzbekistan"},"offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"}}</script>
-<link rel="stylesheet" href="tools.css?v=1798106204">
+<link rel="stylesheet" href="tools.css?v=1798107151">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: Diplomat school identity from its video — charcoal sidebar, navy accent, gold pill highlights, dark caption pills — on a calm canvas of white cards. Single theme by choice. */
@@ -343,8 +343,8 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 .ad-heat td.h-g5{background:rgba(61,214,140,.22);color:#3DD68C}.ad-heat td.h-g4{background:rgba(124,147,255,.2);color:#9DB0FF}.ad-heat td.h-g3{background:rgba(242,180,34,.18);color:#F2B422}.ad-heat td.h-g2{background:rgba(255,107,112,.18);color:#FF8A8F}.ad-heat td.nil{color:#4B5275}
 @media print{.ad-top,.ad-f button,.ad-nav,.ad-me{display:none!important}.adm{background:#fff!important;color:#000}.ad-card,.ad-k{border-color:#ccc!important;background:#fff!important;break-inside:avoid}.adm h1,.ad-k .v,.ad-tl span,.ad-pr,.pod-n,.pod-v{color:#000!important;-webkit-text-fill-color:#000!important}}
 </style>
-<link rel="stylesheet" href="ui.css?v=1798106204">
-<link rel="stylesheet" href="school.css?v=1798106204"><link rel="stylesheet" href="stat.css?v=1798106204"><link rel="stylesheet" href="chess.css?v=1798106204">
+<link rel="stylesheet" href="ui.css?v=1798107151">
+<link rel="stylesheet" href="school.css?v=1798107151"><link rel="stylesheet" href="stat.css?v=1798107151"><link rel="stylesheet" href="chess.css?v=1798107151">
 </head>
 <body>
 
@@ -353,9 +353,9 @@ b.m1,b.m2,b.m3,.ad-tl b{width:26px;height:26px;border-radius:8px;display:grid;pl
 <div id="toasts"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>if(/[?&]demo\b/.test(location.search))document.write('<script src="demo-pres.js"><\/script><script src="demo.js?v=1798106204"><\/script>')</script>
+<script>if(/[?&]demo\b/.test(location.search))document.write('<script src="demo-pres.js"><\/script><script src="demo.js?v=1798107151"><\/script>')</script>
 <script src="books.js?v=1797958297"></script>
-<script src="topics-fix.js?v=1798106204"></script>
+<script src="topics-fix.js?v=1798107151"></script>
 <script src="bank5.js"></script>
 <script src="bank6.js"></script>
 <script src="bank7.js"></script>
@@ -458,8 +458,11 @@ let _bi=null;
 let _bik='';const XSUBJ=['law','tech','pe','nvp'];const toQ=x=>typeof x==='string'?parseQ(x):Array.isArray(x)?parseQ(x.map(String).join('|')):x;
 function builtins(){const ms=mySubj(),key=ms.join(',');if(_bi&&_bik===key)return _bi;_bik=key;_bi=[];const B=window.BANK||{};for(const g in B){B[g].levels.forEach((l,i)=>_bi.push({id:`b${g}-${i+1}`,builtin:true,title:`${B[g].subject}, ${g} класс. Уровень ${i+1}`,subject:B[g].subject,topic:B[g].topic,gradeNum:+g,level:i+1,status:'ready',minutes:15+i*5,questions:l.map(parseQ)}))}if(ms.length&&window.SUBJECTS&&window.subjectQuestions){for(const s of SUBJECTS){if(XSUBJ.includes(s.k)||!ms.includes(s.n))continue;for(let g=s.g[0];g<=s.g[1];g++){if(B[g]&&B[g].subject===s.n)continue;for(let l=1;l<=5;l++){let qs=null;try{qs=subjectQuestions(s.k,g,l)}catch(e){}if(!qs||!qs.length)continue;_bi.push({id:`b${s.k}${g}-${l}`,builtin:true,title:`${s.n}, ${g} класс. Уровень ${l}`,subject:s.n,topic:window.subjectTopic?subjectTopic(s.k,g):'',gradeNum:g,level:l,status:'ready',minutes:15+(l-1)*5,questions:qs.map(toQ)})}}}}return _bi}
 function allTests(){/*exam tests hidden in list below*/const ov=Object.fromEntries(S.tests.map(t=>[t.id,t]));const out=[];for(const b of builtins()){const o=ov[b.id];if(o){if(!o.deleted)out.push({...o,builtin:true,changed:true})}else out.push(b)}
-  for(const t of S.tests)if(!/^b\d+-\d$/.test(t.id))out.push(t);return out}
-const getTest=id=>allTests().find(t=>t.id===id);
+  for(const t of S.tests)if(!/^b\d+-\d$/.test(t.id)&&!t.dated)out.push(t);return out}
+/* тест «по пройденным темам»: сохраняется при запуске, чтобы проверка всегда шла по тем же вопросам */
+const getTest=id=>{const k=S.tests.find(t=>t.id===id&&t.dated);if(k)return k;const f=allTests().find(t=>t.id===id);if(f)return f;const m=/^(.+)@q(\d)$/.exec(id||'');return m&&window.datedTest?datedTest(allTests().find(t=>t.id===m[1]),+m[2]):undefined};
+const keepTest=t=>{if(t&&t.dated&&!S.tests.some(x=>x.id===t.id))put('tests',t.id,{...t,builtin:false},true)};
+const nowTest=t=>{if(!window.datedTest)return t;const d=datedTest(t,qSel());return S.tests.find(x=>x.id===d.id&&x.dated)||d};
 const gradeById=id=>S.grades.find(g=>g.id===id);
 const secById=id=>S.sections.find(s=>s.id===id);
 const sortedGrades=()=>[...S.grades].sort((a,b)=>(a.num||99)-(b.num||99)||a.name.localeCompare(b.name,'ru'));
@@ -667,9 +670,9 @@ A['run-del']=d=>{const r=S.runs.find(x=>x.id===d.id);confirmBox(`Удалить 
 
 /* ---------- tests library & builder ---------- */
 function testPicker(num,sid,mode){const all=allTests().filter(t=>!t.exam&&t.gradeNum===num&&mySubj().includes(t.subject||subjectFor(num))),bi=all.filter(t=>t.builtin),own=all.filter(t=>!t.builtin),subs=[...new Set(bi.map(t=>t.subject))].sort((a,b)=>a.localeCompare(b,'ru'));
-  let sb=UI.tSubj;if(!subs.includes(sb))sb=subs.length===1?subs[0]:'';const lv=bi.filter(t=>t.subject===sb).sort((a,b)=>a.level-b.level);
+  let sb=UI.tSubj;if(!subs.includes(sb))sb=subs.length===1?subs[0]:'';const lv=bi.filter(t=>t.subject===sb).map(nowTest).sort((a,b)=>a.level-b.level);
   return `<section class="card stp">${stepH(2,'Выберите предмет',num+' класс')}${subs.length?`<div class="sbks">${subs.map(x=>sbCard(x,x===sb,'t-subj',plural(bi.filter(t=>t.subject===x).length,'тест','теста','тестов'))).join('')}</div>`:`<div class="muted">Для ${num} класса по вашим предметам готовых тестов нет. <button class="btn ghost" data-a="go" data-h="prefs">Изменить предметы</button></div>`}${(meta().subjects||[]).length?'':'<div class="hint">Показаны все предметы. <button class="btn ghost" data-a="go" data-h="prefs">Отметьте свои</button>, и список станет коротким.</div>'}</section>
-  ${sb?`<section class="card stp">${stepH(3,'Выберите уровень',mode==='live'?'Нажмите на уровень, и откроется запуск игры':'Нажмите на уровень, и сайт спросит, как провести тест: на доске или с телефонов')}<div class="lvs">${lv.map(t=>{const l=LV(t.level);return `<div class="lv1"><button class="lv1-b" data-a="launch" data-t="${t.id}" data-s="${sid||''}" data-m="${mode||''}"><span class="lv1-d" aria-hidden="true">${[1,2,3,4,5].map(z=>`<i class="${z<=l.n?'on':''}"></i>`).join('')}</span><b>${l.name}</b><small>${plural(t.questions.length,'вопрос','вопроса','вопросов')}${mode==='live'?'':' · '+t.minutes+' мин'}</small></button><button class="btn ghost" data-a="t-peek" data-id="${t.id}">Посмотреть вопросы</button></div>`}).join('')}</div></section>`:''}
+  ${sb?`<section class="card stp">${stepH(3,'Выберите уровень',mode==='live'?'Нажмите на уровень, и откроется запуск игры':'Нажмите на уровень, и сайт спросит, как провести тест: на доске или с телефонов')}${window.qtBar?qtBar(sb,num):''}<div class="lvs">${lv.map(t=>{const l=LV(t.level);return `<div class="lv1"><button class="lv1-b" data-a="launch" data-t="${t.id}" data-s="${sid||''}" data-m="${mode||''}"><span class="lv1-d" aria-hidden="true">${[1,2,3,4,5].map(z=>`<i class="${z<=l.n?'on':''}"></i>`).join('')}</span><b>${l.name}</b><small>${plural(t.questions.length,'вопрос','вопроса','вопросов')}${mode==='live'?'':' · '+t.minutes+' мин'}</small></button><button class="btn ghost" data-a="t-peek" data-id="${t.id}">Посмотреть вопросы</button></div>`}).join('')}</div></section>`:''}
   ${own.length?`<section class="card stp"><h2>Мои тесты, ${num} класс</h2><div class="list">${own.map(t=>`<div class="row" style="flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>${esc(t.title||'Без названия')}</b> ${t.status==='draft'?'<span class="chip orange">черновик</span>':''}<div class="tiny muted">${esc(t.subject||'')} · ${plural(t.questions.length,'вопрос','вопроса','вопросов')} · ${LV(t.level).name}</div></div>${t.status==='draft'?'':`<button class="btn pri" data-a="launch" data-t="${t.id}" data-s="${sid||''}" data-m="${mode||''}">Выбрать</button>`}<button class="btn" data-a="edit-test" data-id="${t.id}">Изменить</button><button class="btn sq danger" data-a="del-test" data-id="${t.id}" aria-label="Удалить" title="Удалить">${ic('trash')}</button></div>`).join('')}</div></section>`:''}`}
 A['t-subj']=d=>{UI.tSubj=d.s;render()};
 A['t-peek']=d=>{const t=getTest(d.id);openModal(`<div class="row"><div><h2>${esc(t.title)}</h2><div class="muted small">Верный ответ выделен зелёным</div></div><span class="sp"></span><button class="btn sq" data-a="close" aria-label="Закрыть">${ic('x')}</button></div><ol class="peek">${t.questions.map(q=>`<li><b>${esc(q.q)}</b><div>${q.o.map((o,k)=>`<span class="${k===q.c?'ok':''}">${'АБВГДЕ'[k]}) ${esc(o)}</span>`).join('')}</div></li>`).join('')}</ol><div class="row" style="flex-wrap:wrap"><span class="sp"></span><button class="btn" data-a="t-edit" data-id="${t.id}">Изменить вопросы</button><button class="btn pri" data-a="t-use" data-id="${t.id}">Провести этот тест</button></div>`,true)};
@@ -711,11 +714,11 @@ A['l-sec']=d=>{L.sectionId=d.id;render()};
 function launchView(){const t=L&&getTest(L.testId);if(!t)return empty('Тест не выбран. <button class="btn ghost" data-a="go" data-h="tests">К тестам</button>');
   const sec=secById(L.sectionId),lv=LV(t.level),live=!!(db&&room),off=!live?`<small class="off">${window.DEMO?'В демо не работает: войдите в свой кабинет':'Нет связи с сервером'}</small>`:'';
   const ms=[['live','live-start','trophy','Итог месяца','Вопрос на доске, у учеников на телефоне только буквы. 30 секунд на вопрос, быстрый верный ответ даёт больше очков.','Начать игру',live],['group','group-start','users','Каждый со своего телефона','Ученики входят по QR-коду и решают в своём темпе. Вы видите, кто закончил.','Открыть тест',live],['solo','solo-start','slides','Вместе на доске','Класс отвечает вслух, вы отмечаете ответы. Телефоны не нужны.','Начать на доске',true]].sort((a,b)=>(b[0]===L.mode)-(a[0]===L.mode));
-  return `<div class="head"><div><button class="crumb" data-a="go" data-h="${L.mode==='live'?'month':'tests'}">${ic('back')}Другой тест</button><h1>${esc(t.builtin?t.subject+', '+t.gradeNum+' класс':t.title)}</h1><div class="muted">${lv.name} · ${plural(t.questions.length,'вопрос','вопроса','вопросов')} · ${t.minutes} мин</div></div><span class="sp"></span><button class="btn" data-a="t-peek" data-id="${t.id}">Посмотреть вопросы</button></div>
+  return `<div class="head"><div><button class="crumb" data-a="go" data-h="${L.mode==='live'?'month':'tests'}">${ic('back')}Другой тест</button><h1>${esc(t.builtin||t.dated?t.subject+', '+t.gradeNum+' класс':t.title)}</h1><div class="muted">${lv.name}${t.dated?' · темы '+(t.dated>1?'1–'+t.dated+' четверти':'1 четверти'):''} · ${plural(t.questions.length,'вопрос','вопроса','вопросов')} · ${t.minutes} мин</div></div><span class="sp"></span><button class="btn" data-a="t-peek" data-id="${t.id}">Посмотреть вопросы</button></div>
   <section class="card stp"><h2>Какой класс отвечает?</h2>${secChips(t.gradeNum,L.sectionId,'l-sec')}</section>
   <section class="stp"><h2>Как проводим?</h2><div class="modes">${ms.map((m,k)=>`<div class="card mode${k===0&&L.mode?' main':''}"><span class="hm-ic">${ic(m[2])}</span><h3>${m[3]}</h3><p>${m[4]}</p>${m[6]?'':off}<button class="btn big${k===0||!L.mode?' pri':''}" data-a="${m[1]}" ${sec&&m[6]?'':'disabled'}>${m[5]}</button></div>`).join('')}</div>${sec?'':'<div class="hint">Сначала выберите класс, и кнопки включатся.</div>'}</section>`}
 document.addEventListener('change',e=>{if(e.target.id==='lSec'&&L){L.sectionId=e.target.value;render()}});
-function startSolo(testId,sectionId,runId){const t=getTest(testId),sec=secById(sectionId);if(!t)return go('tests');if(!sec)return toast('Выберите класс',true);
+function startSolo(testId,sectionId,runId){const t=getTest(testId),sec=secById(sectionId);if(!t)return go('tests');if(!sec)return toast('Выберите класс',true);keepTest(t);
   const now=Date.now();Q={kind:'solo',testId:t.id,sectionId:sec.id,runId:runId||'r'+uid(),title:t.title,sub:sec.name,questions:t.questions.map(q=>({q:q.q,o:q.o})),ans:t.questions.map(()=>-1),i:0,ts:now,endsAt:now+t.minutes*6e4};ls('kl-run-'+(me?me.tid:'x'),Q);go('run')}
 A['solo-start']=()=>startSolo(L.testId,L.sectionId);
 function quizHTML(){const q=Q.questions[Q.i],n=Q.questions.length,done=Q.ans.filter(a=>a>=0).length;
@@ -750,7 +753,7 @@ A.again=()=>{if(!R)return go('tests');startSolo(R.testId,R.sectionId,R.runId)};
 /* ---------- «Итог месяца»: игра на доске, ответы на телефонах, 30 секунд на вопрос ---------- */
 const LV_T=30,LV_C=['#F2B422','#F2B422','#F2B422','#F2B422'],LV_S=['А','Б','В','Г'];
 let LVT=null;
-A['live-start']=()=>{const t=getTest(L.testId),sec=secById(L.sectionId);if(!sec)return toast('Выберите класс',true);const code=genCode();
+A['live-start']=()=>{const t=getTest(L.testId),sec=secById(L.sectionId);if(!sec)return toast('Выберите класс',true);keepTest(t);const code=genCode();
   put('sessions',code,{mode:'live',testId:t.id,title:t.title,subject:t.subject,topic:t.topic,level:t.level,minutes:Math.ceil(t.questions.length*LV_T/60),sectionId:sec.id,sectionName:sec.name,questions:t.questions.map(q=>({q:q.q,o:q.o})),status:'lobby',phase:'lobby',qi:-1,created:Date.now(),runId:'r'+uid(),sc:{}},true);log(`${sec.name}: создана игра «${t.title}», код ${code}`);go('s-'+code)};
 function lvPeers(){return ((G&&G.peers)||[]).map(p=>p.presence).filter(p=>p&&p.nick)}
 function lvScores(sess){const t=getTest(sess.testId);const out={};lvPeers().forEach(p=>{let s=0,c=0;for(let i=0;i<=sess.qi;i++){if(i===sess.qi&&sess.phase==='question')break;const a=(p.a||{})[i];if(a&&t&&t.questions[i]&&a.c===t.questions[i].c){c++;s+=Math.round(1000-500*Math.min(1,(a.t||0)/(LV_T*1000)))}}out[p.pid]={nick:p.nick,s,c}});return out}
@@ -796,7 +799,7 @@ A['lv-nick']=async()=>{const v=($('#jNick').value||'').trim().slice(0,15);if(!v)
 
 /* ---------- group mode: teacher ---------- */
 const genCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c;do{c=Array.from({length:6},()=>a[Math.floor(Math.random()*a.length)]).join('')}while(S.sessions.some(s=>s.id===c));return c};
-A['group-start']=()=>{const t=getTest(L.testId),sec=secById(L.sectionId);if(!sec)return toast('Выберите класс',true);const code=genCode();
+A['group-start']=()=>{const t=getTest(L.testId),sec=secById(L.sectionId);if(!sec)return toast('Выберите класс',true);keepTest(t);const code=genCode();
   put('sessions',code,{testId:t.id,title:t.title,subject:t.subject,topic:t.topic,level:t.level,minutes:t.minutes,sectionId:sec.id,sectionName:sec.name,questions:t.questions.map(q=>({q:q.q,o:q.o})),status:'lobby',created:Date.now(),runId:'r'+uid(),scores:{}},true);log(`${sec.name}: создан групповой тест «${t.title}», код ${code}`);go('s-'+code)};
 async function ensureRoom(code){if(G&&G.code===code)return;if(G&&G.rm)G.rm.leave().catch(()=>{});G={code,rm:null,peers:[],err:''};if(!room){G.err='Связь в реальном времени недоступна в этом окне.';return}
   try{const rm=await room.join('s-'+code.toLowerCase());if(!G||G.code!==code)return;G.rm=rm;rm.onPeers(ch=>{if(!G||G.code!==code)return;G.peers=ch.peers.filter(p=>p.presence&&p.presence.pid);syncGroup();softRender()},e=>{G.err='Соединение с участниками прервано. Обновите страницу.';softRender()})}catch(e){G.err='Не удалось открыть комнату теста. Обновите страницу.';softRender()}}
@@ -1077,7 +1080,7 @@ function admAccView(){const F=AD.form;return `<div class="ad-hd"><h1>Аккау�
   <form class="ad-card" id="admPw"><div class="ad-ct">Сменить пароль</div>
   <label>Чей пароль<select id="pwWho"><option value="${me.tid}">Мой (${esc(me.first+' '+me.last)})</option>${(AD.accs||[]).filter(a=>a.id!==me.tid).map(a=>`<option value="${a.id}">${esc(a.first+' '+a.last)} — ${a.role==='admin'?'админ':'учитель'}</option>`).join('')}</select></label>
   <label>Новый пароль<input id="pwNew" type="text" minlength="4"></label><label>Повторите<input id="pwNew2" type="text" minlength="4"></label><div class="ad-err">${esc(AD.pwErr||'')}</div><button class="ad-btn pri" type="button" data-a="adm-pw">Сохранить пароль</button></form>
-  <div class="ad-card span2"><div class="ad-ct">Все аккаунты (${(AD.accs||[]).length})</div><ol class="ad-tl">${(AD.accs||[]).map((a,i)=>`<li ${a.role!=='admin'?`class="ad-click" data-a="adm-t" data-k="${a.id}"`:''}><b class="${a.role==='admin'?'m1':''}">${a.role==='admin'?'A':i+1}</b><span>${esc(a.first+' '+a.last)}<small>${a.role==='admin'?'Администратор':'Учитель'}${a.created?' · с '+new Date(a.created).toLocaleDateString('ru-RU'):''}</small></span></li>`).join('')}</ol></div></section>`}
+  <div class="ad-card span2"><div class="ad-ct">Все аккаунты (${(AD.accs||[]).length})</div><ol class="ad-tl">${(AD.accs||[]).map((a,i)=>`<li ${a.role!=='admin'?`class="ad-click" data-a="adm-t" data-k="${a.id}"`:''}><b class="${a.role==='admin'?'m1':''}">${a.role==='admin'?'A':i+1}</b><span>${esc(a.first+' '+a.last)}<small>${a.role==='admin'?'Администратор':'Учитель'}${a.created?' · с '+new Date(a.created).toLocaleDateString('ru-RU'):''}</small></span></li>`).join('')}</ol></div></section>${window.admReset?admReset():''}`}
 document.addEventListener('change',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.a2;if(k){AD.f[k]=e.target.value;render()}});
 A['adm-pw']=async()=>{const id=$('#pwWho').value,p1=$('#pwNew').value,p2=$('#pwNew2').value;AD.pwErr='';
   if(p1.length<6){AD.pwErr='Пароль — не меньше 6 символов';return render()}if(p1!==p2){AD.pwErr='Пароли не совпадают';return render()}
@@ -1140,14 +1143,15 @@ async function boot(){const SBOK=window.DEMO?false:await sbInit();if(!SBOK&&!win
 new MutationObserver(()=>{document.querySelectorAll('[data-qr]:not([data-done])').forEach(el=>{el.dataset.done=1;try{new QRCode(el,{text:el.dataset.qr,width:230,height:230,colorDark:'#0F1531',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR-код не загрузился — используйте код ниже'}})}).observe(document.getElementById('app'),{childList:true,subtree:true});
 boot();
 </script>
-<script src="lessons.js?v=1798106204"></script>
-<script src="kids.js?v=1798106204"></script>
-<script src="tools.js?v=1798106204"></script>
-<script src="school.js?v=1798106204"></script>
-<script src="call.js?v=1798106204"></script>
-<script src="stat.js?v=1798106204"></script>
-<script src="scan.js?v=1798106204"></script>
-<script src="chess.js?v=1798106204"></script>
-<script src="liquid.js?v=1798106204"></script>
+<script src="lessons.js?v=1798107151"></script>
+<script src="kids.js?v=1798107151"></script>
+<script src="tools.js?v=1798107151"></script>
+<script src="quarter.js?v=1798107151"></script>
+<script src="school.js?v=1798107151"></script>
+<script src="call.js?v=1798107151"></script>
+<script src="stat.js?v=1798107151"></script>
+<script src="scan.js?v=1798107151"></script>
+<script src="chess.js?v=1798107151"></script>
+<script src="liquid.js?v=1798107151"></script>
 </body>
 </html>
