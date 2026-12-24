@@ -63,3 +63,5 @@
 .s-ng{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.s-ng button{height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:20px;font-weight:700;cursor:pointer}.s-ng .on{background:#fff;color:#0B0F24}
 .s-nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.s-nl .ad-btn{height:56px;padding:0 6px;font-size:16.5px}.s-nl .ad-btn:disabled{opacity:.5;cursor:default}.s-no2{display:flex;gap:8px}.s-no2 input{flex:1;min-width:0}
 .s-ak{border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;padding:0}
+
+.vc-n{position:fixed;z-index:5;left:50%;bottom:96px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);box-shadow:0 10px 30px rgba(0,0,0,.35);margin:0;padding:12px 16px;border-radius:16px;background:#F2B422;color:#0F1531;font-weight:600;line-height:1.35}.vc-lobby .btn[disabled]{opacity:.6}

@@ -8,18 +8,29 @@ async function open(id){if(C)return;let info={};try{info=(await rpc('sc_calls',{
   C={id,info,root,s:uid(),after:0,first:true,out:[],pc:null,peer:'',ice:[],pend:[],local:null,mic:true,cam:true,st:[],live:{},tool:'pen',col:COL[0],w:3,started:0,view:'both'};CALL.active=true;
   root.innerHTML=`<div class="vc-lobby"><video id="vL0" autoplay playsinline muted></video><div><h2>${esc(info.who.first+' '+info.who.last)}</h2><p>${esc(info.topic||'Видеоурок')}</p><p id="vcMsg">Разрешите доступ к камере и микрофону.</p><div class="vc-b"><button class="btn" data-v="mic">Микрофон</button><button class="btn" data-v="cam">Камера</button></div><div class="vc-b"><button class="btn big" data-v="quit">Не сейчас</button><button class="btn pri big" data-v="enter">Войти в урок</button></div></div></div>`;
   root.addEventListener('click',onClick);await media()}
-async function media(){let s=null;if(!navigator.mediaDevices)return msg('В этом браузере нет доступа к камере. Доска всё равно работает.');
-  for(const c of [{audio:{echoCancellation:true,noiseSuppression:true},video:{width:{ideal:640},height:{ideal:480},facingMode:'user'}},{audio:true}]){try{s=await navigator.mediaDevices.getUserMedia(c);break}catch(e){}}
-  if(!C||C.on){s&&s.getTracks().forEach(t=>t.stop());return}
-  if(!s)return msg('Камера и микрофон недоступны. Можно войти без них: доска работает.');
-  C.local=s;s.getAudioTracks().forEach(t=>t.enabled=C.mic);s.getVideoTracks().forEach(t=>t.enabled=C.cam);
-  if(!s.getVideoTracks().length){C.cam=false;msg('Камеры нет, войдёте с микрофоном.')}else msg('Вас видно и слышно. Можно входить.');const v=el('#vL0');if(v)v.srcObject=s;labels()}
+async function grab(){for(const c of [{audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:{width:{ideal:640},height:{ideal:480},facingMode:'user'}},{audio:true}]){try{return await navigator.mediaDevices.getUserMedia(c)}catch(e){C&&(C.err=e.name)}}return null}
+/* в урок пускаем только после ответа микрофона: раньше можно было войти без звука и не заметить */
+async function media(){const c=C;c.err='';ent('Включаем микрофон…',true);if(!navigator.mediaDevices){ent('Войти без звука');return msg('В этом браузере нет доступа к микрофону. Откройте сайт в Safari или Chrome.')}
+  const slow=setTimeout(()=>{if(C===c&&!c.on&&!c.local){msg('Телефон ещё не включил микрофон. Нажмите «Разрешить» в окне браузера. Если окна нет, закройте другие приложения со звонком.');ent('Войти без звука')}},9000);
+  const s=await grab();clearTimeout(slow);if(C!==c){s&&s.getTracks().forEach(t=>t.stop());return}
+  if(!s){ent('Войти без звука');again();return msg(c.err==='NotAllowedError'?'Микрофон запрещён. Разрешите его в настройках сайта (значок слева от адреса) и нажмите «Попробовать ещё раз».':'Микрофон занят или не найден. Закройте другие звонки и нажмите «Попробовать ещё раз».')}
+  use(s);if(c.on)note('');ent('Войти в урок');const v=el('#vL0');if(v)v.srcObject=s;msg(s.getVideoTracks().length?'Микрофон и камера включены. Можно входить.':'Микрофон включён, камеры нет. Можно входить.')}
+function ent(t,off){const b=el('[data-v=enter]');if(b){b.textContent=t;b.disabled=!!off}}
+function again(){const b=el('[data-v=enter]');if(!b||el('[data-v=retry]'))return;const n=document.createElement('button');n.className='btn pri big';n.dataset.v='retry';n.textContent='Попробовать ещё раз';b.classList.remove('pri');b.after(n)}
+/* новый поток с устройства: сразу подставляем его в идущий звонок */
+function use(s){const old=C.local;C.local=s;s.getAudioTracks().forEach(t=>{t.enabled=C.mic;t.onended=()=>remic();t.onmute=()=>{if(C&&C.on)note('Микрофон занят другим приложением')};t.onunmute=()=>note('')});s.getVideoTracks().forEach(t=>t.enabled=C.cam);if(!s.getVideoTracks().length)C.cam=false;
+  if(C.tx){C.tx.audio.sender.replaceTrack(s.getAudioTracks()[0]||null).catch(()=>{});if(!C.scr)C.tx.video.sender.replaceTrack(s.getVideoTracks()[0]||null).catch(()=>{})}
+  const v=el('#vL');if(v&&!C.scr)v.srcObject=s;if(old&&old!==s)old.getTracks().forEach(t=>{t.onended=t.onmute=null;t.stop()});labels();if(C.on)mine()}
+async function remic(){const c=C;if(!c||c.rm||!navigator.mediaDevices)return;c.rm=1;const s=await grab();c.rm=0;if(C!==c){s&&s.getTracks().forEach(t=>t.stop());return}if(s){use(s);note('')}else note('Микрофон не включился. Нажмите «Микрофон».')}
+const note=t=>{const n=el('#vcN');if(n){n.textContent=t;n.hidden=!t}};
+const mine=()=>send({t:'me',s:C.s,mic:C.mic&&!!(C.local&&C.local.getAudioTracks().length),cam:C.cam&&!!(C.local&&C.local.getVideoTracks().length)},true);
 const msg=t=>{const m=el('#vcMsg');if(m)m.textContent=t};
 function labels(){if(!C)return;const m=C.mic&&!!(C.local&&C.local.getAudioTracks().length),v=C.cam&&!!(C.local&&C.local.getVideoTracks().length);
   C.root.querySelectorAll('[data-v=mic]').forEach(b=>{b.textContent=m?'Микрофон':'Микрофон выкл.';b.classList.toggle('off',!m)});
   C.root.querySelectorAll('[data-v=cam]').forEach(b=>{b.textContent=v?'Камера':'Камера выкл.';b.classList.toggle('off',!v)})}
-function onClick(e){const b=e.target.closest('[data-v]');if(!b||!C)return;const k=b.dataset.v;
-  if(k==='mic'||k==='cam'){C[k]=!C[k];if(C.local)(k==='mic'?C.local.getAudioTracks():C.local.getVideoTracks()).forEach(t=>t.enabled=C[k]);return labels()}
+function onClick(e){if(C&&C.on&&C.mute)sound();const b=e.target.closest('[data-v]');if(!b||!C)return;const k=b.dataset.v;
+  if(k==='retry'){b.remove();return media()}if(k==='mic'&&C.on&&(!C.local||!C.local.getAudioTracks().some(t=>t.readyState==='live'))){C.mic=true;return remic()}
+  if(k==='mic'||k==='cam'){C[k]=!C[k];if(C.local)(k==='mic'?C.local.getAudioTracks():C.local.getVideoTracks()).forEach(t=>t.enabled=C[k]);if(C.rx)C.rx.et=Date.now();if(C.on)mine();return labels()}
   if(k==='quit'||k==='leave')return close();if(k==='enter')return enter();
   if(k==='end')return confirmBox('Завершить видеоурок для обоих?',()=>{closeModal();const i=C.id;C.bye=true;close();setTimeout(()=>rpc('sc_call_set',{p_id:i,p_st:'end'}).catch(()=>{}),2500)},'Завершить');
   if(k==='tool'){C.tool=b.dataset.k;return tools()}if(k==='col'){C.col=b.dataset.k;if(C.tool==='er')C.tool='pen';return tools()}if(k==='w'){C.w=+b.dataset.k;return tools()}
@@ -27,14 +38,14 @@ function onClick(e){const b=e.target.closest('[data-v]');if(!b||!C)return;const 
   if(k==='clear')return confirmBox('Стереть всю доску?',()=>{closeModal();add({k:'clr'});send({t:'d',d:{k:'clr'}},true)},'Стереть');
   if(k==='img')return el('#vcF').click();if(k==='share')return share();
   if(k==='view'){C.view=C.view==='both'?'video':'both';C.root.classList.toggle('only-v',C.view==='video');b.textContent=C.view==='video'?'Показать доску':'Крупнее видео';return size()}
-  if(k==='play'){const v=el('#vR');v&&v.play();b.remove()}}
+  if(k==='play')return sound()}
 function enter(){const w=C.info.who,n=esc(w.first+' '+w.last);
   C.root.innerHTML=`<header><div><b>${n}</b><span id="vcS">Ждём собеседника</span></div><time id="vcT"></time><button class="btn" data-v="view">Крупнее видео</button><button class="btn vc-x" data-v="${tch()?'end':'leave'}">${tch()?'Завершить':'Выйти'}</button></header>
   <main><section class="vc-board"><div class="vc-cv"><canvas id="vcC"></canvas></div><div class="vc-t" id="vcTools"></div><input type="file" id="vcF" accept="image/*" hidden></section>
-  <aside><div class="vc-r"><video id="vR" autoplay playsinline></video><span>${esc((w.first||'?')[0]+(w.last||'')[0])}</span></div><div class="vc-l"><video id="vL" autoplay playsinline muted></video></div><div class="vc-b"><button class="btn" data-v="mic"></button><button class="btn" data-v="cam"></button>${tch()&&navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia?'<button class="btn" data-v="share">Показать экран</button>':''}</div></aside></main>`;
-  if(C.local)el('#vL').srcObject=C.local;C.on=true;labels();tools();board();el('#vcF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)image(f)};
+  <aside><div class="vc-r"><video id="vR" autoplay playsinline muted></video><audio id="vA" autoplay></audio><span>${esc((w.first||'?')[0]+(w.last||'')[0])}</span></div><p id="vcN" class="vc-n" role="status" hidden></p><div class="vc-l"><video id="vL" autoplay playsinline muted></video></div><div class="vc-b"><button class="btn" data-v="mic"></button><button class="btn" data-v="cam"></button>${tch()&&navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia?'<button class="btn" data-v="share">Показать экран</button>':''}</div></aside></main>`;
+  if(C.local)el('#vL').srcObject=C.local;C.on=true;C.rem={};if(!C.local)note('Вы вошли без микрофона, вас не слышно. Нажмите «Микрофон».');labels();tools();board();el('#vcF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)image(f)};
   C.tick=setInterval(()=>{if(!C||!C.started)return;const s=Math.floor((Date.now()-C.started)/1000);el('#vcT').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);
-  send({t:'hi',s:C.s});loop()}
+  send({t:'hi',s:C.s});C.wt=setInterval(watch,2500);loop()}
 /* обмен через сервер */
 function send(m,now){if(!C)return;C.out.push(m);if(now)flush()}
 async function flush(){const c=C;if(!c||!c.out.length||c.fl)return;c.fl=1;const o=c.out.splice(0,60);try{await rpc('sc_signal',{p_id:c.id,p_d:o})}catch(e){if(/большой/.test(e.message))toast(e.message,true);else if(!/закрыт/.test(e.message))c.out.unshift(...o)}c.fl=0}
@@ -43,30 +54,47 @@ async function loop(){const c=C;if(!c||!c.on)return;
   catch(e){if(C===c&&/закрыт/.test(e.message)){toast('Видеоурок завершён');return close()}}
   if(C===c)c.lt=setTimeout(loop,c.pc&&c.pc.connectionState==='connected'?1300:700)}
 /* соединение видео: звонит учитель */
-function mk(peer){if(C.pc){C.pc.onconnectionstatechange=null;C.pc.close()}const pc=new RTCPeerConnection({iceServers:ICE});C.pc=pc;C.peer=peer;C.ice=[];C.dc=null;
-  if(C.local)C.local.getTracks().forEach(t=>pc.addTrack(t,C.local));
-  pc.onicecandidate=e=>e.candidate&&send({t:'ice',to:peer,s:C.s,c:e.candidate.toJSON()});
-  pc.ontrack=e=>{const v=el('#vR');if(!v)return;if(v.srcObject!==e.streams[0]&&e.streams[0]){v.srcObject=e.streams[0];v.play().catch(()=>{if(C&&!el('[data-v=play]')){const b=document.createElement('button');b.className='btn pri vc-p';b.dataset.v='play';b.textContent='Включить звук';el('.vc-r').append(b)}})}if(e.track.kind==='video')el('.vc-r').classList.add('on')};
+function mk(peer){if(C.pc){C.pc.onconnectionstatechange=C.pc.ontrack=C.pc.onicecandidate=null;C.pc.close()}const pc=new RTCPeerConnection({iceServers:ICE});C.pc=pc;C.peer=peer;C.ice=[];C.dc=null;C.tx=null;C.rem={};C.born=Date.now();C.rx=null;
+  pc.onicecandidate=e=>e.candidate&&C&&send({t:'ice',to:peer,s:C.s,n:C.no,c:e.candidate.toJSON()});
+  pc.ontrack=e=>{if(!C||C.pc!==pc)return;const t=e.track,box=el('.vc-r');C.rem[t.kind]=t;
+    if(t.kind==='audio')sound();else{const v=el('#vR');v.srcObject=new MediaStream([t]);v.play().catch(()=>{});const on=()=>box.classList.toggle('on',!t.muted&&C&&C.pcam!==false);t.onmute=t.onunmute=on;on()}};
   pc.ondatachannel=e=>chan(e.channel);
   pc.onconnectionstatechange=()=>{if(!C||C.pc!==pc)return;const s=pc.connectionState;
-    if(s==='connected'){C.started=C.started||Date.now();C.fails=0;stat('На связи')}else if(s==='disconnected')stat('Связь прервалась, восстанавливаем');else if(s==='connecting')stat('Соединяем видео');
-    else if(s==='failed'){C.fails=(C.fails||0)+1;if(C.fails<3){stat('Соединяем ещё раз');if(tch())offer(peer)}else stat('Видео не соединилось: сеть его не пропускает. Доска работает, попробуйте другой интернет.')}};
+    if(s==='connected'){C.started=C.started||Date.now();C.fails=0;C.down=0;stat('На связи');mine();sound()}else if(s==='disconnected'){C.down=Date.now();stat('Связь прервалась, восстанавливаем')}else if(s==='connecting')stat('Соединяем');
+    else if(s==='failed')redo()};
   return pc}
+/* звук отдельно от видео: играет, даже если у собеседника нет камеры */
+function sound(){const a=el('#vA'),t=C&&C.rem&&C.rem.audio;if(!a||!t)return;if(!a.srcObject||a.srcObject.getAudioTracks()[0]!==t)a.srcObject=new MediaStream([t]);a.muted=false;a.volume=1;
+  const p=a.play();if(p)p.then(()=>{if(!C)return;C.mute=false;const b=el('[data-v=play]');b&&b.remove()},e=>{if(!C||e.name==='AbortError')return;C.mute=true;if(!el('[data-v=play]')){const b=document.createElement('button');b.className='btn pri vc-p';b.dataset.v='play';b.textContent='Включить звук';el('.vc-r').append(b)}})}
+function redo(){if(!C||!C.on||!C.seen)return;C.fails=(C.fails||0)+1;C.down=0;C.born=Date.now();if(C.fails>5)return stat('Не соединяется: сеть не пропускает звонок. Попробуйте другой Wi-Fi или мобильный интернет. Доска работает.');stat('Соединяем ещё раз');if(tch())offer(C.seen);else send({t:'re',to:C.seen,s:C.s},true)}
+/* каждые 2,5 секунды проверяем, что звук действительно идёт в обе стороны */
+async function watch(){const c=C;if(!c||!c.on||!c.pc)return;const pc=c.pc,now=Date.now();
+  if(pc.connectionState!=='connected'){if(c.seen&&((c.down&&now-c.down>5000)||(!c.down&&now-c.born>14000)))redo();return}
+  let got=null,en=null;try{(await pc.getStats()).forEach(x=>{const a=(x.kind||x.mediaType)==='audio';if(a&&x.type==='inbound-rtp')got=x.packetsReceived||0;if(a&&x.type==='media-source'&&x.totalAudioEnergy!=null)en=x.totalAudioEnergy})}catch(e){return}
+  if(C!==c||c.pc!==pc||document.hidden)return;
+  const p=c.rx||(c.rx={got,gt:now,en,et:now});if(got!==p.got){p.got=got;p.gt=now;c.heal=0}if(en!==p.en){p.en=en;p.et=now}
+  const lm=c.local&&c.local.getAudioTracks()[0];
+  if(c.mic&&(!lm||lm.readyState!=='live')){note('Вас не слышно. Нажмите «Микрофон».')}
+  else if(c.mic&&en!==null&&now-p.et>9000&&!c.tried){c.tried=1;remic()}
+  if(c.pmic===false)who('Собеседник выключил микрофон');else if(now-p.gt>8000){who('Звук собеседника не приходит, восстанавливаем');if((c.heal=(c.heal||0)+1)<=2){p.gt=now;redo()}}else{who('');const a=el('#vA');if(a&&a.paused)sound()}}
+const who=t=>stat(t||'На связи');
 const stat=t=>{const s=el('#vcS');if(s)s.textContent=t};
 function chan(d){C.dc=d;d.onmessage=e=>{if(!C)return;try{const m=JSON.parse(e.data);if(m.k==='seg'&&!C.st.some(x=>x.id===m.id)){const x=C.live[m.id]||(C.live[m.id]={k:'st',id:m.id,c:String(m.c),w:+m.w,e:m.e,p:[],by:'o'});if(x.p.length<20000)x.p.push(...m.p.map(Number));draw()}}catch(x){}}}
-async function offer(peer){const pc=mk(peer),L=C.local;if(!L||!L.getVideoTracks().length)pc.addTransceiver('video',{direction:'recvonly'});if(!L)pc.addTransceiver('audio',{direction:'recvonly'});chan(pc.createDataChannel('b'));
-  await pc.setLocalDescription(await pc.createOffer());send({t:'offer',to:peer,s:C.s,d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}},true)}
+const trk=k=>k==='video'&&C.scr?C.scr.getVideoTracks()[0]:C.local?C.local.getTracks().find(t=>t.kind===k):null;
+async function offer(peer){const pc=mk(peer);C.no=uid();C.tx={};for(const k of['audio','video']){C.tx[k]=pc.addTransceiver(k,{direction:'sendrecv'});await C.tx[k].sender.replaceTrack(trk(k)||null)}chan(pc.createDataChannel('b'));
+  await pc.setLocalDescription(await pc.createOffer());if(!C||C.pc!==pc)return;send({t:'offer',to:peer,s:C.s,n:C.no,d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}},true)}
 async function signal(m){try{
   if(m.t==='bye'){toast('Урок завершён');return close()}
-  if(m.t==='out'){stat('Собеседник вышел');el('.vc-r').classList.remove('on');C.seen='';return}
-  if(m.t==='hi'){const n=C.seen!==m.s;C.seen=m.s;if(!n)return;stat('Собеседник вошёл');if(tch())await offer(m.s);else send({t:'hi',s:C.s},true);return}
-  if(m.to!==C.s)return;
-  if(m.t==='offer'){const pc=mk(m.s);await pc.setRemoteDescription(m.d);await pc.setLocalDescription(await pc.createAnswer());send({t:'ans',to:m.s,s:C.s,d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}},true);const q=C.pend;C.pend=[];for(const c of q)if(c.s===m.s)await pc.addIceCandidate(c.c).catch(()=>{})}
-  else if(m.t==='ans'&&C.pc&&C.pc.signalingState==='have-local-offer'){await C.pc.setRemoteDescription(m.d);for(const c of C.ice)await C.pc.addIceCandidate(c).catch(()=>{});C.ice=[]}
-  else if(m.t==='ice'){if(C.pc&&C.peer===m.s&&C.pc.remoteDescription)await C.pc.addIceCandidate(m.c).catch(()=>{});else if(C.pc&&C.peer===m.s)C.ice.push(m.c);else C.pend.push(m)}}catch(e){console.warn('call',e)}}
-const vs=()=>C.pc&&C.pc.getSenders().find(z=>z.track&&z.track.kind==='video');
+  if(m.t==='out'){if(m.s&&C.seen&&m.s!==C.seen)return;stat('Собеседник вышел');el('.vc-r').classList.remove('on');C.seen='';if(C.pc){C.pc.onconnectionstatechange=null;C.pc.close();C.pc=null;C.tx=null}return}
+  if(m.t==='me'){if(m.s===C.seen||m.s===C.peer){C.pmic=m.mic;C.pcam=m.cam;const v=C.rem&&C.rem.video;el('.vc-r').classList.toggle('on',!!v&&!v.muted&&m.cam!==false)}return}
+  if(m.t==='hi'){const n=C.seen!==m.s;C.seen=m.s;if(!n)return;C.fails=0;C.pmic=C.pcam=undefined;stat('Собеседник вошёл');if(tch())await offer(m.s);else send({t:'hi',s:C.s},true);return}
+  if(m.to!==C.s)return;if(m.t==='re'){if(tch()&&Date.now()-C.born>2500){C.seen=m.s;await offer(m.s)}return}
+  if(m.t==='offer'){const pc=mk(m.s);C.no=m.n;C.seen=m.s;await pc.setRemoteDescription(m.d);C.tx={};for(const x of pc.getTransceivers()){const k=x.receiver.track.kind;if(C.tx[k])continue;C.tx[k]=x;x.direction='sendrecv';await x.sender.replaceTrack(trk(k)||null)}await pc.setLocalDescription(await pc.createAnswer());send({t:'ans',to:m.s,s:C.s,n:m.n,d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}},true);const q=C.pend;C.pend=[];for(const c of q)if(c.s===m.s&&c.n===m.n)await pc.addIceCandidate(c.c).catch(()=>{})}
+  else if(m.t==='ans'&&C.pc&&m.n===C.no&&C.pc.signalingState==='have-local-offer'){await C.pc.setRemoteDescription(m.d);for(const c of C.ice)await C.pc.addIceCandidate(c).catch(()=>{});C.ice=[]}
+  else if(m.t==='ice'){if(C.pc&&m.n===C.no&&C.pc.remoteDescription)await C.pc.addIceCandidate(m.c).catch(()=>{});else if(C.pc&&m.n===C.no)C.ice.push(m.c);else C.pend.push(m)}}catch(e){console.warn('call',e)}}
+const vs=()=>C.tx&&C.tx.video&&C.tx.video.sender;
 async function share(){if(C.scr){C.scr.getTracks().forEach(t=>t.stop());return unshare()}try{const x=vs();if(!x)return toast('Экран можно показать, когда соединится видео',true);const s=await navigator.mediaDevices.getDisplayMedia({video:true}),t=s.getVideoTracks()[0];if(!C)return t.stop();C.scr=s;await x.replaceTrack(t);el('#vL').srcObject=s;el('[data-v=share]').textContent='Убрать экран';t.onended=unshare}catch(e){}}
-function unshare(){if(!C||!C.scr)return;C.scr=null;const v=C.local&&C.local.getVideoTracks()[0],x=vs();if(x&&v)x.replaceTrack(v);el('#vL').srcObject=C.local;el('[data-v=share]').textContent='Показать экран'}
+function unshare(){if(!C||!C.scr)return;C.scr=null;const v=C.local&&C.local.getVideoTracks()[0],x=vs();if(x)x.replaceTrack(v||null);el('#vL').srcObject=C.local;el('[data-v=share]').textContent='Показать экран'}
 /* доска: координаты 1600×1000, поэтому у обоих одинаково */
 const BW=1600,BH=1000;
 function tools(){const t=el('#vcTools');if(!t)return;t.innerHTML=`<div>${[['pen','Перо'],['mark','Маркер'],['er','Ластик'],['txt','Текст']].map(x=>`<button class="${C.tool===x[0]?'on':''}" data-v="tool" data-k="${x[0]}">${x[1]}</button>`).join('')}</div><div>${COL.map((c,i)=>`<button class="c${C.col===c&&C.tool!=='er'?' on':''}" data-v="col" data-k="${c}" style="--c:${c}" aria-label="${['Чёрный','Синий','Красный','Зелёный','Жёлтый'][i]}"></button>`).join('')}</div><div>${[3,6,12].map((w,i)=>`<button class="w${C.w===w?' on':''}" data-v="w" data-k="${w}" aria-label="${['Тонко','Средне','Толсто'][i]}"><i style="width:${w+3}px;height:${w+3}px"></i></button>`).join('')}</div><div><button data-v="img">Картинка</button><button data-v="undo">Отменить</button>${tch()?'<button data-v="clear">Стереть всё</button>':''}</div>`}
@@ -90,7 +118,8 @@ function text(p,e){if(el('.vc-ti'))return;const b=el('.vc-cv'),r=b.getBoundingCl
   t.onblur=done;t.onkeydown=x=>{if(x.key==='Enter'&&!x.shiftKey){x.preventDefault();done()}if(x.key==='Escape'){t.value='';done()}}}
 function image(f){const u=URL.createObjectURL(f),i=new Image();i.onerror=()=>toast('Это не картинка',true);i.onload=()=>{URL.revokeObjectURL(u);if(!C)return;const k=Math.min(1,1100/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);let q=.8,s;do{s=c.toDataURL('image/jpeg',q);q-=.15}while(s.length>380000&&q>.2);
   const z=Math.min(900/i.width,800/i.height),d={k:'img',id:uid(),src:s,x:60,y:60,w:Math.round(i.width*z),h:Math.round(i.height*z)};add({...d,by:me.uid});send({t:'d',d},true);toast('Картинка на доске')};i.src=u}
-function close(){const c=C;if(!c)return;if(c.on){c.on=false;const o=[...c.out,{t:c.bye?'bye':'out'}];rpc('sc_signal',{p_id:c.id,p_d:o}).catch(()=>{})}clearInterval(c.tick);clearTimeout(c.lt);c.ro&&c.ro.disconnect();if(c.pc){c.pc.onconnectionstatechange=null;c.pc.close()}[c.local,c.scr].forEach(s=>s&&s.getTracks().forEach(t=>t.stop()));c.root.remove();document.body.style.overflow='';C=null;CALL.active=false;if(window.SCHOOL){delete SCHOOL.X.cache.calls;SCHOOL.X.soon=null;SCHOOL.poll()}render()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!C||!C.on)return;const t=C.local&&C.local.getAudioTracks()[0];if(C.mic&&C.local&&(!t||t.readyState!=='live'||t.muted))remic();if(C.rx)C.rx.gt=C.rx.et=Date.now();sound()});
+function close(){const c=C;if(!c)return;if(c.on){c.on=false;const o=[...c.out,{t:c.bye?'bye':'out',s:c.s}];rpc('sc_signal',{p_id:c.id,p_d:o}).catch(()=>{})}clearInterval(c.tick);clearInterval(c.wt);clearTimeout(c.lt);c.ro&&c.ro.disconnect();if(c.pc){c.pc.onconnectionstatechange=null;c.pc.close()}[c.local,c.scr].forEach(s=>s&&s.getTracks().forEach(t=>t.stop()));c.root.remove();document.body.style.overflow='';C=null;CALL.active=false;if(window.SCHOOL){delete SCHOOL.X.cache.calls;SCHOOL.X.soon=null;SCHOOL.poll()}render()}
 window.addEventListener('beforeunload',e=>{if(C&&C.on){e.preventDefault();e.returnValue=''}});
 document.addEventListener('paste',e=>{if(!C||!C.on)return;const f=[...(e.clipboardData&&e.clipboardData.files||[])].find(x=>x.type.startsWith('image/'));if(f)image(f)});
 })();
